@@ -8,14 +8,13 @@
 
 ![Status](https://img.shields.io/badge/Status-In%20Development-C65D21?style=for-the-badge)
 ![Author](https://img.shields.io/badge/Author-AdwynaDev-292929?style=for-the-badge)
-![Project](https://img.shields.io/badge/Project-Personal%20Portfolio-B87333?style=for-the-badge)
 
-![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)
-![Django](https://img.shields.io/badge/Django-Planned-092E20?style=flat-square&logo=django)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-19-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-Planned-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-Planned-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-8B4513?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+[![License](https://img.shields.io/badge/All%20Rights%20Reserved-8B4513?style=flat-square)](./LICENSE)
 
 **Personal software development project**  
 **Projet personnel de développement logiciel**
@@ -317,9 +316,17 @@ La documentation technique complémentaire sera introduite progressivement.
 
 ---
 
-**PIGMENTFORGE**
+### ⚒ PIGMENTFORGE
 
 *Master your painting arsenal.*
+
+**Copyright © 2026 AdwynaDev — PigmentForge**
+
+All rights reserved · Tous droits réservés
+
+[Legal notice / Mentions relatives aux droits d'auteur](./LICENSE)
+
+---
 
 [↑ Back to top / Retour en haut](#top)
 

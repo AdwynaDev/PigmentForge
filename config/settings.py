@@ -52,6 +52,16 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    # PigmentForge applications
+    'apps.accounts.apps.AccountsConfig',
+    'apps.core.apps.CoreConfig',
+    'apps.catalog.apps.CatalogConfig',
+    'apps.inventory.apps.InventoryConfig',
+    'apps.recipes.apps.RecipesConfig',
+    'apps.palettes.apps.PalettesConfig',
+    'apps.collaboration.apps.CollaborationConfig',
+    'apps.shopping.apps.ShoppingConfig',
 ]
 
 MIDDLEWARE = [
@@ -164,3 +174,5 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+# Custom user model
+AUTH_USER_MODEL = 'accounts.User'

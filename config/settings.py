@@ -55,6 +55,13 @@ INSTALLED_APPS = [
 
     # PigmentForge applications
     'apps.accounts.apps.AccountsConfig',
+    'apps.core.apps.CoreConfig',
+    'apps.catalog.apps.CatalogConfig',
+    'apps.inventory.apps.InventoryConfig',
+    'apps.recipes.apps.RecipesConfig',
+    'apps.palettes.apps.PalettesConfig',
+    'apps.collaboration.apps.CollaborationConfig',
+    'apps.shopping.apps.ShoppingConfig',
 ]
 
 MIDDLEWARE = [

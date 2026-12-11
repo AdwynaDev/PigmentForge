@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 import pytest
 from django.conf import settings
 
@@ -20,3 +22,14 @@ def pytest_configure(config):
         raise pytest.UsageError(
             "PigmentForge tests require the isolated test database."
         )
+
+
+@pytest.fixture(autouse=True)
+def block_password_security_network():
+    with patch(
+        "apps.accounts.password_security.urlopen",
+        side_effect=AssertionError(
+            "Unexpected password security network request."
+        ),
+    ):
+        yield

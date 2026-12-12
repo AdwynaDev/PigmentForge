@@ -53,6 +53,13 @@ class User(AbstractUser):
         default=None,
     )
 
+    age_confirmed_at = models.DateTimeField(
+        _("age confirmation date"),
+        null=True,
+        blank=True,
+        default=None,
+    )
+
     REQUIRED_FIELDS = ["email"]
 
     class Meta:

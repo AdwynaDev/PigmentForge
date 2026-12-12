@@ -19,8 +19,8 @@ class User(AbstractUser):
             RegexValidator(
                 regex=r"\A[a-zA-Z0-9_-]+\Z",
                 message=_(
-                    "Username may only contain letters, "
-                    "numbers, underscores and hyphens."
+                    "Username may only contain letters, numbers, "
+                    "underscores and hyphens."
                 ),
             ),
         ],
@@ -82,4 +82,219 @@ class User(AbstractUser):
                 condition=models.Q(email=Lower("email")),
                 name="accounts_user_email_lowercase",
             ),
+        )
+
+
+class LegalDocument(models.Model):
+
+    class DocumentType(models.TextChoices):
+        TERMS = "terms", _("Terms of Service")
+        PRIVACY = "privacy", _("Privacy Policy")
+
+    class Language(models.TextChoices):
+        FRENCH = "fr", _("French")
+        ENGLISH = "en", _("English")
+
+    class Status(models.TextChoices):
+        DRAFT = "draft", _("Draft")
+        PUBLISHED = "published", _("Published")
+        ARCHIVED = "archived", _("Archived")
+
+    document_type = models.CharField(
+        _("document type"),
+        max_length=20,
+        choices=DocumentType.choices,
+    )
+
+    version = models.CharField(
+        _("version"),
+        max_length=30,
+        validators=[
+            RegexValidator(
+                regex=r"\A(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\Z",
+                message=_(
+                    "Version must follow the MAJOR.MINOR.PATCH format."
+                ),
+            ),
+        ],
+    )
+
+    language = models.CharField(
+        _("language"),
+        max_length=2,
+        choices=Language.choices,
+    )
+
+    title = models.CharField(
+        _("title"),
+        max_length=255,
+    )
+
+    content = models.TextField(
+        _("content"),
+    )
+
+    status = models.CharField(
+        _("status"),
+        max_length=10,
+        choices=Status.choices,
+        default=Status.DRAFT,
+    )
+
+    requires_reacceptance = models.BooleanField(
+        _("requires reacceptance"),
+        default=False,
+    )
+
+    created_at = models.DateTimeField(
+        _("creation date"),
+        auto_now_add=True,
+    )
+
+    updated_at = models.DateTimeField(
+        _("modification date"),
+        auto_now=True,
+    )
+
+    published_at = models.DateTimeField(
+        _("publication date"),
+        null=True,
+        blank=True,
+        default=None,
+    )
+
+    class Meta:
+        verbose_name = _("legal document")
+        verbose_name_plural = _("legal documents")
+
+        permissions = [
+            (
+                "publish_legaldocument",
+                "Can publish legal documents",
+            ),
+        ]
+
+        ordering = [
+            "document_type",
+            "language",
+            "-created_at",
+        ]
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=[
+                    "document_type",
+                    "version",
+                    "language",
+                ],
+                name="accounts_legal_document_version_unique",
+            ),
+            models.UniqueConstraint(
+                fields=[
+                    "document_type",
+                    "language",
+                ],
+                condition=models.Q(status="published"),
+                name="accounts_legal_document_published_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(
+                    document_type__in=["terms", "privacy"]
+                ),
+                name="accounts_legal_document_type_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(
+                    language__in=["fr", "en"]
+                ),
+                name="accounts_legal_document_language_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(
+                    status__in=[
+                        "draft",
+                        "published",
+                        "archived",
+                    ]
+                ),
+                name="accounts_legal_document_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(
+                        status="draft",
+                        published_at__isnull=True,
+                    )
+                    | models.Q(
+                        status__in=["published", "archived"],
+                        published_at__isnull=False,
+                    )
+                ),
+                name="accounts_legal_document_publication_valid",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(title=""),
+                name="accounts_legal_document_title_not_empty",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(content=""),
+                name="accounts_legal_document_content_not_empty",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(
+                    version__regex=(
+                        r"^(0|[1-9][0-9]*)"
+                        r"\.(0|[1-9][0-9]*)"
+                        r"\.(0|[1-9][0-9]*)$"
+                    )
+                ),
+                name="accounts_legal_document_version_valid",
+            ),
+        ]
+
+    def __str__(self):
+        return (
+            f"{self.get_document_type_display()} "
+            f"v{self.version} "
+            f"({self.language.upper()})"
+        )
+
+
+class LegalAcceptance(models.Model):
+    user = models.ForeignKey(
+        User,
+        verbose_name=_("user"),
+        on_delete=models.PROTECT,
+        related_name="legal_acceptances",
+    )
+
+    document = models.ForeignKey(
+        LegalDocument,
+        verbose_name=_("legal document"),
+        on_delete=models.PROTECT,
+        related_name="acceptances",
+    )
+
+    accepted_at = models.DateTimeField(
+        _("acceptance date"),
+        auto_now_add=True,
+    )
+
+    class Meta:
+        verbose_name = _("legal acceptance")
+        verbose_name_plural = _("legal acceptances")
+
+        ordering = ["-accepted_at"]
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "document"],
+                name="accounts_legal_acceptance_unique",
+            ),
+        ]
+
+    def __str__(self):
+        return (
+            f"User #{self.user_id} - "
+            f"Document #{self.document_id}"
         )

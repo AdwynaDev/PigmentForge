@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+
+<h1>{% trans "Registration complete" %}</h1>
+
+<p>
+    {% trans "Your account has been created successfully." %}
+</p>
+
+<p>
+    {% trans "Your account is currently inactive." %}
+</p>
+
+<p>
+    <a href="{% url 'core:home' %}">
+        {% trans "Back to home" %}
+    </a>
+</p>
+
+{% endblock %}

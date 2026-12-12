@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+
+<h1>{% trans "Create your account" %}</h1>
+
+{% if registration_unavailable %}
+
+    <p role="alert">
+        {% trans "Registration is temporarily unavailable." %}
+    </p>
+
+{% else %}
+
+    {% if legal_review_required %}
+        <p role="alert">
+            {% trans "Please review the current legal documents before registering." %}
+        </p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <input
+            type="hidden"
+            name="legal_signature"
+            value="{{ legal_signature }}"
+        >
+
+        {{ form.non_field_errors }}
+
+        {% for field in form.hidden_fields %}
+            {{ field }}
+            {{ field.errors }}
+        {% endfor %}
+
+        {% for field in form.visible_fields %}
+
+            <p>
+                {{ field.label_tag }}
+                {{ field }}
+                {{ field.errors }}
+
+                {% if field.help_text %}
+                    <br>
+                    <small>{{ field.help_text }}</small>
+                {% endif %}
+            </p>
+
+        {% endfor %}
+
+        <hr>
+
+        <h2>{{ terms.title }}</h2>
+
+        <p>
+            {% trans "Version" %} : {{ terms.version }}
+        </p>
+
+        <div>
+            {{ terms.content|linebreaksbr }}
+        </div>
+
+        <hr>
+
+        <h2>{{ privacy.title }}</h2>
+
+        <p>
+            {% trans "Version" %} : {{ privacy.version }}
+        </p>
+
+        <div>
+            {{ privacy.content|linebreaksbr }}
+        </div>
+
+        <hr>
+
+        <button type="submit">
+            {% trans "Create account" %}
+        </button>
+
+    </form>
+
+{% endif %}
+
+<p>
+    <a href="{% url 'core:home' %}">
+        {% trans "Back to home" %}
+    </a>
+</p>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Email address changed" %} - PigmentForge{% endblock %}
+
+{% block content %}
+
+<h1>{% trans "Email address changed" %}</h1>
+
+<section class="dashboard-panel">
+
+    <p class="status-success">
+        {% trans "Your email address has been successfully changed." %}
+    </p>
+
+    <p>
+        {% trans "All account sessions have been revoked for your security." %}
+    </p>
+
+    <p>
+        {% trans "Please sign in again. Your verification codes will be sent to your new email address." %}
+    </p>
+
+    <a href="{% url 'accounts:login' %}">
+        {% trans "Sign in again" %}
+    </a>
+
+</section>
+
+{% endblock %}

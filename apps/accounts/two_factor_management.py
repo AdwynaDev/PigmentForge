@@ -180,7 +180,7 @@ def complete_two_factor_management(
         else:
             now = timezone.now()
 
-            configuration, _ = (
+            configuration, created = (
                 TwoFactorSettings.objects
                 .select_for_update()
                 .get_or_create(user=user)

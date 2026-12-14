@@ -156,4 +156,5 @@ def confirm_email_change(*, request, token):
     return {
         "old_email": old_email,
         "new_email": user.email,
+        "reauthentication_required": two_factor_enabled,
     }

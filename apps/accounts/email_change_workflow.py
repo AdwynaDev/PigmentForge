@@ -71,3 +71,5 @@ def complete_email_change(*, request, token):
             ),
             robust=True,
         )
+
+    return result

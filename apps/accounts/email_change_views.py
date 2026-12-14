@@ -1,5 +1,6 @@
 from .two_factor_navigation import redirect_for_step_up
 
+from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.shortcuts import redirect, render
@@ -167,7 +168,7 @@ def email_change_confirm(request, token):
 
     if request.method == "POST":
         try:
-            complete_email_change(
+            result = complete_email_change(
                 request=request,
                 token=secret_token,
             )
@@ -179,6 +180,16 @@ def email_change_confirm(request, token):
             EMAIL_CHANGE_SESSION_KEY,
             None,
         )
+
+        if result["reauthentication_required"]:
+            logout(request)
+
+            return secure_email_change_response(
+                render(
+                    request,
+                    "accounts/email_change_reconnect.html",
+                )
+            )
 
         request.session[EMAIL_CHANGE_COMPLETE_KEY] = str(
             request.user.pk

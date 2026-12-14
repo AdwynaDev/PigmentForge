@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+
+<h1>{% trans "Dashboard" %}</h1>
+
+<p>
+    {% trans "Welcome" %}, {{ request.user.username }}.
+</p>
+
+<p>
+    {% trans "You are signed in to PigmentForge." %}
+</p>
+
+<form method="post" action="{% url 'accounts:logout' %}">
+    {% csrf_token %}
+
+    <button type="submit">
+        {% trans "Sign out" %}
+    </button>
+</form>
+
+<p>
+    <a href="{% url 'core:home' %}">
+        {% trans "Back to home" %}
+    </a>
+</p>
+
+{% endblock %}

@@ -41,3 +41,6 @@ if DATABASES["default"]["ENGINE"] != "django.db.backends.postgresql":
     raise ImproperlyConfigured(
         "The development database engine must be PostgreSQL."
     )
+
+# Public application URL
+PUBLIC_BASE_URL = "http://127.0.0.1:8000"

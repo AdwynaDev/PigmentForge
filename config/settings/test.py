@@ -69,3 +69,6 @@ if DATABASES["default"]["ENGINE"] != "django.db.backends.postgresql":
 DATABASES["default"]["TEST"] = {
     "NAME": "pigmentforge_test",
 }
+
+# Public application URL
+PUBLIC_BASE_URL = "https://pigmentforge.example"

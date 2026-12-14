@@ -8,10 +8,8 @@ from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_http_methods
 
 from .forms import RegistrationForm
-from .registration import (
-    get_current_legal_documents,
-    register_user,
-)
+from .registration import get_current_legal_documents
+from .registration_workflow import register_and_send_activation
 
 
 LEGAL_SIGNATURE_SALT = "accounts.registration.legal"
@@ -92,7 +90,7 @@ def register(request):
             data = form.cleaned_data
 
             try:
-                register_user(
+                register_and_send_activation(
                     username=data["username"],
                     email=data["email"],
                     password=data["password"],

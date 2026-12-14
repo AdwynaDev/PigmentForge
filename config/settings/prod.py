@@ -1,3 +1,5 @@
+from urllib.parse import urlsplit
+
 from django.core.exceptions import ImproperlyConfigured
 
 from .base import *
@@ -56,3 +58,37 @@ EMAIL_USE_SSL = False
 EMAIL_TIMEOUT = 10
 DEFAULT_FROM_EMAIL = get_required_env("DEFAULT_FROM_EMAIL")
 SERVER_EMAIL = get_required_env("SERVER_EMAIL")
+
+# Public application URL
+PUBLIC_BASE_URL = get_required_env(
+    "PUBLIC_BASE_URL"
+).strip().rstrip("/")
+
+try:
+    public_url = urlsplit(PUBLIC_BASE_URL)
+
+    valid_public_url = (
+        public_url.scheme == "https"
+        and public_url.hostname is not None
+        and public_url.hostname in ALLOWED_HOSTS
+        and public_url.username is None
+        and public_url.password is None
+        and public_url.port in (None, 443)
+        and not public_url.path
+        and not public_url.query
+        and not public_url.fragment
+        and not any(
+            character.isspace()
+            for character in PUBLIC_BASE_URL
+        )
+        and "\\" not in PUBLIC_BASE_URL
+    )
+
+except ValueError:
+    valid_public_url = False
+
+if not valid_public_url:
+    raise ImproperlyConfigured(
+        "PUBLIC_BASE_URL must be a valid HTTPS origin "
+        "using an explicitly allowed host."
+    )

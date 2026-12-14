@@ -305,3 +305,6 @@ class LegalAcceptance(models.Model):
             f"User #{self.user_id} - "
             f"Document #{self.document_id}"
         )
+
+
+from .activation_models import EmailVerificationToken

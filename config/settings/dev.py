@@ -44,3 +44,6 @@ if DATABASES["default"]["ENGINE"] != "django.db.backends.postgresql":
 
 # Public application URL
 PUBLIC_BASE_URL = "http://127.0.0.1:8000"
+
+# Local development superuser exception
+ALLOW_UNVERIFIED_DEV_SUPERUSER = True

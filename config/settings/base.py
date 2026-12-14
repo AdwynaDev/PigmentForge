@@ -233,3 +233,6 @@ AUTH_USER_MODEL = 'accounts.User'
 AUTHENTICATION_BACKENDS = [
     "apps.accounts.backends.CaseInsensitiveModelBackend",
 ]
+
+# Development-only authentication exception
+ALLOW_UNVERIFIED_DEV_SUPERUSER = False

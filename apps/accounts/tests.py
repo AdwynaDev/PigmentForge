@@ -2,6 +2,7 @@ import pytest
 from django.contrib.auth import authenticate, get_user_model
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, connection, transaction
+from django.utils import timezone
 
 
 User = get_user_model()
@@ -349,11 +350,12 @@ def test_inactive_user_cannot_authenticate():
 
 # TEST-073
 @pytest.mark.django_db
-def test_active_superuser_can_authenticate():
+def test_verified_active_superuser_can_authenticate():
     admin = User.objects.create_superuser(
         username="ActiveAdmin",
         email="activeadmin@example.com",
         password="Test-password-2026!",
+        email_verified_at=timezone.now(),
     )
 
     user = authenticate(

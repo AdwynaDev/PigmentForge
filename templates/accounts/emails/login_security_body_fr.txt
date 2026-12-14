@@ -1,0 +1,13 @@
+PigmentForge - Alerte de sécurité
+
+Nous avons détecté {{ failed_attempts }} tentatives de connexion infructueuses associées à votre compte.
+
+La connexion a été temporairement bloquée pendant {{ lock_minutes }} minutes.
+
+Si vous n'êtes pas à l'origine de ces tentatives, nous vous recommandons de vérifier la sécurité de votre compte et de modifier votre mot de passe si vous pensez qu'il a été compromis.
+
+Ne communiquez jamais votre mot de passe ni vos codes de sécurité.
+
+L'équipe PigmentForge
+
+Master your painting arsenal.

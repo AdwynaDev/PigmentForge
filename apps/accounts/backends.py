@@ -2,6 +2,19 @@ from asgiref.sync import sync_to_async
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.backends import ModelBackend
+from django.db import connection, transaction
+
+from .login_ip_security import (
+    get_request_ip,
+    register_ip_attempt,
+)
+from .login_security import (
+    hash_identifier,
+    is_login_locked,
+    register_failed_attempt,
+    reset_login_attempts,
+)
+from .login_security_email import send_login_security_email
 
 
 User = get_user_model()
@@ -30,28 +43,87 @@ class CaseInsensitiveModelBackend(ModelBackend):
         password=None,
         **kwargs,
     ):
+        if request is not None:
+            source_ip = get_request_ip(request)
+
+            if source_ip is None:
+                return None
+
+            if not register_ip_attempt(source_ip):
+                return None
+
         if username is None:
             username = kwargs.get(User.USERNAME_FIELD)
 
-        if username is None or password is None:
+        if not isinstance(username, str):
             return None
 
-        try:
-            user = User._default_manager.get(
-                username__iexact=username
+        if not isinstance(password, str):
+            return None
+
+        username = username.strip()
+
+        if not 3 <= len(username) <= 30:
+            return None
+
+        if not 1 <= len(password) <= 128:
+            return None
+
+        identifier_hash = hash_identifier(username)
+
+        lock_key = int.from_bytes(
+            bytes.fromhex(identifier_hash[:16]),
+            byteorder="big",
+            signed=True,
+        )
+
+        with transaction.atomic():
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "SELECT pg_advisory_xact_lock(%s)",
+                    [lock_key],
+                )
+
+            if is_login_locked(username):
+                return None
+
+            try:
+                user = User._default_manager.get(
+                    username__iexact=username
+                )
+
+            except User.DoesNotExist:
+                User().set_password(password)
+                register_failed_attempt(username)
+                return None
+
+            if (
+                user.check_password(password)
+                and self.user_can_authenticate(user)
+            ):
+                reset_login_attempts(username)
+                return user
+
+            notification_required = register_failed_attempt(
+                username
             )
 
-        except User.DoesNotExist:
-            User().set_password(password)
+            if (
+                notification_required
+                and user.email_verified_at is not None
+                and user.email
+            ):
+                recipient = user.email
+
+                transaction.on_commit(
+                    lambda: send_login_security_email(
+                        email=recipient,
+                        language="en",
+                    ),
+                    robust=True,
+                )
+
             return None
-
-        if (
-            user.check_password(password)
-            and self.user_can_authenticate(user)
-        ):
-            return user
-
-        return None
 
     async def aauthenticate(
         self,
@@ -60,28 +132,12 @@ class CaseInsensitiveModelBackend(ModelBackend):
         password=None,
         **kwargs,
     ):
-        if username is None:
-            username = kwargs.get(User.USERNAME_FIELD)
-
-        if username is None or password is None:
-            return None
-
-        try:
-            user = await User._default_manager.aget(
-                username__iexact=username
-            )
-
-        except User.DoesNotExist:
-            await sync_to_async(
-                User().set_password
-            )(password)
-
-            return None
-
-        if (
-            await user.acheck_password(password)
-            and self.user_can_authenticate(user)
-        ):
-            return user
-
-        return None
+        return await sync_to_async(
+            self.authenticate,
+            thread_sensitive=True,
+        )(
+            request,
+            username=username,
+            password=password,
+            **kwargs,
+        )

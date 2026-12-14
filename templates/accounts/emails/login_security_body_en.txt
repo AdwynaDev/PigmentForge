@@ -1,0 +1,13 @@
+PigmentForge - Security alert
+
+We have detected {{ failed_attempts }} unsuccessful sign-in attempts associated with your account.
+
+Sign-in has been temporarily blocked for {{ lock_minutes }} minutes.
+
+If you did not make these attempts, we recommend reviewing your account security and changing your password if you suspect it has been compromised.
+
+Never share your password or security codes.
+
+The PigmentForge Team
+
+Master your painting arsenal.

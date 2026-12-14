@@ -308,3 +308,7 @@ class LegalAcceptance(models.Model):
 
 
 from .activation_models import EmailVerificationToken
+
+from .login_security_models import LoginAttemptState
+
+from .login_ip_models import LoginIPState

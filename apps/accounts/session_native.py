@@ -9,6 +9,12 @@ from .session_security import (
     hash_session_key,
     is_session_valid,
 )
+from .two_factor_session import (
+    clear_two_factor_proof,
+    get_enabled_configuration,
+    has_verified_two_factor_session,
+    mark_two_factor_verified,
+)
 
 
 class SessionRotationError(Exception):
@@ -62,6 +68,19 @@ def rotate_current_session(request):
             if not is_session_valid(session, user):
                 raise SessionRotationError()
 
+            configuration = get_enabled_configuration(user)
+
+            preserve_two_factor = (
+                configuration is not None
+                and has_verified_two_factor_session(request)
+            )
+
+            if configuration is not None:
+                if not preserve_two_factor:
+                    raise SessionRotationError()
+
+            clear_two_factor_proof(request)
+
             request.session.cycle_key()
 
             new_key = request.session.session_key
@@ -72,6 +91,10 @@ def rotate_current_session(request):
                 new_session_key=new_key,
             ):
                 raise SessionRotationError()
+
+            if preserve_two_factor:
+                if not mark_two_factor_verified(request):
+                    raise SessionRotationError()
 
             request.session.set_expiry(
                 get_effective_expiration(

@@ -15,6 +15,9 @@ from .reauthentication_security import verify_current_password
 from .username_security import validate_username_security
 
 
+from .two_factor_guard import require_two_factor_confirmation
+
+
 User = get_user_model()
 
 USERNAME_CHANGE_INTERVAL = timedelta(days=30)
@@ -82,6 +85,8 @@ def change_account_username(
             code="invalid_current_password",
         )
 
+
+
     try:
         with transaction.atomic():
             user = User.objects.select_for_update().get(
@@ -134,6 +139,13 @@ def change_account_username(
                     _("This username is unavailable."),
                     code="username_unavailable",
                 )
+
+            request.user = user
+
+            require_two_factor_confirmation(
+                request=request,
+                action="change_username",
+            )
 
             user.username = new_username
             user.username_changed_at = timezone.now()

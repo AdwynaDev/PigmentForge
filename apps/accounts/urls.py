@@ -39,10 +39,67 @@ from .email_change_views import (
     email_change_complete,
 )
 
+from .two_factor_login_views import (
+    two_factor_login,
+    cancel_two_factor_login,
+)
+from .two_factor_management_views import (
+    two_factor_settings,
+    two_factor_manage_verify,
+    cancel_two_factor_management,
+)
+
+from .two_factor_resend_views import resend_two_factor_login
+
+from .two_factor_reauthentication_views import (
+    request_step_up,
+    verify_step_up,
+)
+
 app_name = "accounts"
 
 
 urlpatterns = [
+    path(
+        "security/verification/confirm/",
+        verify_step_up,
+        name="step_up_verify",
+    ),
+    path(
+        "security/verification/<str:action>/",
+        request_step_up,
+        name="step_up_request",
+    ),
+    path(
+        "login/verification/resend/",
+        resend_two_factor_login,
+        name="two_factor_login_resend",
+    ),
+    path(
+        "login/verification/",
+        two_factor_login,
+        name="two_factor_login",
+    ),
+    path(
+        "login/verification/cancel/",
+        cancel_two_factor_login,
+        name="two_factor_login_cancel",
+    ),
+    path(
+        "security/two-factor/",
+        two_factor_settings,
+        name="two_factor_settings",
+    ),
+    path(
+        "security/two-factor/verify/",
+        two_factor_manage_verify,
+        name="two_factor_manage_verify",
+    ),
+    path(
+        "security/two-factor/cancel/",
+        cancel_two_factor_management,
+        name="two_factor_manage_cancel",
+    ),
     path(
         "profile/email/",
         change_email,

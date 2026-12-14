@@ -1,3 +1,5 @@
+from .two_factor_navigation import redirect_for_step_up
+
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.shortcuts import redirect, render
@@ -23,6 +25,14 @@ from .username_change_forms import UsernameChangeForm
     redirect_field_name=None,
 )
 def change_username(request):
+    verification_redirect = redirect_for_step_up(
+        request=request,
+        action="change_username",
+    )
+
+    if verification_redirect is not None:
+        return verification_redirect
+
     if request.method == "POST":
         form = UsernameChangeForm(request.POST)
 

@@ -19,6 +19,9 @@ from .reauthentication import (
 from .reauthentication_security import verify_current_password
 
 
+from .two_factor_guard import require_two_factor_confirmation
+
+
 User = get_user_model()
 
 EMAIL_CHANGE_TIMEOUT = timedelta(minutes=30)
@@ -65,6 +68,7 @@ def request_email_change(
             ),
             code="invalid_current_password",
         )
+
 
     with transaction.atomic():
         user = User.objects.select_for_update().get(
@@ -136,6 +140,13 @@ def request_email_change(
             revoked_at__isnull=True,
         ).update(
             revoked_at=now,
+        )
+
+        request.user = user
+
+        require_two_factor_confirmation(
+            request=request,
+            action="change_email",
         )
 
         token = generate_email_change_token()

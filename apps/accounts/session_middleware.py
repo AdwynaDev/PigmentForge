@@ -6,6 +6,10 @@ from .session_security import (
     hash_session_key,
     validate_and_touch_session,
 )
+from .two_factor_session import (
+    get_enabled_configuration,
+    has_verified_two_factor_session,
+)
 
 
 class SessionSecurityMiddleware:
@@ -23,6 +27,15 @@ class SessionSecurityMiddleware:
             )
 
             if not valid:
+                logout(request)
+
+            elif (
+                get_enabled_configuration(request.user)
+                is not None
+                and not has_verified_two_factor_session(
+                    request
+                )
+            ):
                 logout(request)
 
             else:

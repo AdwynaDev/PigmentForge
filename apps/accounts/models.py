@@ -332,3 +332,6 @@ from .two_factor_models import (
     TwoFactorChallenge,
     TwoFactorRecoveryCode,
 )
+
+
+from .two_factor_proof_models import TwoFactorActionProof

@@ -23,6 +23,15 @@ from .session_security import (
 from .email_change_security import revoke_pending_email_changes
 
 
+from .two_factor_guard import require_two_factor_confirmation
+
+
+from .two_factor_session import (
+    get_enabled_configuration,
+    has_verified_two_factor_session,
+    mark_two_factor_verified,
+)
+
 User = get_user_model()
 
 
@@ -82,6 +91,7 @@ def change_account_password(
     if language not in {"fr", "en"}:
         language = "en"
 
+
     with transaction.atomic():
         user = User.objects.select_for_update().get(
             pk=request.user.pk
@@ -110,6 +120,15 @@ def change_account_password(
                 code="invalid_session",
             )
 
+        require_two_factor_confirmation(
+            request=request,
+            action="change_password",
+        )
+
+        preserve_two_factor = (
+            has_verified_two_factor_session(request)
+        )
+
         revoke_pending_email_changes(user=user)
 
         user.set_password(new_password)
@@ -118,6 +137,13 @@ def change_account_password(
         request.session[HASH_SESSION_KEY] = (
             user.get_session_auth_hash()
         )
+
+        if preserve_two_factor:
+            if not mark_two_factor_verified(request):
+                raise ValidationError(
+                    _("Two-factor verification failed."),
+                    code="invalid_two_factor_session",
+                )
 
         rotation_succeeded = rotate_current_session(
             request

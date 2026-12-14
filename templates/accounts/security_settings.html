@@ -38,7 +38,22 @@
         </dd>
 
         <dt>{% trans "Two-factor authentication" %}</dt>
-        <dd>{% trans "Coming soon" %}</dd>
+        <dd>
+            {% if two_factor_enabled %}
+                <span class="status-success">
+                    {% trans "Enabled" %}
+                </span>
+            {% else %}
+                {% trans "Disabled" %}
+            {% endif %}
+        </dd>
+
+        {% if two_factor_enabled %}
+
+            <dt>{% trans "Remaining recovery codes" %}</dt>
+            <dd>{{ recovery_count }}</dd>
+
+        {% endif %}
 
         <dt>{% trans "Login attempt protection" %}</dt>
         <dd class="status-success">
@@ -112,10 +127,20 @@
 
     </a>
 
-    <section class="dashboard-card card-unavailable">
+    <a class="dashboard-card card-link"
+       href="{% url 'accounts:two_factor_settings' %}">
+
         <h3>{% trans "Two-factor authentication" %}</h3>
-        <p>{% trans "Coming soon" %}</p>
-    </section>
+
+        <p>
+            {% if two_factor_enabled %}
+                {% trans "Manage your verification settings." %}
+            {% else %}
+                {% trans "Add an extra layer of account protection." %}
+            {% endif %}
+        </p>
+
+    </a>
 
     <section class="dashboard-card card-unavailable">
         <h3>{% trans "Security history" %}</h3>

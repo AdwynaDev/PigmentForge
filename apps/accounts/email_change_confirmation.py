@@ -16,6 +16,13 @@ from .reauthentication import (
 from .session_security import revoke_other_sessions
 
 
+from .two_factor_session import (
+    get_enabled_configuration,
+    has_verified_two_factor_session,
+    clear_two_factor_proof,
+)
+from .session_security import revoke_all_sessions
+
 User = get_user_model()
 
 
@@ -96,6 +103,16 @@ def confirm_email_change(*, request, token):
                     code="email_unavailable",
                 )
 
+            request.user = user
+
+            two_factor_enabled = (
+                get_enabled_configuration(user) is not None
+            )
+
+            if two_factor_enabled:
+                if not has_verified_two_factor_session(request):
+                    raise invalid_email_change()
+
             old_email = user.email
 
             user.email = pending.new_email
@@ -116,10 +133,15 @@ def confirm_email_change(*, request, token):
                 update_fields=["used_at"]
             )
 
-            revoke_other_sessions(
-                user=user,
-                current_session_key=request.session.session_key,
-            )
+            if two_factor_enabled:
+                revoke_all_sessions(user=user)
+                clear_two_factor_proof(request)
+
+            else:
+                revoke_other_sessions(
+                    user=user,
+                    current_session_key=request.session.session_key,
+                )
 
     except IntegrityError:
         raise ValidationError(

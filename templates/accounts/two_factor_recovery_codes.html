@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Recovery codes" %} — PigmentForge{% endblock %}
+
+{% block content %}
+
+<h1>{% trans "Recovery codes" %}</h1>
+
+<section class="dashboard-panel">
+
+    <p class="status-success">
+        {% trans "Two-factor authentication has been enabled." %}
+    </p>
+
+    <p>
+        {% trans "Save these codes in a secure location. They will only be displayed once." %}
+    </p>
+
+    <p>
+        {% trans "Each recovery code can only be used once." %}
+    </p>
+
+    <ul>
+
+        {% for code in recovery_codes %}
+            <li><code>{{ code }}</code></li>
+        {% endfor %}
+
+    </ul>
+
+    <p>
+        {% trans "Never share your recovery codes." %}
+    </p>
+
+    <a href="{% url 'accounts:two_factor_settings' %}">
+        {% trans "I have saved my recovery codes" %}
+    </a>
+
+</section>
+
+{% endblock %}

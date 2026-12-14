@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Verify your identity" %} — PigmentForge{% endblock %}
+
+{% block content %}
+
+<h1>{% trans "Verify your identity" %}</h1>
+
+<section class="dashboard-panel">
+
+    <p>
+        {% trans "Enter the verification code sent to your email address." %}
+    </p>
+
+    <p>
+        {% trans "Once verified, you have five minutes to complete your operation." %}
+    </p>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            {% trans "Verify and continue" %}
+        </button>
+
+    </form>
+
+    <p>
+        <a href="{% url 'accounts:security_settings' %}">
+            {% trans "Back to security settings" %}
+        </a>
+    </p>
+
+</section>
+
+{% endblock %}

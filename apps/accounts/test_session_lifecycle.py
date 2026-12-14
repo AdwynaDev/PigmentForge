@@ -244,7 +244,11 @@ def test_promotion_restricts_native_expiration(client, user):
         reverse("accounts:dashboard")
     )
 
-    assert response.status_code == 200
+    assert response.status_code == 302
+
+    assert response.url == reverse(
+        "accounts:two_factor_settings"
+    )
 
     session.refresh_from_db()
 

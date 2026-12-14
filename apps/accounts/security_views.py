@@ -6,6 +6,8 @@ from django.views.decorators.http import require_safe
 from .session_management import get_active_sessions
 from .session_policy import get_session_policy
 from .session_security import hash_session_key
+from .two_factor_management import is_two_factor_enabled
+from .two_factor_models import TwoFactorRecoveryCode
 
 
 @never_cache
@@ -41,6 +43,16 @@ def security_settings(request):
         ),
     )
 
+    two_factor_enabled = is_two_factor_enabled(
+        request.user
+    )
+
+    recovery_count = TwoFactorRecoveryCode.objects.filter(
+        user=request.user,
+        used_at__isnull=True,
+        revoked_at__isnull=True,
+    ).count()
+
     context = {
         "active_session_count": len(sessions),
         "current_session": current_session,
@@ -51,6 +63,8 @@ def security_settings(request):
         "absolute_timeout_hours": int(
             policy.absolute_timeout.total_seconds() / 3600
         ),
+        "two_factor_enabled": two_factor_enabled,
+        "recovery_count": recovery_count,
     }
 
     return render(

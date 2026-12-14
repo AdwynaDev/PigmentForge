@@ -35,6 +35,12 @@
         {% trans "This activation link is invalid or has expired." %}
     </p>
 
+    <p>
+        <a href="{% url 'accounts:resend_activation' %}">
+            {% trans "Request a new activation link" %}
+        </a>
+    </p>
+
 {% endif %}
 
 <p>

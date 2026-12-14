@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+
+<h1>{% trans "Connected devices" %}</h1>
+
+<p>
+    {% trans "Manage your active sessions and disconnect devices you no longer use." %}
+</p>
+
+<form method="post" action="{% url 'accounts:disconnect_other_devices' %}">
+    {% csrf_token %}
+
+    <button type="submit">
+        {% trans "Disconnect all other devices" %}
+    </button>
+</form>
+
+<hr>
+
+{% for device in devices %}
+
+    <section>
+
+        <h2>
+            {% if device.is_current %}
+                {% trans "Current device" %}
+            {% else %}
+                {% trans "Connected device" %}
+            {% endif %}
+        </h2>
+
+        <p>
+            {% trans "Browser" %}:
+            {{ device.user_agent|default:"—" }}
+        </p>
+
+        <p>
+            {% trans "Signed in" %}:
+            {{ device.created_at }}
+        </p>
+
+        <p>
+            {% trans "Last activity" %}:
+            {{ device.last_activity_at }}
+        </p>
+
+        <p>
+            {% trans "Remember me" %}:
+
+            {% if device.remember_me %}
+                {% trans "Yes" %}
+            {% else %}
+                {% trans "No" %}
+            {% endif %}
+        </p>
+
+        {% if not device.is_current %}
+
+            <form method="post" action="{% url 'accounts:disconnect_device' device.id %}">
+                {% csrf_token %}
+
+                <button type="submit">
+                    {% trans "Disconnect this device" %}
+                </button>
+            </form>
+
+        {% endif %}
+
+    </section>
+
+    <hr>
+
+{% empty %}
+
+    <p>{% trans "No active sessions." %}</p>
+
+{% endfor %}
+
+<a href="{% url 'accounts:dashboard' %}">
+    {% trans "Back to dashboard" %}
+</a>
+
+{% endblock %}

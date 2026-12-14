@@ -1,9 +1,14 @@
 from django.contrib.auth import login, logout
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.debug import sensitive_post_parameters
-from django.views.decorators.http import require_http_methods
+from django.views.decorators.http import (
+    require_http_methods,
+    require_POST,
+    require_safe,
+)
 
 from .login_forms import LoginForm
 
@@ -23,6 +28,10 @@ def sign_in(request):
         )
 
         if form.is_valid():
+            request.pigmentforge_remember_me = (
+                form.cleaned_data["remember_me"]
+            )
+
             login(
                 request,
                 form.get_user(),
@@ -42,7 +51,7 @@ def sign_in(request):
 
 @never_cache
 @csrf_protect
-@require_http_methods(["POST"])
+@require_POST
 def sign_out(request):
     logout(request)
 
@@ -50,11 +59,12 @@ def sign_out(request):
 
 
 @never_cache
-@require_http_methods(["GET"])
+@require_safe
+@login_required(
+    login_url="accounts:login",
+    redirect_field_name=None,
+)
 def dashboard(request):
-    if not request.user.is_authenticated:
-        return redirect("accounts:login")
-
     return render(
         request,
         "accounts/dashboard.html",

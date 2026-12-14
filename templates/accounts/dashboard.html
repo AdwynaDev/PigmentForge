@@ -6,12 +6,18 @@
 <h1>{% trans "Dashboard" %}</h1>
 
 <p>
-    {% trans "Welcome" %}, {{ request.user.username }}.
+    {% trans "Welcome" %}, {{ user.username }}.
 </p>
 
+<h2>{% trans "Account security" %}</h2>
+
 <p>
-    {% trans "You are signed in to PigmentForge." %}
+    <a href="{% url 'accounts:connected_devices' %}">
+        {% trans "Connected devices" %}
+    </a>
 </p>
+
+<hr>
 
 <form method="post" action="{% url 'accounts:logout' %}">
     {% csrf_token %}
@@ -20,11 +26,5 @@
         {% trans "Sign out" %}
     </button>
 </form>
-
-<p>
-    <a href="{% url 'core:home' %}">
-        {% trans "Back to home" %}
-    </a>
-</p>
 
 {% endblock %}

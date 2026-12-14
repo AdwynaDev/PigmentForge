@@ -26,6 +26,12 @@ class LoginForm(AuthenticationForm):
         ),
     )
 
+    remember_me = forms.BooleanField(
+        label=_("Remember me"),
+        required=False,
+        initial=False,
+    )
+
     error_messages = {
         "invalid_login": _(
             "Invalid username or password."

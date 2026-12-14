@@ -1,10 +1,20 @@
 from django.urls import path
 
-from . import (
-    activation_resend_views,
-    activation_views,
-    login_views,
-    views,
+from . import views
+from .activation_views import activate
+from .activation_resend_views import (
+    resend_activation,
+    resend_activation_complete,
+)
+from .login_views import (
+    dashboard,
+    sign_in,
+    sign_out,
+)
+from .session_views import (
+    connected_devices,
+    disconnect_device,
+    disconnect_other_devices,
 )
 
 
@@ -24,32 +34,47 @@ urlpatterns = [
     ),
     path(
         "activate/resend/",
-        activation_resend_views.resend_activation,
+        resend_activation,
         name="resend_activation",
     ),
     path(
         "activate/resend/complete/",
-        activation_resend_views.resend_activation_complete,
+        resend_activation_complete,
         name="resend_activation_complete",
     ),
     path(
         "activate/<str:token>/",
-        activation_views.activate,
+        activate,
         name="activate",
     ),
     path(
         "login/",
-        login_views.sign_in,
+        sign_in,
         name="login",
     ),
     path(
         "logout/",
-        login_views.sign_out,
+        sign_out,
         name="logout",
     ),
     path(
         "dashboard/",
-        login_views.dashboard,
+        dashboard,
         name="dashboard",
+    ),
+    path(
+        "security/devices/",
+        connected_devices,
+        name="connected_devices",
+    ),
+    path(
+        "security/devices/disconnect-others/",
+        disconnect_other_devices,
+        name="disconnect_other_devices",
+    ),
+    path(
+        "security/devices/<int:session_id>/disconnect/",
+        disconnect_device,
+        name="disconnect_device",
     ),
 ]

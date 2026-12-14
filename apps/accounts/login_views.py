@@ -11,6 +11,8 @@ from django.views.decorators.http import (
 )
 
 from .login_forms import LoginForm
+from .session_management import get_active_sessions
+from .session_policy import is_privileged_user
 
 
 @sensitive_post_parameters("password")
@@ -65,7 +67,22 @@ def sign_out(request):
     redirect_field_name=None,
 )
 def dashboard(request):
+    active_sessions = get_active_sessions(
+        user=request.user
+    )
+
+    context = {
+        "active_session_count": len(active_sessions),
+        "email_verified": (
+            request.user.email_verified_at is not None
+        ),
+        "is_privileged_account": is_privileged_user(
+            request.user
+        ),
+    }
+
     return render(
         request,
         "accounts/dashboard.html",
+        context,
     )

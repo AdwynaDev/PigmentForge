@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "My account" %} — PigmentForge{% endblock %}
+
+{% block content %}
+
+<h1>{% trans "My account" %}</h1>
+
+<section class="dashboard-panel">
+
+    <h2>{% trans "Personal information" %}</h2>
+
+    <dl class="account-details">
+
+        <dt>{% trans "Username" %}</dt>
+        <dd>{{ user.username }}</dd>
+
+        <dt>{% trans "Email address" %}</dt>
+        <dd>{{ user.email }}</dd>
+
+        <dt>{% trans "Member since" %}</dt>
+        <dd>{{ user.date_joined|date:"DATE_FORMAT" }}</dd>
+
+        <dt>{% trans "Age confirmation" %}</dt>
+        <dd>
+            {% if user.age_confirmed_at %}
+                {% trans "Confirmed" %}
+            {% else %}
+                {% trans "Not confirmed" %}
+            {% endif %}
+        </dd>
+
+    </dl>
+
+</section>
+
+<section class="dashboard-panel">
+
+    <h2>{% trans "Account security" %}</h2>
+
+    <dl class="account-details">
+
+        <dt>{% trans "Email verification" %}</dt>
+        <dd>
+            {% if user.email_verified_at %}
+                {% trans "Verified" %}
+            {% else %}
+                {% trans "Not verified" %}
+            {% endif %}
+        </dd>
+
+        <dt>{% trans "Verification date" %}</dt>
+        <dd>
+            {{ user.email_verified_at|date:"DATETIME_FORMAT"|default:"—" }}
+        </dd>
+
+        <dt>{% trans "Last sign in" %}</dt>
+        <dd>
+            {{ user.last_login|date:"DATETIME_FORMAT"|default:"—" }}
+        </dd>
+
+    </dl>
+
+    <p>
+        <a href="{% url 'accounts:connected_devices' %}">
+            {% trans "Manage connected devices" %}
+        </a>
+    </p>
+
+</section>
+
+<h2>{% trans "Account management" %}</h2>
+
+<div class="dashboard-grid">
+
+    <a class="dashboard-card card-link"
+   href="{% url 'accounts:change_username' %}">
+
+    <h3>{% trans "Change username" %}</h3>
+
+    <p>{% trans "Update your public username." %}</p>
+
+</a>
+
+    <a class="dashboard-card card-link"
+   href="{% url 'accounts:change_email' %}">
+
+    <h3>{% trans "Change email address" %}</h3>
+
+    <p>{% trans "Update your verified email address." %}</p>
+
+</a>
+
+    <a class="dashboard-card card-link"
+       href="{% url 'accounts:change_password' %}">
+
+        <h3>{% trans "Change password" %}</h3>
+
+        <p>{% trans "Update your account password." %}</p>
+
+    </a>
+
+    <section class="dashboard-card card-unavailable">
+        <h3>{% trans "Personal data export" %}</h3>
+        <p>{% trans "Coming soon" %}</p>
+    </section>
+
+    <section class="dashboard-card card-unavailable">
+        <h3>{% trans "Deactivate account" %}</h3>
+        <p>{% trans "Coming soon" %}</p>
+    </section>
+
+    <section class="dashboard-card card-unavailable">
+        <h3>{% trans "Delete account" %}</h3>
+        <p>{% trans "Coming soon" %}</p>
+    </section>
+
+</div>
+
+{% endblock %}

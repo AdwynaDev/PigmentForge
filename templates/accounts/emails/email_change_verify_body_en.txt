@@ -1,0 +1,16 @@
+Hello,
+
+An email address change has been requested.
+
+To verify your new email address, use this link:
+
+{{ verification_url }}
+
+This link is valid for 30 minutes and can only be used once.
+
+You must be signed in to the associated account.
+
+If you did not request this change, ignore this email.
+
+The PigmentForge team
+Master your painting arsenal.

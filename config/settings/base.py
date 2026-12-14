@@ -237,3 +237,6 @@ AUTHENTICATION_BACKENDS = [
 
 # Development-only authentication exception
 ALLOW_UNVERIFIED_DEV_SUPERUSER = False
+
+# Password reset security
+PASSWORD_RESET_TIMEOUT = 30 * 60

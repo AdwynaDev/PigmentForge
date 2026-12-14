@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Security settings" %} — PigmentForge{% endblock %}
+
+{% block content %}
+
+<h1>{% trans "Security settings" %}</h1>
+
+<p class="muted">
+    {% trans "Manage the security of your PigmentForge account." %}
+</p>
+
+<section class="dashboard-panel">
+
+    <h2>{% trans "Account protection" %}</h2>
+
+    <dl class="account-details">
+
+        <dt>{% trans "Email verification" %}</dt>
+        <dd>
+            {% if user.email_verified_at %}
+                <span class="status-success">
+                    {% trans "Verified" %}
+                </span>
+            {% else %}
+                {% trans "Not verified" %}
+            {% endif %}
+        </dd>
+
+        <dt>{% trans "Password" %}</dt>
+        <dd>
+            {% if user.has_usable_password %}
+                {% trans "Configured" %}
+            {% else %}
+                {% trans "Not configured" %}
+            {% endif %}
+        </dd>
+
+        <dt>{% trans "Two-factor authentication" %}</dt>
+        <dd>{% trans "Coming soon" %}</dd>
+
+        <dt>{% trans "Login attempt protection" %}</dt>
+        <dd class="status-success">
+            {% trans "Enabled" %}
+        </dd>
+
+    </dl>
+
+</section>
+
+<section class="dashboard-panel">
+
+    <h2>{% trans "Current session policy" %}</h2>
+
+    <dl class="account-details">
+
+        <dt>{% trans "Active sessions" %}</dt>
+        <dd>{{ active_session_count }}</dd>
+
+        <dt>{% trans "Remember me" %}</dt>
+        <dd>
+            {% if remember_me_enabled %}
+                {% trans "Enabled" %}
+            {% else %}
+                {% trans "Disabled" %}
+            {% endif %}
+        </dd>
+
+        <dt>{% trans "Inactivity timeout" %}</dt>
+        <dd>
+            {{ idle_timeout_minutes }}
+            {% trans "minutes" %}
+        </dd>
+
+        <dt>{% trans "Maximum session duration" %}</dt>
+        <dd>
+            {{ absolute_timeout_hours }}
+            {% trans "hours" %}
+        </dd>
+
+        <dt>{% trans "Session started" %}</dt>
+        <dd>
+            {{ current_session.created_at|date:"DATETIME_FORMAT"|default:"—" }}
+        </dd>
+
+        <dt>{% trans "Stored absolute expiration" %}</dt>
+        <dd>
+            {{ current_session.absolute_expires_at|date:"DATETIME_FORMAT"|default:"—" }}
+        </dd>
+
+    </dl>
+
+    <p>
+        <a href="{% url 'accounts:connected_devices' %}">
+            {% trans "Manage connected devices" %}
+        </a>
+    </p>
+
+</section>
+
+<h2>{% trans "Security management" %}</h2>
+
+<div class="dashboard-grid">
+
+    <a class="dashboard-card card-link"
+       href="{% url 'accounts:change_password' %}">
+
+        <h3>{% trans "Change password" %}</h3>
+
+        <p>{% trans "Update your account password." %}</p>
+
+    </a>
+
+    <section class="dashboard-card card-unavailable">
+        <h3>{% trans "Two-factor authentication" %}</h3>
+        <p>{% trans "Coming soon" %}</p>
+    </section>
+
+    <section class="dashboard-card card-unavailable">
+        <h3>{% trans "Security history" %}</h3>
+        <p>{% trans "Coming soon" %}</p>
+    </section>
+
+    <section class="dashboard-card card-unavailable">
+        <h3>{% trans "Security notifications" %}</h3>
+        <p>{% trans "Coming soon" %}</p>
+    </section>
+
+</div>
+
+{% endblock %}

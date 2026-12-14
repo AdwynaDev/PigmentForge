@@ -1,11 +1,14 @@
 {% extends "base.html" %}
 {% load i18n %}
 
+{% block title %}{% trans "Sign in" %} — PigmentForge{% endblock %}
+
 {% block content %}
 
 <h1>{% trans "Sign in" %}</h1>
 
 <form method="post">
+
     {% csrf_token %}
 
     {{ form.non_field_errors }}
@@ -22,10 +25,23 @@
         {{ form.password.errors }}
     </p>
 
+    <p>
+        {{ form.remember_me }}
+        {{ form.remember_me.label_tag }}
+        {{ form.remember_me.errors }}
+    </p>
+
     <button type="submit">
         {% trans "Sign in" %}
     </button>
+
 </form>
+    <p>
+        <a href="{% url 'accounts:password_reset' %}">
+            {% trans "Forgot password?" %}
+        </a>
+    </p>
+
 
 <p>
     <a href="{% url 'accounts:register' %}">

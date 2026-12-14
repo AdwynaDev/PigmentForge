@@ -60,6 +60,11 @@ class User(AbstractUser):
         default=None,
     )
 
+    password_reset_version = models.PositiveBigIntegerField(
+        default=0,
+        editable=False,
+    )
+
     REQUIRED_FIELDS = ["email"]
 
     class Meta:
@@ -314,3 +319,16 @@ from .login_security_models import LoginAttemptState
 from .login_ip_models import LoginIPState
 
 from .session_models import UserSession
+
+
+from .password_reset_models import PasswordResetRequestState
+
+
+from .email_change_models import EmailChangeRequest
+
+
+from .two_factor_models import (
+    TwoFactorSettings,
+    TwoFactorChallenge,
+    TwoFactorRecoveryCode,
+)

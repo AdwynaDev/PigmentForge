@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 from datetime import timedelta
 
+from .account_roles import PRIVILEGED_GROUPS
+
 
 @dataclass(frozen=True, slots=True)
 class SessionPolicy:
@@ -34,12 +36,7 @@ def is_privileged_user(user):
     return (
         user.is_superuser
         or user.is_staff
-        or user.groups.filter(
-            name__in=[
-                "Administrators",
-                "Moderators",
-            ]
-        ).exists()
+        or user.groups.filter(name__in=PRIVILEGED_GROUPS).exists()
     )
 
 

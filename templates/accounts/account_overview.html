@@ -20,6 +20,9 @@
         <dt>{% trans "Email address" %}</dt>
         <dd>{{ user.email }}</dd>
 
+        <dt>{% trans "Account roles" %}</dt>
+        <dd>{{ role_labels|join:", " }}</dd>
+
         <dt>{% trans "Member since" %}</dt>
         <dd>{{ user.date_joined|date:request.forge_date }}</dd>
 

@@ -1,6 +1,7 @@
 from django.urls import path
 
 from . import views
+from .administration import administration
 from .preference_views import (
     guest_language,
     preference_section,
@@ -81,6 +82,7 @@ app_name = "accounts"
 
 
 urlpatterns = [
+    path("administration/", administration, name="administration"),
     path("profile/keep/", keep_account, name="keep_account"),
     path("restore/", restore_request, name="restore_request"),
     path("restore/confirm/", restore_confirm, name="restore_confirm"),

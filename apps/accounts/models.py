@@ -71,6 +71,11 @@ class User(AbstractUser):
         verbose_name = _("user")
         verbose_name_plural = _("users")
 
+        permissions = [
+            ("view_account_metrics", "Can view aggregate account and verification counts"),
+            ("view_lifecycle_metrics", "Can view aggregate account hold counts"),
+        ]
+
         constraints = (
             models.UniqueConstraint(
                 Lower("username"),

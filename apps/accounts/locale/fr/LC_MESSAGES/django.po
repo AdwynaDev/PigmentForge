@@ -49,6 +49,9 @@ msgstr "Activation du compte"
 msgid "Account deactivation"
 msgstr "Désactivation du compte"
 
+msgid "Account deactivation and deletion"
+msgstr "Désactivation et suppression des comptes"
+
 msgid "Account deletion cancellation"
 msgstr "Annulation de la suppression du compte"
 
@@ -73,6 +76,9 @@ msgstr "Réactivation du compte"
 msgid "Account registration"
 msgstr "Création du compte"
 
+msgid "Account roles"
+msgstr "Rôles du compte"
+
 msgid "Account security"
 msgstr "Sécurité du compte"
 
@@ -87,6 +93,9 @@ msgstr "Levée de la suspension du compte"
 
 msgid "Account type"
 msgstr "Type de compte"
+
+msgid "Accounts and sign-in security"
+msgstr "Comptes et sécurité des connexions"
 
 msgid "Accounts with privileged roles cannot be deactivated or deleted here."
 msgstr "Vous ne pouvez pas désactiver ni supprimer un compte à privilèges depuis cette page."
@@ -103,6 +112,9 @@ msgstr "Demande d’activation reçue"
 msgid "Active"
 msgstr "Actif"
 
+msgid "Active accounts with a verified email address"
+msgstr "Comptes actifs avec une adresse e-mail vérifiée"
+
 msgid "Active sessions"
 msgstr "Sessions actives"
 
@@ -111,6 +123,9 @@ msgstr "Renforcez la protection de votre compte."
 
 msgid "Additional identity verification is required."
 msgstr "Une vérification supplémentaire de votre identité est nécessaire."
+
+msgid "Administrator"
+msgstr "Administrateur"
 
 msgid "Affected sessions"
 msgstr "Sessions concernées"
@@ -254,6 +269,9 @@ msgstr "Langue du navigateur"
 
 msgid "Cancel"
 msgstr "Annuler"
+
+msgid "Catalogue manager"
+msgstr "Gestionnaire du catalogue"
 
 msgid "Category"
 msgstr "Catégorie"
@@ -454,6 +472,12 @@ msgstr "Supprimer le compte"
 msgid "Deletion requested. You have 30 days to cancel."
 msgstr "Demande de suppression enregistrée. Vous avez 30 jours pour l’annuler."
 
+msgid "Deletion requests awaiting review after 30 days"
+msgstr "Demandes de suppression à examiner après 30 jours"
+
+msgid "Deletion requests within the cancellation period"
+msgstr "Demandes de suppression encore annulables"
+
 msgid "Development build"
 msgstr "Version de développement"
 
@@ -636,6 +660,9 @@ msgstr "Si votre inscription a abouti, vous recevrez un lien d’activation par 
 msgid "Inactive"
 msgstr "Inactif"
 
+msgid "Inactive accounts without a verified email address"
+msgstr "Comptes inactifs sans adresse e-mail vérifiée"
+
 msgid "Inactivity reminders"
 msgstr "Rappels d’inactivité"
 
@@ -800,6 +827,9 @@ msgstr "Membre"
 msgid "Member since"
 msgstr "Membre depuis"
 
+msgid "Moderator"
+msgstr "Modérateur"
+
 msgid "Multiple session revocation"
 msgstr "Fermeture de plusieurs sessions"
 
@@ -871,6 +901,9 @@ msgstr "Préférences de notification"
 
 msgid "Notifications"
 msgstr "Notifications"
+
+msgid "Of these, accounts with two-factor authentication"
+msgstr "Dont comptes avec double authentification"
 
 msgid "Off"
 msgstr "Désactivé"
@@ -1006,6 +1039,9 @@ msgstr "Publié"
 msgid "Quick access"
 msgstr "Accès rapide"
 
+msgid "Reaching the deadline does not automatically erase account data."
+msgstr "À la fin du délai, les données du compte restent conservées en attente d’examen."
+
 msgid "Reactivate account"
 msgstr "Réactiver le compte"
 
@@ -1025,6 +1061,9 @@ msgstr "Lue"
 
 msgid "Read status"
 msgstr "État de lecture"
+
+msgid "Read-only overview"
+msgstr "Vue d’ensemble en lecture seule"
 
 msgid "Reason"
 msgstr "Motif"
@@ -1261,12 +1300,19 @@ msgstr ""
 "Le délai d’inactivité repart de zéro à chaque connexion ou utilisation d’une session active."
 " Vous pouvez aussi confirmer ici que vous souhaitez conserver votre compte."
 
+msgctxt "PigmentForge staff panel"
+msgid "Site administration"
+msgstr "Administration du site"
+
 msgid "Site default"
 msgstr "Fuseau horaire du site"
 
 msgctxt "PigmentForge skip link"
 msgid "Skip to main content"
 msgstr "Aller au contenu principal"
+
+msgid "Staff member"
+msgstr "Membre de l’équipe"
 
 msgid "Standard"
 msgstr "Standard"
@@ -1291,6 +1337,9 @@ msgstr "Échéance maximale enregistrée"
 
 msgid "Success"
 msgstr "Réussite"
+
+msgid "Super administrator"
+msgstr "Super-administrateur"
 
 msgid "System"
 msgstr "Système"
@@ -1434,6 +1483,9 @@ msgstr "Trop de demandes. Veuillez réessayer plus tard."
 
 msgid "Too many verification requests."
 msgstr "Trop de demandes de vérification."
+
+msgid "Total accounts"
+msgstr "Nombre total de comptes"
 
 msgid "Two-factor authentication"
 msgstr "Authentification à deux facteurs"
@@ -1579,8 +1631,14 @@ msgstr "Consulter ou fermer des sessions"
 msgid "View security history"
 msgstr "Consulter l’historique de sécurité"
 
+msgid "View the account statistics available to you."
+msgstr "Consultez les statistiques des comptes selon vos droits d’accès."
+
 msgid "Violet"
 msgstr "Violet"
+
+msgid "Voluntarily deactivated accounts"
+msgstr "Comptes désactivés volontairement"
 
 msgid "Wait a moment before trying again."
 msgstr "Patientez un instant avant de réessayer."

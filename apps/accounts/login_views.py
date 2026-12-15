@@ -13,6 +13,7 @@ from django.views.decorators.http import (
     require_safe,
 )
 
+from .administration import administration_sections
 from .login_forms import LoginForm
 from .preference_services import landing_route
 from .session_management import get_active_sessions
@@ -109,6 +110,7 @@ def dashboard(request):
 
     context = {
         "active_session_count": len(active_sessions),
+        "show_administration": bool(administration_sections(request)),
         "email_verified": (
             request.user.email_verified_at is not None
         ),

@@ -90,6 +90,13 @@
 
 <div class="dashboard-grid">
 
+    {% if show_administration %}
+        <a class="dashboard-card card-link" href="{% url 'accounts:administration' %}">
+            <h3>{% trans "Site administration" context "PigmentForge staff panel" %}</h3>
+            <p>{% trans "View the account statistics available to you." %}</p>
+        </a>
+    {% endif %}
+
     <a class="dashboard-card card-link"
        href="{% url 'accounts:connected_devices' %}">
 

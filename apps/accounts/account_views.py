@@ -6,6 +6,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_POST, require_safe
 
+from .account_roles import account_role_labels
 from .inactivity_models import InactivityState
 from .inactivity_services import confirm_retention
 from .session_policy import is_privileged_user
@@ -24,7 +25,11 @@ def account_overview(request):
     return render(
         request,
         "accounts/account_overview.html",
-        {"allow_account_hold": allowed, "last_confirmation": last_confirmation},
+        {
+            "allow_account_hold": allowed,
+            "last_confirmation": last_confirmation,
+            "role_labels": account_role_labels(request.user),
+        },
     )
 
 

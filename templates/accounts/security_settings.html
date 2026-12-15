@@ -142,15 +142,26 @@
 
     </a>
 
-    <section class="dashboard-card card-unavailable">
-        <h3>{% trans "Security history" %}</h3>
-        <p>{% trans "Coming soon" %}</p>
-    </section>
+    <a class="dashboard-card card-link"
+       href="{% url 'accounts:security_history' %}">
 
-    <section class="dashboard-card card-unavailable">
+        <h3>{% trans "Security history" %}</h3>
+
+        <p>{% trans "Review your account security activity." %}</p>
+
+    </a>
+
+    <a class="dashboard-card card-link"
+       href="{% url 'accounts:notifications' %}">
+
         <h3>{% trans "Security notifications" %}</h3>
-        <p>{% trans "Coming soon" %}</p>
-    </section>
+
+        <p>
+            {% trans "Unread notifications" %}:
+            {{ unread_notification_count }}
+        </p>
+
+    </a>
 
 </div>
 

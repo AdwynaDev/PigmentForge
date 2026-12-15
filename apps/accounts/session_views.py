@@ -1,9 +1,15 @@
 from django.contrib.auth.decorators import login_required
+from django.db import transaction
 from django.shortcuts import redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_POST, require_safe
 
+from .security_events import (
+    EventType,
+    Outcome,
+    record_security_event,
+)
 from .session_management import (
     get_active_sessions,
     revoke_session_by_id,
@@ -56,11 +62,35 @@ def connected_devices(request):
     redirect_field_name=None,
 )
 def disconnect_device(request, session_id):
-    revoke_session_by_id(
-        user=request.user,
-        session_id=session_id,
-        current_session_key=request.session.session_key,
-    )
+    with transaction.atomic():
+        revoked = revoke_session_by_id(
+            user=request.user,
+            session_id=session_id,
+            current_session_key=request.session.session_key,
+        )
+
+        if revoked:
+            record_security_event(
+                user=request.user,
+                request=request,
+                event_type=EventType.SESSION_REVOKED,
+                outcome=Outcome.SUCCESS,
+                metadata={
+                    "reason": "user_requested",
+                    "count": 1,
+                },
+            )
+
+        else:
+            record_security_event(
+                user=request.user,
+                request=request,
+                event_type=EventType.SESSION_REVOKED,
+                outcome=Outcome.FAILURE,
+                metadata={
+                    "reason": "invalid_session",
+                },
+            )
 
     return redirect("accounts:connected_devices")
 
@@ -73,9 +103,22 @@ def disconnect_device(request, session_id):
     redirect_field_name=None,
 )
 def disconnect_other_devices(request):
-    revoke_other_sessions(
-        user=request.user,
-        current_session_key=request.session.session_key,
-    )
+    with transaction.atomic():
+        revoked_count = revoke_other_sessions(
+            user=request.user,
+            current_session_key=request.session.session_key,
+        )
+
+        if revoked_count > 0:
+            record_security_event(
+                user=request.user,
+                request=request,
+                event_type=EventType.SESSIONS_REVOKED,
+                outcome=Outcome.SUCCESS,
+                metadata={
+                    "reason": "user_requested",
+                    "count": revoked_count,
+                },
+            )
 
     return redirect("accounts:connected_devices")

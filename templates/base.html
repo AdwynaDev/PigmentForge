@@ -71,6 +71,18 @@
                         {% trans "Security settings" %}
                     </a>
 
+                    <a href="{% url 'accounts:security_history' %}">
+                        {% trans "Security history" %}
+                    </a>
+
+                    <a href="{% url 'accounts:notifications' %}">
+                        {% trans "Notifications" %}
+
+                        {% if unread_notification_count %}
+                            ({{ unread_notification_count }})
+                        {% endif %}
+                    </a>
+
                     <div class="nav-title">
                         {% trans "My arsenal" %}
                     </div>

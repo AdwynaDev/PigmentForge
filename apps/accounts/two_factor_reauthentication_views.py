@@ -1,3 +1,5 @@
+from .security_events import record_two_factor_request_rejection
+
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.shortcuts import redirect, render
@@ -51,6 +53,10 @@ def request_step_up(request, action):
             )
 
         except ValidationError as exc:
+            record_two_factor_request_rejection(
+                request=request, user=request.user, purpose="reauth",
+                action=action, error=exc,
+            )
             error = exc.messages[0]
 
         else:

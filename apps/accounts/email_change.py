@@ -7,6 +7,12 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from .security_events import (
+    EventType,
+    Outcome,
+    record_security_event,
+)
+
 from .email_change_models import EmailChangeRequest
 from .email_change_tokens import (
     generate_email_change_token,
@@ -158,6 +164,13 @@ def request_email_change(
             token_hash=hash_email_change_token(token),
             created_at=now,
             expires_at=now + EMAIL_CHANGE_TIMEOUT,
+        )
+
+        record_security_event(
+            user=user,
+            event_type=EventType.EMAIL_CHANGE_REQUESTED,
+            outcome=Outcome.SUCCESS,
+            request=request,
         )
 
         return {

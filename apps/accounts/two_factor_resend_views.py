@@ -1,3 +1,5 @@
+from .security_events import record_two_factor_request_rejection
+
 from django.core.exceptions import ValidationError
 from django.shortcuts import redirect, render
 from django.utils.translation import gettext_lazy as _
@@ -20,7 +22,8 @@ def resend_two_factor_login(request):
     if request.user.is_authenticated:
         return redirect("accounts:dashboard")
 
-    if get_pending_login(request) is None:
+    pending = get_pending_login(request)
+    if pending is None:
         clear_pending_login(request)
         return redirect("accounts:login")
 
@@ -28,6 +31,9 @@ def resend_two_factor_login(request):
         resend_login_code(request=request)
 
     except ValidationError as error:
+        record_two_factor_request_rejection(
+            request=request, user=pending["user"], purpose="login", error=error,
+        )
         if get_pending_login(request) is None:
             clear_pending_login(request)
             return redirect("accounts:login")

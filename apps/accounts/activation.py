@@ -9,6 +9,12 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from .security_events import (
+    EventType,
+    Outcome,
+    record_security_event,
+)
+
 from .activation_models import EmailVerificationToken
 
 
@@ -170,6 +176,12 @@ def activate_user(*, raw_token):
                 "is_active",
                 "email_verified_at",
             ]
+        )
+
+        record_security_event(
+            user=user,
+            event_type=EventType.EMAIL_VERIFIED,
+            outcome=Outcome.SUCCESS,
         )
 
         return user

@@ -7,6 +7,12 @@ from django.db import IntegrityError, transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from .security_events import (
+    EventType,
+    Outcome,
+    record_security_event,
+)
+
 from .reauthentication import (
     clear_reauthentication,
     has_valid_registered_session,
@@ -155,6 +161,13 @@ def change_account_username(
                     "username",
                     "username_changed_at",
                 ]
+            )
+
+            record_security_event(
+                user=user,
+                event_type=EventType.USERNAME_CHANGED,
+                outcome=Outcome.SUCCESS,
+                request=request,
             )
 
     except IntegrityError:

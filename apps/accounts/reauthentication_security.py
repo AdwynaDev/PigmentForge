@@ -2,6 +2,8 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.db import connection, transaction
 
+from .security_events import EventType, Outcome, record_security_event
+
 from .login_security import (
     hash_identifier,
     is_login_locked,
@@ -52,6 +54,11 @@ def verify_current_password(*, user, password):
     lock_reauthentication_identifier(identifier)
 
     if is_login_locked(identifier):
+        record_security_event(
+            user=user, event_type=EventType.SENSITIVE_ACTION_VERIFICATION,
+            outcome=Outcome.BLOCKED,
+            metadata={"method": "password", "reason": "account_locked"},
+        )
         return False
 
     current_user = User.objects.filter(
@@ -65,6 +72,11 @@ def verify_current_password(*, user, password):
 
     if not current_user.check_password(password):
         register_failed_attempt(identifier)
+        record_security_event(
+            user=current_user, event_type=EventType.SENSITIVE_ACTION_VERIFICATION,
+            outcome=Outcome.FAILURE,
+            metadata={"method": "password", "reason": "invalid_credentials"},
+        )
         return False
 
     reset_login_attempts(identifier)

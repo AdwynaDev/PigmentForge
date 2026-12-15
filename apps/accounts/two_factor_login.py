@@ -8,6 +8,12 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from .security_events import (
+    EventType,
+    Outcome,
+    record_security_event,
+)
+
 from .two_factor_challenges import (
     get_credential_binding,
     get_session_binding,
@@ -278,6 +284,31 @@ def verify_pending_login(*, request, code):
             session_key=request.session.session_key,
             code=code,
         )
+
+    recovery_method = normalize_recovery_code(code) is not None
+
+    record_security_event(
+        user=user,
+        request=request,
+        event_type=(
+            EventType.RECOVERY_CODE_USED
+            if recovery_method
+            else EventType.TWO_FACTOR_VERIFICATION
+        ),
+        outcome=(
+            Outcome.SUCCESS
+            if verified
+            else Outcome.FAILURE
+        ),
+        metadata={
+            "method": (
+                "recovery_code"
+                if recovery_method
+                else "email_otp"
+            ),
+            "purpose": "login",
+        },
+    )
 
     if not verified:
         return None

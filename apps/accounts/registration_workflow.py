@@ -4,6 +4,12 @@ from smtplib import SMTPException
 from django.conf import settings
 from django.db import transaction
 
+from .security_events import (
+    EventType,
+    Outcome,
+    record_security_event,
+)
+
 from .activation import issue_verification_token
 from .activation_email import send_activation_email
 from .registration import register_user
@@ -51,6 +57,12 @@ def register_and_send_activation(**registration_data):
 
         raw_token = issue_verification_token(
             user=user
+        )
+
+        record_security_event(
+            user=user,
+            event_type=EventType.ACCOUNT_REGISTERED,
+            outcome=Outcome.SUCCESS,
         )
 
         email = user.email

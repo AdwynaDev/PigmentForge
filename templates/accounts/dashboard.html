@@ -121,6 +121,20 @@
 
 </div>
 
+<section class="dashboard-panel">
+
+    <h2>{% trans "Security history" %}</h2>
+
+    <p>
+        {% trans "Review recent security activity on your account." %}
+    </p>
+
+    <a href="{% url 'accounts:security_history' %}">
+        {% trans "View security history" %}
+    </a>
+
+</section>
+
 <h2>{% trans "My arsenal" %}</h2>
 
 <div class="dashboard-grid">

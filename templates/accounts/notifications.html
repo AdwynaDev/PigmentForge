@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Notifications" %} — PigmentForge{% endblock %}
+
+{% block content %}
+
+<h1>{% trans "Notifications" %}</h1>
+
+<p class="muted">
+    {% trans "Manage your PigmentForge notifications." %}
+</p>
+
+<div class="dashboard-grid">
+
+    <section class="dashboard-card">
+
+        <div class="card-label">
+            {% trans "Unread notifications" %}
+        </div>
+
+        <div class="card-value">
+            {{ unread_notification_count }}
+        </div>
+
+    </section>
+
+    <section class="dashboard-card">
+
+        <div class="card-label">
+            {% trans "Matching notifications" %}
+        </div>
+
+        <div class="card-value">
+            {{ total_notifications }}
+        </div>
+
+    </section>
+
+</div>
+
+<section class="dashboard-panel">
+
+    <h2>{% trans "Manage notifications" %}</h2>
+
+    <form method="get" action="{% url 'accounts:notifications' %}">
+
+        <label for="status">
+            {% trans "Read status" %}
+        </label>
+
+        <select name="status" id="status">
+
+            <option value="all"
+                {% if selected_status == "all" %}selected{% endif %}>
+                {% trans "All notifications" %}
+            </option>
+
+            <option value="unread"
+                {% if selected_status == "unread" %}selected{% endif %}>
+                {% trans "Unread" %}
+            </option>
+
+            <option value="read"
+                {% if selected_status == "read" %}selected{% endif %}>
+                {% trans "Read" %}
+            </option>
+
+        </select>
+
+        <button type="submit">
+            {% trans "Apply filter" %}
+        </button>
+
+    </form>
+
+    {% if unread_notification_count %}
+
+        <form method="post"
+              action="{% url 'accounts:notifications_read_all' %}">
+
+            {% csrf_token %}
+
+            <button type="submit">
+                {% trans "Mark all as read" %}
+            </button>
+
+        </form>
+
+    {% endif %}
+
+</section>
+
+<section class="dashboard-panel">
+
+    <h2>{% trans "Notification history" %}</h2>
+
+    {% for notification in page_obj %}
+
+        <article class="dashboard-card">
+
+            <h3>
+
+                {% if notification.security_event %}
+                    {{ notification.security_event.get_event_type_display }}
+                {% else %}
+                    {{ notification.get_category_display }}
+                {% endif %}
+
+            </h3>
+
+            <dl class="account-details">
+
+                <dt>{% trans "Category" %}</dt>
+                <dd>{{ notification.get_category_display }}</dd>
+
+                <dt>{% trans "Severity" %}</dt>
+                <dd>{{ notification.get_severity_display }}</dd>
+
+                <dt>{% trans "Date and time" %}</dt>
+                <dd>
+                    <time datetime="{{ notification.created_at|date:'c' }}">
+                        {{ notification.created_at|date:"DATETIME_FORMAT" }}
+                    </time>
+                </dd>
+
+                <dt>{% trans "Status" %}</dt>
+
+                <dd>
+                    {% if notification.is_read %}
+                        {% trans "Read" %}
+                    {% else %}
+                        {% trans "Unread" %}
+                    {% endif %}
+                </dd>
+
+            </dl>
+
+            {% if notification.security_event %}
+
+                <p>
+                    <a href="{% url 'accounts:security_history' %}">
+                        {% trans "View security history" %}
+                    </a>
+                </p>
+
+            {% endif %}
+
+            {% if notification.is_read %}
+
+                <form method="post"
+                      action="{% url 'accounts:notification_unread' notification.pk %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit">
+                        {% trans "Mark as unread" %}
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <form method="post"
+                      action="{% url 'accounts:notification_read' notification.pk %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit">
+                        {% trans "Mark as read" %}
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </article>
+
+        <hr>
+
+    {% empty %}
+
+        <p>{% trans "No notifications found." %}</p>
+
+    {% endfor %}
+
+    {% if page_obj.has_other_pages %}
+
+        <nav aria-label="{% trans 'Notification pagination' %}">
+
+            {% if page_obj.has_previous %}
+
+                <a href="?status={{ selected_status }}&amp;page={{ page_obj.previous_page_number }}">
+                    {% trans "Previous" %}
+                </a>
+
+            {% endif %}
+
+            <span>
+                {% trans "Page" %}
+                {{ page_obj.number }}
+                /
+                {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+
+                <a href="?status={{ selected_status }}&amp;page={{ page_obj.next_page_number }}">
+                    {% trans "Next" %}
+                </a>
+
+            {% endif %}
+
+        </nav>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

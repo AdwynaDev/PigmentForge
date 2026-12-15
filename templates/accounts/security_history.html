@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Security history" %} — PigmentForge{% endblock %}
+
+{% block content %}
+
+<h1>{% trans "Security history" %}</h1>
+
+<p class="muted">
+    {% blocktrans with days=retention_days %}
+        Review your account security activity over the last {{ days }} days.
+    {% endblocktrans %}
+</p>
+
+<section class="dashboard-panel">
+
+    <h2>{% trans "Filter security events" %}</h2>
+
+    <form method="get" action="{% url 'accounts:security_history' %}">
+
+        <p>
+            <label for="event_type">
+                {% trans "Event type" %}
+            </label>
+
+            <select name="event_type" id="event_type">
+
+                <option value="">
+                    {% trans "All events" %}
+                </option>
+
+                {% for value, label in event_types %}
+
+                    <option value="{{ value }}"
+                        {% if selected_event_type == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+        </p>
+
+        <p>
+            <label for="outcome">
+                {% trans "Outcome" %}
+            </label>
+
+            <select name="outcome" id="outcome">
+
+                <option value="">
+                    {% trans "All outcomes" %}
+                </option>
+
+                {% for value, label in outcomes %}
+
+                    <option value="{{ value }}"
+                        {% if selected_outcome == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+        </p>
+
+        <button type="submit">
+            {% trans "Apply filters" %}
+        </button>
+
+        <a href="{% url 'accounts:security_history' %}">
+            {% trans "Reset filters" %}
+        </a>
+
+    </form>
+
+</section>
+
+<section class="dashboard-panel">
+
+    <h2>{% trans "Recorded activity" %}</h2>
+
+    <p>
+        {% trans "Matching events" %} : {{ total_events }}
+    </p>
+
+    {% for event in page_obj %}
+
+        <article class="dashboard-card">
+
+            <h3>{{ event.get_event_type_display }}</h3>
+
+            <dl class="account-details">
+
+                <dt>{% trans "Date and time" %}</dt>
+                <dd>
+                    <time datetime="{{ event.created_at|date:'c' }}">
+                        {{ event.created_at|date:"DATETIME_FORMAT" }}
+                    </time>
+                </dd>
+
+                <dt>{% trans "Outcome" %}</dt>
+                <dd>
+                    {% if event.outcome == "success" %}
+                        <span class="status-success">
+                            {{ event.get_outcome_display }}
+                        </span>
+                    {% else %}
+                        {{ event.get_outcome_display }}
+                    {% endif %}
+                </dd>
+
+                <dt>{% trans "Masked IP address" %}</dt>
+                <dd>{{ event.masked_ip|default:"—" }}</dd>
+
+                <dt>{% trans "Browser information" %}</dt>
+                <dd>{{ event.user_agent|default:"—" }}</dd>
+
+                {% if event.metadata.reason %}
+
+                    <dt>{% trans "Reason" %}</dt>
+                    <dd>{{ event.metadata.reason }}</dd>
+
+                {% endif %}
+
+                {% if event.metadata.method %}
+
+                    <dt>{% trans "Verification method" %}</dt>
+                    <dd>{{ event.metadata.method }}</dd>
+
+                {% endif %}
+
+                {% if event.metadata.action %}
+
+                    <dt>{% trans "Sensitive action" %}</dt>
+                    <dd>{{ event.metadata.action }}</dd>
+
+                {% endif %}
+
+                {% if event.metadata.purpose %}
+
+                    <dt>{% trans "Verification purpose" %}</dt>
+                    <dd>{{ event.metadata.purpose }}</dd>
+
+                {% endif %}
+
+                {% if event.metadata.count %}
+
+                    <dt>{% trans "Affected sessions" %}</dt>
+                    <dd>{{ event.metadata.count }}</dd>
+
+                {% endif %}
+
+            </dl>
+
+        </article>
+
+        <hr>
+
+    {% empty %}
+
+        <p>{% trans "No security events found." %}</p>
+
+    {% endfor %}
+
+    {% if page_obj.has_other_pages %}
+
+        <nav aria-label="{% trans 'Security history pagination' %}">
+
+            {% if page_obj.has_previous %}
+
+                <a href="?{{ filter_query }}&amp;page=1">
+                    {% trans "First" %}
+                </a>
+
+                <a href="?{{ filter_query }}&amp;page={{ page_obj.previous_page_number }}">
+                    {% trans "Previous" %}
+                </a>
+
+            {% endif %}
+
+            <span>
+                {% trans "Page" %}
+                {{ page_obj.number }}
+                /
+                {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+
+                <a href="?{{ filter_query }}&amp;page={{ page_obj.next_page_number }}">
+                    {% trans "Next" %}
+                </a>
+
+                <a href="?{{ filter_query }}&amp;page={{ page_obj.paginator.num_pages }}">
+                    {% trans "Last" %}
+                </a>
+
+            {% endif %}
+
+        </nav>
+
+    {% endif %}
+
+</section>
+
+<p>
+    <a href="{% url 'accounts:security_settings' %}">
+        {% trans "Back to security settings" %}
+    </a>
+</p>
+
+{% endblock %}

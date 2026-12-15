@@ -3,6 +3,12 @@ from django.db import transaction
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
 
+from .security_events import (
+    EventType,
+    Outcome,
+    record_security_event,
+)
+
 from .password_reset_security import (
     allow_password_reset_request,
 )
@@ -63,6 +69,13 @@ def request_password_reset(*, request, email):
         token = (
             password_reset_token_generator
             .make_token(user)
+        )
+
+        record_security_event(
+            user=user,
+            event_type=EventType.PASSWORD_RESET_REQUESTED,
+            outcome=Outcome.SUCCESS,
+            request=request,
         )
 
         return {

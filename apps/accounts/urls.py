@@ -23,6 +23,13 @@ from .password_reset_views import (
     password_reset_complete,
 )
 from .security_views import security_settings
+from .security_history_views import security_history
+from .notification_views import (
+    notification_center,
+    notification_read,
+    notification_unread,
+    notifications_read_all,
+)
 from .session_views import (
     connected_devices,
     disconnect_device,
@@ -60,6 +67,31 @@ app_name = "accounts"
 
 
 urlpatterns = [
+    path(
+        "notifications/",
+        notification_center,
+        name="notifications",
+    ),
+    path(
+        "notifications/read-all/",
+        notifications_read_all,
+        name="notifications_read_all",
+    ),
+    path(
+        "notifications/<int:notification_id>/read/",
+        notification_read,
+        name="notification_read",
+    ),
+    path(
+        "notifications/<int:notification_id>/unread/",
+        notification_unread,
+        name="notification_unread",
+    ),
+    path(
+        "security/history/",
+        security_history,
+        name="security_history",
+    ),
     path(
         "security/verification/confirm/",
         verify_step_up,

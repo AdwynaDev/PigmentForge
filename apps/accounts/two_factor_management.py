@@ -4,6 +4,12 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from .security_events import (
+    EventType,
+    Outcome,
+    record_security_event,
+)
+
 from .email_change_security import revoke_pending_email_changes
 from .reauthentication import (
     clear_reauthentication,
@@ -188,6 +194,21 @@ def complete_two_factor_management(
             code=code,
         )
 
+        record_security_event(
+            user=user,
+            request=request,
+            event_type=EventType.TWO_FACTOR_VERIFICATION,
+            outcome=(
+                Outcome.SUCCESS
+                if verified
+                else Outcome.FAILURE
+            ),
+            metadata={
+                "method": "email_otp",
+                "purpose": purpose,
+            },
+        )
+
         if not verified:
             error = ValidationError(
                 _("Invalid or expired verification code."),
@@ -225,6 +246,17 @@ def complete_two_factor_management(
 
             else:
                 revoke_recovery_codes(user=user)
+
+            record_security_event(
+                user=user,
+                request=request,
+                event_type=(
+                    EventType.TWO_FACTOR_ENABLED
+                    if enabling
+                    else EventType.TWO_FACTOR_DISABLED
+                ),
+                outcome=Outcome.SUCCESS,
+            )
 
             invalidate_sensitive_authorizations(
                 user=user,

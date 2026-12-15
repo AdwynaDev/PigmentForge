@@ -1,3 +1,5 @@
+from .security_events import record_two_factor_request_rejection
+
 from .two_factor_session import mark_two_factor_verified
 
 from django.contrib.auth.decorators import login_required
@@ -72,6 +74,9 @@ def two_factor_settings(request):
                 )
 
             except ValidationError as error:
+                record_two_factor_request_rejection(
+                    request=request, user=request.user, purpose=purpose, error=error,
+                )
                 form.add_error(None, error)
 
             else:

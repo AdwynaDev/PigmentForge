@@ -1,5 +1,12 @@
 from django.contrib.auth import logout
+from django.db import transaction
+from django.utils import timezone
 
+from .security_events import (
+    EventType,
+    Outcome,
+    record_security_event,
+)
 from .session_models import UserSession
 from .session_security import (
     get_effective_expiration,
@@ -10,6 +17,26 @@ from .two_factor_session import (
     get_enabled_configuration,
     has_verified_two_factor_session,
 )
+
+
+def terminate_security_session(
+    *,
+    request,
+    reason,
+    event_type=EventType.SESSION_REVOKED,
+):
+    with transaction.atomic():
+        record_security_event(
+            user=request.user,
+            request=request,
+            event_type=event_type,
+            outcome=Outcome.SUCCESS,
+            metadata={
+                "reason": reason,
+            },
+        )
+
+        logout(request)
 
 
 class SessionSecurityMiddleware:
@@ -27,7 +54,37 @@ class SessionSecurityMiddleware:
             )
 
             if not valid:
-                logout(request)
+                session = None
+
+                if session_key:
+                    session = UserSession.objects.filter(
+                        user=request.user,
+                        session_key_hash=hash_session_key(
+                            session_key
+                        ),
+                    ).first()
+
+                reason = "invalid_session"
+                event_type = EventType.SESSION_REVOKED
+
+                if session is not None:
+                    if session.revoked_at is not None:
+                        reason = "revoked"
+
+                    elif (
+                        get_effective_expiration(
+                            session,
+                            request.user,
+                        ) <= timezone.now()
+                    ):
+                        reason = "expired"
+                        event_type = EventType.SESSION_EXPIRED
+
+                terminate_security_session(
+                    request=request,
+                    reason=reason,
+                    event_type=event_type,
+                )
 
             elif (
                 get_enabled_configuration(request.user)
@@ -36,7 +93,10 @@ class SessionSecurityMiddleware:
                     request
                 )
             ):
-                logout(request)
+                terminate_security_session(
+                    request=request,
+                    reason="verification_required",
+                )
 
             else:
                 session = UserSession.objects.filter(
@@ -48,7 +108,10 @@ class SessionSecurityMiddleware:
                 ).first()
 
                 if session is None:
-                    logout(request)
+                    terminate_security_session(
+                        request=request,
+                        reason="invalid_session",
+                    )
 
                 else:
                     request.session.set_expiry(

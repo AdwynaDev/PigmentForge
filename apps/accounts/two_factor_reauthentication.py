@@ -6,6 +6,12 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from .security_events import (
+    EventType,
+    Outcome,
+    record_security_event,
+)
+
 from .reauthentication import has_valid_registered_session
 from .two_factor_challenges import (
     get_credential_binding,
@@ -174,6 +180,17 @@ def complete_step_up(*, request, code):
     )
 
     if not verified:
+        record_security_event(
+            user=user,
+            request=request,
+            event_type=EventType.SENSITIVE_ACTION_VERIFICATION,
+            outcome=Outcome.FAILURE,
+            metadata={
+                "method": "email_otp",
+                "action": action,
+            },
+        )
+
         return False
 
     configuration = get_enabled_configuration(user)
@@ -202,6 +219,17 @@ def complete_step_up(*, request, code):
         "action": action,
         "enabled_at": configuration.enabled_at.isoformat(),
     }
+
+    record_security_event(
+        user=user,
+        request=request,
+        event_type=EventType.SENSITIVE_ACTION_VERIFICATION,
+        outcome=Outcome.SUCCESS,
+        metadata={
+            "method": "email_otp",
+            "action": action,
+        },
+    )
 
     return True
 

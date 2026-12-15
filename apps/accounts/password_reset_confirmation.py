@@ -7,6 +7,12 @@ from django.utils.encoding import force_str
 from django.utils.http import urlsafe_base64_decode
 from django.utils.translation import gettext_lazy as _
 
+from .security_events import (
+    EventType,
+    Outcome,
+    record_security_event,
+)
+
 from .password_reset import is_reset_eligible
 from .password_reset_tokens import password_reset_token_generator
 from .session_security import revoke_all_sessions
@@ -133,6 +139,12 @@ def reset_account_password(
 
         revoke_all_sessions(
             user=locked_user,
+        )
+
+        record_security_event(
+            user=locked_user,
+            event_type=EventType.PASSWORD_RESET_COMPLETED,
+            outcome=Outcome.SUCCESS,
         )
 
     return locked_user

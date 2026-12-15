@@ -7,6 +7,12 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils.translation import gettext_lazy as _
 
+from .security_events import (
+    EventType,
+    Outcome,
+    record_security_event,
+)
+
 from .password_change_email import send_password_change_email
 from .reauthentication import (
     clear_reauthentication,
@@ -156,6 +162,13 @@ def change_account_password(
             )
         else:
             revoke_all_sessions(user=user)
+
+        record_security_event(
+            user=user,
+            event_type=EventType.PASSWORD_CHANGED,
+            outcome=Outcome.SUCCESS,
+            request=request,
+        )
 
         recipient = user.email
 

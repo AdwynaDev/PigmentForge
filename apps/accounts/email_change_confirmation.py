@@ -4,6 +4,12 @@ from django.db import IntegrityError, transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from .security_events import (
+    EventType,
+    Outcome,
+    record_security_event,
+)
+
 from .email_change_models import EmailChangeRequest
 from .email_change_tokens import (
     hash_email_change_token,
@@ -142,6 +148,13 @@ def confirm_email_change(*, request, token):
                     user=user,
                     current_session_key=request.session.session_key,
                 )
+
+            record_security_event(
+                user=user,
+                event_type=EventType.EMAIL_CHANGED,
+                outcome=Outcome.SUCCESS,
+                request=request,
+            )
 
     except IntegrityError:
         raise ValidationError(

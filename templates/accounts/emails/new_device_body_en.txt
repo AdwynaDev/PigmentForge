@@ -1,0 +1,15 @@
+Hello,
+
+A sign-in from an unfamiliar environment has been detected on your PigmentForge account.
+
+Masked IP address: {{ masked_ip }}
+Browser information: {{ user_agent }}
+
+If this was you, no action is required.
+
+Otherwise, review your security history, change your password and revoke unfamiliar sessions.
+
+Security history:
+{{ security_url }}
+
+The PigmentForge Security Team

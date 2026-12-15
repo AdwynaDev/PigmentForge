@@ -2,6 +2,12 @@ from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.db import transaction
 
+from .security_events import (
+    EventType,
+    Outcome,
+    record_security_event,
+)
+
 from .activation import issue_verification_token
 from .registration_workflow import deliver_activation_email
 
@@ -41,6 +47,12 @@ def resend_activation_email(*, email, language="en"):
 
         except ValidationError:
             return
+
+        record_security_event(
+            user=user,
+            event_type=EventType.ACTIVATION_RESENT,
+            outcome=Outcome.SUCCESS,
+        )
 
         recipient = user.email
 

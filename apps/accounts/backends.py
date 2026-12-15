@@ -15,9 +15,33 @@ from .login_security import (
     reset_login_attempts,
 )
 from .login_security_email import send_login_security_email
+from .security_events import (
+    EventType,
+    Outcome,
+    record_security_event,
+)
 
 
 User = get_user_model()
+
+
+def record_login_rejection(
+    *,
+    request,
+    reason,
+    outcome=Outcome.FAILURE,
+    user=None,
+):
+    record_security_event(
+        user=user,
+        request=request,
+        event_type=EventType.LOGIN,
+        outcome=outcome,
+        metadata={
+            "reason": reason,
+            "method": "password",
+        },
+    )
 
 
 class CaseInsensitiveModelBackend(ModelBackend):
@@ -47,9 +71,21 @@ class CaseInsensitiveModelBackend(ModelBackend):
             source_ip = get_request_ip(request)
 
             if source_ip is None:
+                record_login_rejection(
+                    request=request,
+                    reason="security_policy",
+                    outcome=Outcome.BLOCKED,
+                )
+
                 return None
 
             if not register_ip_attempt(source_ip):
+                record_login_rejection(
+                    request=request,
+                    reason="ip_locked",
+                    outcome=Outcome.BLOCKED,
+                )
+
                 return None
 
         if username is None:
@@ -85,6 +121,17 @@ class CaseInsensitiveModelBackend(ModelBackend):
                 )
 
             if is_login_locked(username):
+                user = User._default_manager.filter(
+                    username__iexact=username
+                ).first()
+
+                record_login_rejection(
+                    request=request,
+                    user=user,
+                    reason="account_locked",
+                    outcome=Outcome.BLOCKED,
+                )
+
                 return None
 
             try:
@@ -95,17 +142,41 @@ class CaseInsensitiveModelBackend(ModelBackend):
             except User.DoesNotExist:
                 User().set_password(password)
                 register_failed_attempt(username)
+
+                record_login_rejection(
+                    request=request,
+                    reason="invalid_credentials",
+                )
+
                 return None
 
+            password_valid = user.check_password(password)
+
             if (
-                user.check_password(password)
+                password_valid
                 and self.user_can_authenticate(user)
             ):
                 reset_login_attempts(username)
+
                 return user
 
             notification_required = register_failed_attempt(
                 username
+            )
+
+            reason = "invalid_credentials"
+
+            if password_valid:
+                if not user.is_active:
+                    reason = "account_inactive"
+
+                elif user.email_verified_at is None:
+                    reason = "email_unverified"
+
+            record_login_rejection(
+                request=request,
+                user=user,
+                reason=reason,
             )
 
             if (

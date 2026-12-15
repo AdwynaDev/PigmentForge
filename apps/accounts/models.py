@@ -335,3 +335,9 @@ from .two_factor_models import (
 
 
 from .two_factor_proof_models import TwoFactorActionProof
+
+
+from .security_event_models import SecurityEvent
+
+
+from .notification_models import Notification

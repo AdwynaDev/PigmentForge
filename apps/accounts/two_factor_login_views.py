@@ -1,6 +1,17 @@
+from django.contrib.auth import get_user_model
+from django.db import transaction
+
+from .device_detection import detect_new_device
+from .security_events import (
+    EventType,
+    Outcome,
+    record_security_event,
+)
+from .session_policy import get_session_policy
+
 from .two_factor_session import mark_two_factor_verified
 
-from django.contrib.auth import login
+from django.contrib.auth import login, logout
 from django.shortcuts import redirect, render
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.cache import never_cache
@@ -47,13 +58,39 @@ def two_factor_login(request):
                     result["remember_me"]
                 )
 
-                login(
-                    request,
-                    result["user"],
-                    backend=result["backend"],
-                )
+                request.pigmentforge_defer_login_event = True
 
-                mark_two_factor_verified(request)
+                with transaction.atomic():
+                    get_user_model().objects.select_for_update(no_key=True).get(
+                        pk=result["user"].pk
+                    )
+                    login(
+                        request,
+                        result["user"],
+                        backend=result["backend"],
+                    )
+
+                    if not mark_two_factor_verified(request):
+                        logout(request)
+                        return redirect("accounts:login")
+
+                    detect_new_device(
+                        user=result["user"],
+                        request=request,
+                    )
+
+                    record_security_event(
+                        user=result["user"],
+                        request=request,
+                        event_type=EventType.LOGIN,
+                        outcome=Outcome.SUCCESS,
+                        metadata={
+                            "remember_me": get_session_policy(
+                                result["user"],
+                                result["remember_me"],
+                            ).remember_me,
+                        },
+                    )
 
                 return redirect("accounts:dashboard")
 

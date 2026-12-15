@@ -1,3 +1,5 @@
+from .security_events import record_two_factor_request_rejection
+
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
@@ -53,6 +55,9 @@ def sign_in(request):
                     )
 
                 except ValidationError as error:
+                    record_two_factor_request_rejection(
+                        request=request, user=user, purpose="login", error=error,
+                    )
                     form.add_error(None, error)
 
                 else:
@@ -83,6 +88,8 @@ def sign_in(request):
 @csrf_protect
 @require_POST
 def sign_out(request):
+    request.pigmentforge_voluntary_logout = True
+
     logout(request)
 
     return redirect("accounts:login")

@@ -7,7 +7,9 @@ from .security_events import (
     Outcome,
     record_security_event,
 )
+from .session_models import UserSession
 from .session_policy import get_session_policy
+from .session_security import hash_session_key
 
 from .two_factor_session import mark_two_factor_verified
 
@@ -79,7 +81,7 @@ def two_factor_login(request):
                         request=request,
                     )
 
-                    record_security_event(
+                    event = record_security_event(
                         user=result["user"],
                         request=request,
                         event_type=EventType.LOGIN,
@@ -91,6 +93,12 @@ def two_factor_login(request):
                             ).remember_me,
                         },
                     )
+                    UserSession.objects.filter(
+                        user=result["user"],
+                        session_key_hash=hash_session_key(request.session.session_key),
+                        revoked_at__isnull=True,
+                        login_event__isnull=True,
+                    ).update(login_event=event)
 
                 return redirect("accounts:dashboard")
 

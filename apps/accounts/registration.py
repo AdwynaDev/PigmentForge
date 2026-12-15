@@ -7,6 +7,7 @@ from django.utils.translation import gettext_lazy as _
 
 from .models import LegalAcceptance, LegalDocument
 from .services import lock_legal_documents
+from .username_security import validate_username_security
 
 
 User = get_user_model()
@@ -69,6 +70,9 @@ def register_user(
             _("You must acknowledge the Privacy Policy."),
             code="privacy_acknowledgement_required",
         )
+
+    # Validate the same normalized name the user manager would persist.
+    validate_username_security(User.normalize_username(username))
 
     email = User.objects.normalize_email(email)
 

@@ -7,6 +7,8 @@ from django.contrib.auth.password_validation import (
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 
+from .username_security import validate_username_security
+
 
 User = get_user_model()
 
@@ -98,6 +100,8 @@ class RegistrationForm(forms.Form):
         User._meta.get_field("username").run_validators(
             username
         )
+
+        validate_username_security(username)
 
         if User.objects.filter(
             username__iexact=username,

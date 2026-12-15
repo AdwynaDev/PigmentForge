@@ -5,6 +5,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_POST, require_safe
 
+from .security_event_models import SecurityEvent
 from .security_events import (
     EventType,
     Outcome,
@@ -31,6 +32,17 @@ def connected_devices(request):
         request.session.session_key
     )
 
+    sessions = get_active_sessions(user=request.user)
+    # Fetch only this account's successful logins, in one query.
+    networks = dict(
+        SecurityEvent.objects.filter(
+            user=request.user,
+            pk__in=[s.login_event_id for s in sessions if s.login_event_id],
+            event_type=EventType.LOGIN,
+            outcome=Outcome.SUCCESS,
+        ).values_list("pk", "masked_ip")
+    )
+
     devices = [
         {
             "id": session.pk,
@@ -40,11 +52,10 @@ def connected_devices(request):
             "created_at": session.created_at,
             "last_activity_at": session.last_activity_at,
             "user_agent": session.user_agent,
+            "masked_ip": networks.get(session.login_event_id, ""),
             "remember_me": session.remember_me,
         }
-        for session in get_active_sessions(
-            user=request.user
-        )
+        for session in sessions
     ]
 
     return render(

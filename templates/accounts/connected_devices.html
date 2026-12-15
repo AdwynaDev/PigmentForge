@@ -37,6 +37,15 @@
         </p>
 
         <p>
+            {% trans "Masked IP at sign-in" %}:
+            {% if device.masked_ip %}
+                {{ device.masked_ip }}
+            {% else %}
+                {% trans "Unavailable" %}
+            {% endif %}
+        </p>
+
+        <p>
             {% trans "Signed in" %}:
             {{ device.created_at }}
         </p>

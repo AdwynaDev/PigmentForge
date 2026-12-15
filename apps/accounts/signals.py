@@ -93,7 +93,7 @@ def register_user_session(
                 request=request,
             )
 
-            record_security_event(
+            session.login_event = record_security_event(
                 user=user,
                 request=request,
                 event_type=EventType.LOGIN,
@@ -102,6 +102,7 @@ def register_user_session(
                     "remember_me": session.remember_me,
                 },
             )
+            session.save(update_fields=["login_event"])
 
 
 @receiver(

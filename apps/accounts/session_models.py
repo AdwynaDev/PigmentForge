@@ -11,6 +11,17 @@ class UserSession(models.Model):
         related_name="security_sessions",
     )
 
+    # Reuse the masked network already kept in the security journal.
+    # Older sessions have no reliable event association.
+    login_event = models.OneToOneField(
+        "accounts.SecurityEvent",
+        on_delete=models.SET_NULL,
+        related_name="+",
+        null=True,
+        blank=True,
+        editable=False,
+    )
+
     session_key_hash = models.CharField(
         _("session key hash"),
         max_length=64,

@@ -22,7 +22,7 @@
         <dt>{% trans "Of these, accounts with two-factor authentication" %}</dt>
         <dd>{{ account_metrics.with_two_factor }}</dd>
         <dt>{% trans "Inactive accounts without a verified email address" %}</dt>
-        <dd>{{ account_metrics.awaiting_activation }}</dd>
+        <dd>{{ account_metrics.unverified_inactive }}</dd>
     </dl>
 </section>
 {% endif %}

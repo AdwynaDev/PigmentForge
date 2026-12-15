@@ -4,6 +4,7 @@ import pytest
 from django.contrib.auth.models import Group, Permission
 from django.urls import reverse
 from django.utils import timezone
+from pytest_django.asserts import assertInHTML
 
 from .lifecycle_models import AccountHold
 from .session_models import UserSession
@@ -124,6 +125,26 @@ def test_one_grant_opens_only_the_authorized_section(client, staff, panel, coden
     )
     head = client.head(panel)
     assert head.status_code == 200 and not head.content
+
+
+@pytest.mark.parametrize("count", [0, 2])
+def test_panel_displays_unverified_inactive_count(client, staff, panel, count):
+    staff.user_permissions.add(permission(ACCOUNTS))
+    sign_in(client, staff)
+    for index in range(count):
+        pending = make_painter(f"PendingPainter{index}")
+        pending.is_active = False
+        pending.email_verified_at = None
+        pending.save(update_fields=["is_active", "email_verified_at"])
+
+    response = client.get(panel, HTTP_ACCEPT_LANGUAGE="en")
+    assert response.status_code == 200
+    assertInHTML(
+        "<dt>Inactive accounts without a verified email address</dt>"
+        f"<dd>{count}</dd>",
+        response.content.decode(),
+        count=1,
+    )
 
 
 def test_direct_and_group_grants_accumulate_and_revocation_applies_immediately(client, staff, panel):

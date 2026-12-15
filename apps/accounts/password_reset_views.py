@@ -153,7 +153,8 @@ def password_reset_confirm(request, uidb64, token):
                 )
 
             except ValidationError as error:
-                if error.code == "invalid_reset_token":
+                # Password validators can return a list of errors without a top-level code.
+                if getattr(error, "code", None) == "invalid_reset_token":
                     return invalid_reset_response(request)
 
                 form.add_error(None, error)

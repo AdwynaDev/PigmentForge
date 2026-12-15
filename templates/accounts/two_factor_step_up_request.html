@@ -8,6 +8,11 @@
 <h1>{% trans "Security confirmation" %}</h1>
 
 <section class="dashboard-panel">
+    {% if action == "delete_account" %}
+        <h2>{% trans "Request account deletion" %}</h2>
+    {% elif action == "deactivate_account" %}
+        <h2>{% trans "Deactivate account" %}</h2>
+    {% endif %}
 
     <p>
         {% trans "This operation requires additional identity verification." %}

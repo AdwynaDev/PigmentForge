@@ -76,6 +76,9 @@ msgstr "Levée de la suspension du compte"
 msgid "Account type"
 msgstr "Type de compte"
 
+msgid "Accounts with privileged roles cannot be deactivated or deleted here."
+msgstr "Vous ne pouvez pas désactiver ni supprimer un compte à privilèges depuis cette page."
+
 msgid "Activate my account"
 msgstr "Activer mon compte"
 
@@ -99,6 +102,13 @@ msgstr "Une vérification supplémentaire de votre identité est nécessaire."
 
 msgid "Affected sessions"
 msgstr "Sessions concernées"
+
+msgid ""
+"After 30 days, reactivation closes and your request awaits processing. No data is erased "
+"automatically."
+msgstr ""
+"Passé ce délai de 30 jours, vous ne pourrez plus réactiver votre compte. Votre demande "
+"restera en attente de traitement. Aucune donnée ne sera effacée automatiquement."
 
 msgid "Age confirmation"
 msgstr "Confirmation de l’âge"
@@ -420,6 +430,9 @@ msgstr "Les préférences par défaut ont été rétablies."
 msgid "Delete account"
 msgstr "Supprimer le compte"
 
+msgid "Deletion requested. You have 30 days to cancel."
+msgstr "Demande de suppression enregistrée. Vous avez 30 jours pour l’annuler."
+
 msgid "Development build"
 msgstr "Version de développement"
 
@@ -487,6 +500,9 @@ msgstr "Saisissez le pays sur une seule ligne."
 msgid "Enter an HTTPS link without a username or password."
 msgstr "Saisissez un lien HTTPS sans identifiant ni mot de passe."
 
+msgid "Enter the 8 digits from your most recent email."
+msgstr "Saisissez le code à 8 chiffres reçu dans le dernier e-mail de réactivation."
+
 msgid "Enter the email address associated with your account."
 msgstr "Saisissez l’adresse e-mail associée à votre compte."
 
@@ -550,11 +566,20 @@ msgstr "J’accepte les conditions générales d’utilisation."
 msgid "I acknowledge the Privacy Policy."
 msgstr "Je reconnais avoir pris connaissance de la politique de confidentialité."
 
+msgid "I already have a code"
+msgstr "J’ai déjà un code"
+
 msgid "I confirm that I am at least 18 years old."
 msgstr "Je confirme avoir au moins 18 ans."
 
 msgid "I have saved my recovery codes"
 msgstr "J’ai enregistré mes codes de secours"
+
+msgid "I want to deactivate my account."
+msgstr "Je souhaite désactiver mon compte."
+
+msgid "I want to request deletion of my account."
+msgstr "Je demande la suppression de mon compte."
 
 msgid ""
 "If an eligible account exists and a new link can be issued, an activation email will be "
@@ -568,6 +593,12 @@ msgid ""
 msgstr ""
 "Si un compte éligible est associé à cette adresse e-mail, vous recevrez un lien de "
 "récupération."
+
+msgid ""
+"If your account is eligible, check your email for a code. It is valid for up to 15 minutes."
+msgstr ""
+"Si votre compte remplit les conditions de réactivation, vous recevrez un code par e-mail. Ce"
+" code est valable 15 minutes au maximum."
 
 msgid "If your registration was successful, check your email for an activation link."
 msgstr "Si votre inscription a abouti, vous recevrez un lien d’activation par e-mail."
@@ -924,6 +955,20 @@ msgstr "Publié"
 msgid "Quick access"
 msgstr "Accès rapide"
 
+msgid "Reactivate account"
+msgstr "Réactiver le compte"
+
+msgid "Reactivate an account or cancel deletion"
+msgstr "Réactiver un compte ou annuler sa suppression"
+
+msgid "Reactivating cancels any pending deletion request. You must then sign in again."
+msgstr ""
+"La réactivation annule toute demande de suppression en cours. Vous devrez ensuite vous "
+"reconnecter."
+
+msgid "Reactivation code"
+msgstr "Code de réactivation"
+
 msgid "Read"
 msgstr "Lue"
 
@@ -987,11 +1032,17 @@ msgstr "Supprimer l’avatar et utiliser mes initiales"
 msgid "Request a new activation link"
 msgstr "Demander un nouveau lien d’activation"
 
+msgid "Request a new code"
+msgstr "Demander un nouveau code"
+
 msgid "Request a new link"
 msgstr "Demander un nouveau lien"
 
 msgid "Request a new verification link"
 msgstr "Demander un nouveau lien de vérification"
+
+msgid "Request account deletion"
+msgstr "Demander la suppression du compte"
 
 msgid "Resend activation link"
 msgstr "Renvoyer le lien d’activation"
@@ -1070,6 +1121,9 @@ msgstr "Choisissez une seule image ou un seul avatar de la galerie."
 
 msgid "Send a new verification code"
 msgstr "Envoyer un nouveau code de vérification"
+
+msgid "Send a reactivation code"
+msgstr "Envoyer un code de réactivation"
 
 msgid "Send activation link"
 msgstr "Envoyer le lien d’activation"
@@ -1173,6 +1227,9 @@ msgstr "Système"
 msgid "System default"
 msgstr "Selon le système"
 
+msgid "Take a break and keep your data."
+msgstr "Faites une pause tout en conservant vos données."
+
 msgid "Terms of Service"
 msgstr "Conditions générales d’utilisation"
 
@@ -1275,6 +1332,12 @@ msgstr "Ce nom d’utilisateur n’est pas disponible."
 msgid "Time zone"
 msgstr "Fuseau horaire"
 
+msgid ""
+"To reactivate, you will need your password and a code sent to your verified email address."
+msgstr ""
+"Pour réactiver votre compte, vous aurez besoin de votre mot de passe et d’un code envoyé à "
+"votre adresse e-mail vérifiée."
+
 msgid "Too many activation requests."
 msgstr "Trop de demandes d’activation."
 
@@ -1317,8 +1380,16 @@ msgstr "La vérification à deux facteurs a échoué."
 msgid "Two-factor verification is required."
 msgstr "Une vérification à deux facteurs est nécessaire."
 
+msgid "Unable to confirm your identity. Please try again."
+msgstr "Impossible de confirmer votre identité. Veuillez réessayer."
+
 msgid "Unable to initiate verification."
 msgstr "Impossible de démarrer la vérification."
+
+msgid "Unable to reactivate this account. Check your details or request a new code."
+msgstr ""
+"Impossible de réactiver ce compte. Vérifiez les informations saisies ou demandez un nouveau "
+"code."
 
 msgid "Unavailable"
 msgstr "Indisponible"
@@ -1352,6 +1423,12 @@ msgstr "Choisissez une image de 20 mégapixels maximum, sans dépasser 8 192 p
 
 msgid "Use letters, numbers, underscores and hyphens."
 msgstr "Utilisez des lettres, des chiffres, des tirets et des traits de soulignement."
+
+msgid ""
+"Use the verified email address on your account. Wait at least one minute between requests."
+msgstr ""
+"Utilisez l’adresse e-mail vérifiée de votre compte. Attendez au moins une minute entre deux "
+"demandes."
 
 msgid "Used for future budget entries. No amounts are converted."
 msgstr ""
@@ -1441,6 +1518,9 @@ msgstr "Vous ne pouvez changer de nom d’utilisateur qu’une fois tous les 30 
 msgid "You can request a new recovery link."
 msgstr "Vous pouvez demander un nouveau lien de récupération."
 
+msgid "You have 30 days to cancel your request."
+msgstr "Vous avez 30 jours pour annuler votre demande."
+
 msgid "You must accept the Terms of Service."
 msgstr "Vous devez accepter les conditions générales d’utilisation."
 
@@ -1453,6 +1533,19 @@ msgstr "Vous devez avoir au moins 18 ans."
 msgid "You must wait 60 seconds before requesting another code."
 msgstr "Vous devez attendre 60 secondes avant de demander un autre code."
 
+msgid ""
+"You will be signed out on every device. Your current profile sharing link will stop working "
+"permanently."
+msgstr ""
+"Toutes vos sessions seront fermées sur tous vos appareils. Le lien de partage actuel de "
+"votre profil ne fonctionnera plus, même après réactivation."
+
+msgid "Your account has been deactivated."
+msgstr "Votre compte a été désactivé."
+
+msgid "Your account is active again. Please sign in."
+msgstr "Votre compte est de nouveau actif. Veuillez vous connecter."
+
 msgid "Your account is not eligible for this operation."
 msgstr "Cette opération n’est pas disponible pour votre compte."
 
@@ -1464,6 +1557,12 @@ msgstr "Votre compte est maintenant actif."
 
 msgid "Your account must be activated before you can sign in."
 msgstr "Vous devez activer votre compte avant de vous connecter."
+
+msgid ""
+"Your account will be disabled immediately. You have 30 days to cancel by reactivating it."
+msgstr ""
+"Votre compte sera désactivé immédiatement. Vous disposez de 30 jours pour annuler la demande"
+" de suppression en réactivant votre compte."
 
 msgid "Your avatar was not changed."
 msgstr "Votre avatar n’a pas été modifié."
@@ -1491,6 +1590,9 @@ msgstr "Votre adresse e-mail actuelle reste inchangée."
 
 msgid "Your current session has been secured."
 msgstr "Votre session actuelle a été sécurisée."
+
+msgid "Your data will be kept. You can reactivate your account at any time."
+msgstr "Vos données seront conservées. Vous pourrez réactiver votre compte à tout moment."
 
 msgid "Your email address has been successfully changed."
 msgstr "Votre adresse e-mail a bien été modifiée."

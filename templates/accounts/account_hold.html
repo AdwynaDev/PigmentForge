@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Account status" %} — PigmentForge{% endblock %}
+
+{% block content %}
+<section class="dashboard-panel">
+    {% if deletion %}
+        <h1>{% trans "Request account deletion" %}</h1>
+        <p>{% trans "Your account will be disabled immediately. You have 30 days to cancel by reactivating it." %}</p>
+        <p>{% trans "After 30 days, reactivation closes and your request awaits processing. No data is erased automatically." %}</p>
+    {% else %}
+        <h1>{% trans "Deactivate account" %}</h1>
+        <p>{% trans "Your data will be kept. You can reactivate your account at any time." %}</p>
+    {% endif %}
+    <p>{% trans "You will be signed out on every device. Your current profile sharing link will stop working permanently." %}</p>
+    <p>{% trans "To reactivate, you will need your password and a code sent to your verified email address." %}</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">
+            {% if deletion %}{% trans "Request account deletion" %}{% else %}{% trans "Deactivate account" %}{% endif %}
+        </button>
+    </form>
+    <p><a href="{% url 'accounts:account_overview' %}">{% trans "Cancel" %}</a></p>
+</section>
+{% endblock %}

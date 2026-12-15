@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Reactivate account" %} — PigmentForge{% endblock %}
+
+{% block content %}
+<section class="dashboard-panel">
+    <h1>{% trans "Reactivate account" %}</h1>
+    {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+    <p>{% trans "If your account is eligible, check your email for a code. It is valid for up to 15 minutes." %}</p>
+    <p>{% trans "Reactivating cancels any pending deletion request. You must then sign in again." %}</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">{% trans "Reactivate account" %}</button>
+    </form>
+    <p><a href="{% url 'accounts:restore_request' %}">{% trans "Request a new code" %}</a></p>
+    <p><a href="{% url 'accounts:login' %}">{% trans "Back to sign in" %}</a></p>
+</section>
+{% endblock %}

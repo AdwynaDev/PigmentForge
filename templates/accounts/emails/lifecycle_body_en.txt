@@ -1,0 +1,21 @@
+Hello,
+
+{% if event == "deactivated" %}Your PigmentForge account is deactivated. Reactivate it to sign in again.
+{% elif event == "deletion_requested" %}We received your request to delete your PigmentForge account. Your account is now inaccessible. You have 30 days to cancel the request by reactivating your account.
+{% elif event == "restore_code" %}We received a request for a new code to reactivate your PigmentForge account.
+{% elif event == "reactivated" %}Your PigmentForge account is active again.
+{% elif event == "deletion_cancelled" %}Your deletion request has been cancelled. Your PigmentForge account is active again.
+{% endif %}{% if code %}{% if deadline %}
+You can reactivate your account until {{ deadline }}.
+{% endif %}
+Your reactivation code is {{ code }}. It is valid for up to 15 minutes from the time it was issued. Do not share it with anyone.
+
+To reactivate your account, enter this code and your password on this page.
+{{ confirm_url }}
+
+If your code has expired, you can request a new one here.
+{{ request_url }}
+{% else %}
+Your previous sessions and share links remain invalid. Sign in again and complete your usual verification steps.
+{% endif %}
+The PigmentForge team

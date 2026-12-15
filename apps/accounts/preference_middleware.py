@@ -9,6 +9,7 @@ from .preference_services import preferences_for
 
 
 GUEST_PAGES = frozenset({
+    "accounts:restore_request", "accounts:restore_confirm",
     "core:home", "accounts:login", "accounts:register",
     "accounts:resend_activation", "accounts:password_reset",
 })

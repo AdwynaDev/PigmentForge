@@ -8,6 +8,7 @@ from .preference_views import (
     preferences_reset,
 )
 from .account_views import account_overview
+from .lifecycle_views import account_hold, restore_confirm, restore_request
 from .avatar_views import (
     avatar_image,
     avatar_preset,
@@ -80,6 +81,10 @@ app_name = "accounts"
 
 
 urlpatterns = [
+    path("restore/", restore_request, name="restore_request"),
+    path("restore/confirm/", restore_confirm, name="restore_confirm"),
+    path("profile/deactivate/", account_hold, {"action": "deactivate_account"}, name="deactivate_account"),
+    path("profile/delete/", account_hold, {"action": "delete_account"}, name="delete_account"),
     path("language/", guest_language, name="guest_language"),
     path("settings/", preferences, name="preferences"),
     path("settings/reset/", preferences_reset, name="preferences_reset"),

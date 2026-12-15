@@ -6,6 +6,7 @@
 {% block content %}
 
 <h1>{% trans "Sign in" %}</h1>
+{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
 
 <form method="post">
 
@@ -52,6 +53,12 @@
 <p>
     <a href="{% url 'accounts:resend_activation' %}">
         {% trans "Request a new activation link" %}
+    </a>
+</p>
+
+<p>
+    <a href="{% url 'accounts:restore_request' %}">
+        {% trans "Reactivate an account or cancel deletion" %}
     </a>
 </p>
 

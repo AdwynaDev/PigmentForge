@@ -19,6 +19,8 @@ from .two_factor_reauthentication import (
 
 
 ACTION_ROUTES = {
+    "deactivate_account": "accounts:deactivate_account",
+    "delete_account": "accounts:delete_account",
     "change_password": "accounts:change_password",
     "change_email": "accounts:change_email",
     "change_username": "accounts:change_username",

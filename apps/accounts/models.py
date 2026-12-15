@@ -321,6 +321,7 @@ from .login_ip_models import LoginIPState
 from .session_models import UserSession
 from .profile_models import ProfileAvatar, UserProfile
 from .preference_models import AccountPreferences
+from .lifecycle_models import AccountHold
 
 
 from .password_reset_models import PasswordResetRequestState

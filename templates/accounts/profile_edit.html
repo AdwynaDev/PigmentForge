@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load i18n l10n %}
+
+{% block title %}{% trans "My profile" %} — PigmentForge{% endblock %}
+
+{% block content %}
+<h1>{% trans "My profile" %}</h1>
+{% for message in messages %}
+    <p role="status">{{ message }}</p>
+{% endfor %}
+
+<section class="dashboard-panel">
+    {% if profile.avatar %}
+        <img src="{% url 'accounts:avatar_image' %}" width="96" height="96" alt="">
+        <h2>{{ user.username }}</h2>
+    {% else %}
+        <h2>{{ initials }} · {{ user.username }}</h2>
+    {% endif %}
+    <p>
+        <a href="{% url 'accounts:avatar_settings' %}">{% trans "Manage avatar" %}</a>
+    </p>
+    {% if profile.public_id %}
+        <p>{% trans "Sharing is on. Saving updates the shared profile immediately." %}</p>
+    {% else %}
+        <p>{% trans "Your profile is private. Save your changes to preview them before sharing." %}</p>
+    {% endif %}
+
+    <form method="post" action="{% url 'accounts:profile_edit' %}">
+        {% csrf_token %}
+        {{ form.as_div }}
+        <button type="submit">
+            {% if profile.public_id %}
+                {% trans "Save and update shared profile" %}
+            {% else %}
+                {% trans "Save profile" %}
+            {% endif %}
+        </button>
+    </form>
+</section>
+
+{% if profile.pk %}
+    <section class="dashboard-panel">
+        <p class="muted">{% trans "Preview of saved details" %}</p>
+        {% include "accounts/profile_card.html" with card=card only %}
+
+        {% if profile.public_id %}
+            <p>
+                <a href="{% url 'accounts:shared_profile' public_id=profile.public_id %}">
+                    {% trans "Open shared profile" %}
+                </a>
+            </p>
+            <p>{% trans "Anyone with this link can see the details above. Stopping sharing invalidates the link." %}</p>
+            <form method="post" action="{% url 'accounts:profile_sharing' %}">
+                {% csrf_token %}
+                <input type="hidden" name="revision" value="{{ profile.revision|unlocalize }}">
+                <button type="submit" name="action" value="unpublish">{% trans "Stop sharing" %}</button>
+            </form>
+        {% elif not user.email_verified_at %}
+            <p>{% trans "Verify your email address to share your profile." %}</p>
+        {% elif not form.errors %}
+            <p>{% trans "Anyone with the link will see your username and the details in this preview, even without an account." %}</p>
+            <form method="post" action="{% url 'accounts:profile_sharing' %}">
+                {% csrf_token %}
+                <input type="hidden" name="revision" value="{{ profile.revision|unlocalize }}">
+                <button type="submit" name="action" value="publish">{% trans "Create share link" %}</button>
+            </form>
+        {% endif %}
+    </section>
+{% endif %}
+
+<p><a href="{% url 'accounts:account_overview' %}">{% trans "Back to my account" %}</a></p>
+{% endblock %}

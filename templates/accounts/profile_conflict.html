@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Profile not updated" %} — PigmentForge{% endblock %}
+
+{% block content %}
+<h1>{% trans "Profile not updated" %}</h1>
+<p>{% trans "Your changes could not be saved. Check the latest profile before trying again." %}</p>
+<p><a href="{% url 'accounts:profile_edit' %}">{% trans "Reload my profile" %}</a></p>
+{% endblock %}

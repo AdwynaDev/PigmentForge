@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Change username" %} — PigmentForge{% endblock %}
+
+{% block content %}
+
+<h1>{% trans "Change username" %}</h1>
+
+<section class="dashboard-panel">
+
+    <p>
+        {% trans "Current username:" %}
+        <strong>{{ request.user.username }}</strong>
+    </p>
+
+    <p>
+        {% trans "You can change your username once every 30 days." %}
+    </p>
+
+    {% if can_change %}
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+                {% trans "Change username" %}
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <p>
+            {% trans "Your next username change will be available on:" %}
+        </p>
+
+        <p>
+            <strong>{{ next_change_date|date:request.forge_datetime }}</strong>
+        </p>
+
+    {% endif %}
+
+    <p>
+        <a href="{% url 'accounts:account_overview' %}">
+            {% trans "Back to my account" %}
+        </a>
+    </p>
+
+</section>
+
+{% endblock %}

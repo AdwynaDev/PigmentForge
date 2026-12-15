@@ -1,18 +1,198 @@
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>PigmentForge</title>
-        <style>
-            body {
-                background-color: #181818;
-                color: #E0E0E0;
-            }
-        </style>
+
+        <title>{% block title %}PigmentForge{% endblock %}</title>
+
+        <link rel="stylesheet" href="{% static 'css/prototype.css' %}">
+        <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+        {% if form %}
+            <script defer src="{% static 'js/account_accessibility.js' %}"
+                    data-show-password="{% trans 'Show password' %}"
+                    data-hide-password="{% trans 'Hide password' %}"></script>
+        {% endif %}
     </head>
+
     <body>
-        {% block content %}
-        {% endblock %}
+        <a href="#main-content">{% trans "Skip to main content" context "PigmentForge skip link" %}</a>
+
+        <header class="site-header">
+
+            <div>
+                <a class="brand" href="{% url 'core:home' %}">
+                    PIGMENTFORGE
+                </a>
+
+                <div class="slogan">
+                    Master your painting arsenal.
+                </div>
+            </div>
+
+            <div>
+                {% if user.is_authenticated %}
+                    {{ user.username }}
+                {% else %}
+                    {% trans "Guest" %}
+                {% endif %}
+            </div>
+
+        </header>
+
+        <div class="site-layout">
+
+            <nav class="sidebar" aria-label="{% trans 'Main navigation' %}">
+
+                <div class="nav-title">
+                    PigmentForge
+                </div>
+
+                <a href="{% url 'core:home' %}">
+                    {% trans "Home" %}
+                </a>
+
+                {% if user.is_authenticated %}
+
+                    <div class="nav-title">
+                        {% trans "Personal space" %}
+                    </div>
+
+                    <a href="{% url 'accounts:dashboard' %}">
+                        {% trans "Dashboard" %}
+                    </a>
+
+                    <a href="{% url 'accounts:connected_devices' %}">
+                        {% trans "Connected devices" %}
+                    </a>
+
+                    <a href="{% url 'accounts:account_overview' %}">
+                        {% trans "My account" %}
+                    </a>
+
+                    <a href="{% url 'accounts:preferences' %}">
+                        {% trans "Settings" %}
+                    </a>
+
+                    <a href="{% url 'accounts:security_settings' %}">
+                        {% trans "Security settings" %}
+                    </a>
+
+                    <a href="{% url 'accounts:security_history' %}">
+                        {% trans "Security history" %}
+                    </a>
+
+                    <a href="{% url 'accounts:notifications' %}">
+                        {% trans "Notifications" %}
+
+                        {% if unread_notification_count %}
+                            ({{ unread_notification_count }})
+                        {% endif %}
+                    </a>
+
+                    <div class="nav-title">
+                        {% trans "My arsenal" %}
+                    </div>
+
+                    <span class="nav-disabled">
+                        {% trans "Paint catalogue" %}
+                        <small>{% trans "Coming soon" %}</small>
+                    </span>
+
+                    <span class="nav-disabled">
+                        {% trans "Inventory" %}
+                        <small>{% trans "Coming soon" %}</small>
+                    </span>
+
+                    <span class="nav-disabled">
+                        {% trans "Palettes" %}
+                        <small>{% trans "Coming soon" %}</small>
+                    </span>
+
+                    <span class="nav-disabled">
+                        {% trans "Recipes" %}
+                        <small>{% trans "Coming soon" %}</small>
+                    </span>
+
+                    <span class="nav-disabled">
+                        {% trans "Shopping list" %}
+                        <small>{% trans "Coming soon" %}</small>
+                    </span>
+
+                    <hr>
+
+                    <form method="post" action="{% url 'accounts:logout' %}">
+                        {% csrf_token %}
+
+                        <button type="submit">
+                            {% trans "Sign out" %}
+                        </button>
+                    </form>
+
+                {% else %}
+
+                    <div class="nav-title">
+                        {% trans "Account" %}
+                    </div>
+
+                    <a href="{% url 'accounts:login' %}">
+                        {% trans "Sign in" %}
+                    </a>
+
+                    <a href="{% url 'accounts:register' %}">
+                        {% trans "Create an account" %}
+                    </a>
+
+                    <a href="{% url 'accounts:resend_activation' %}">
+                        {% trans "Request a new activation link" %}
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+            <main class="main-content" id="main-content" tabindex="-1">
+
+                {% if legal_updates_pending %}
+                    <p role="status">
+                        {% trans "An important update to your account documents needs your review." %}
+                        <a href="{% url 'accounts:legal_center' %}#updates">{% trans "Review updates" %}</a>
+                    </p>
+                {% endif %}
+
+                {% block content %}
+                {% endblock %}
+
+            </main>
+
+        </div>
+
+        <footer class="site-footer">
+            {% if not user.is_authenticated and request.resolver_match.view_name in request.guest_language_pages %}
+                <form method="post" action="{% url 'accounts:guest_language' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="page" value="{{ request.resolver_match.view_name }}">
+                    <fieldset>
+                        <legend>{% trans "Language" %}</legend>
+                        <button type="submit" name="language" value="fr" lang="fr">Français</button>
+                        <button type="submit" name="language" value="en" lang="en">English</button>
+                        <button type="submit" name="language" value="auto">{% trans "Browser preference" %}</button>
+                    </fieldset>
+                </form>
+            {% endif %}
+            <a href="{% url 'accounts:legal_documents' %}#terms">{% trans "Terms of Service" %}</a>
+            |
+            <a href="{% url 'accounts:legal_documents' %}#privacy">{% trans "Privacy Policy" %}</a>
+            |
+            &copy; 2026 AdwynaDev — PigmentForge
+            |
+            {% trans "Development build" %}
+            |
+            {% trans "All rights reserved" %}
+        </footer>
+
     </body>
 </html>

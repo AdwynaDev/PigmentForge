@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Documents and email choices" %} — PigmentForge{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'accounts:account_overview' %}">{% trans "My account" %}</a></p>
+<h1>{% trans "Documents and email choices" %}</h1>
+{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+{% if conflict %}
+    <p role="alert">{% trans "The document or your preference has changed. Check the latest information below." %}</p>
+{% elif invalid %}
+    <p role="alert">{% trans "No change was saved. Check your selection and try again." %}</p>
+{% endif %}
+
+<section class="dashboard-panel" id="updates">
+    <h2>{% trans "Document updates" %}</h2>
+    <p><a href="{% url 'accounts:legal_documents' %}">{% trans "Read the current terms and privacy policy" %}</a></p>
+    {% for document in pending %}
+        <h3>{{ document.get_document_type_display }}</h3>
+        {% include "accounts/legal_document_text.html" %}
+        <form method="post" action="{% url 'accounts:review_document' %}">
+            {% csrf_token %}
+            <input type="hidden" name="document_id" value="{{ document.pk|stringformat:'d' }}">
+            <p>
+                <input type="checkbox" name="confirm" id="confirm-{{ document.document_type }}" required>
+                <label for="confirm-{{ document.document_type }}">
+                    {% if document.document_type == 'terms' %}
+                        {% trans "I accept the Terms of Service." %}
+                    {% else %}
+                        {% trans "I acknowledge the Privacy Policy." %}
+                    {% endif %}
+                </label>
+            </p>
+            <button type="submit">
+                {% if document.document_type == 'terms' %}
+                    {% trans "Confirm acceptance of the terms" %}
+                {% else %}
+                    {% trans "Confirm I have read the privacy policy" %}
+                {% endif %}
+            </button>
+        </form>
+    {% empty %}
+        <p>{% trans "No documents currently need your confirmation." %}</p>
+    {% endfor %}
+</section>
+
+<section class="dashboard-panel" id="history">
+    <h2>{% trans "Your confirmation history" %}</h2>
+    {% for entry in history %}
+        <details>
+            <summary>
+                {{ entry.document.get_document_type_display }} · v{{ entry.document.version }}
+                ({{ entry.document.language|upper }}) ·
+                <time datetime="{{ entry.accepted_at|date:'c' }}">{{ entry.accepted_at|date:request.forge_datetime }}</time>
+            </summary>
+            {% include "accounts/legal_document_text.html" with document=entry.document %}
+        </details>
+    {% empty %}
+        <p>{% trans "No confirmations recorded." %}</p>
+    {% endfor %}
+    {% if history.has_previous %}<a href="{% url 'accounts:legal_center' %}?page={{ history.previous_page_number }}#history">{% trans "More recent documents" %}</a>{% endif %}
+    {% if history.has_next %}<a href="{% url 'accounts:legal_center' %}?page={{ history.next_page_number }}#history">{% trans "Older documents" %}</a>{% endif %}
+</section>
+
+<section class="dashboard-panel" id="marketing">
+    <h2>{% trans "Promotional emails" %}</h2>
+    <p>{% trans "This choice is optional. You can withdraw it here at any time. Security alerts stay enabled." %}</p>
+    <form method="post" action="{% url 'accounts:marketing_choice' %}">
+        {% csrf_token %}
+        <input type="hidden" name="revision" value="{{ latest_choice.revision|default:0|stringformat:'d' }}">
+        {% if latest_choice.opted_in %}
+            <p>{% trans "You have opted in to promotional emails." %}</p>
+            <button type="submit" name="action" value="withdraw">{% trans "Withdraw my consent" %}</button>
+        {% else %}
+            <p>{% trans "Promotional emails are off." %}</p>
+            <p>
+                <input type="checkbox" name="opt_in" id="opt-in" required>
+                <label for="opt-in">{% trans "I want to receive news and offers from PigmentForge by email." %}</label>
+            </p>
+            <button type="submit" name="action" value="subscribe">{% trans "Subscribe to promotional emails" %}</button>
+        {% endif %}
+    </form>
+    {% if choices %}
+        <h3>{% trans "Your email choices" %}</h3>
+        <ul>
+            {% for choice in choices %}
+                <li>
+                    <time datetime="{{ choice.recorded_at|date:'c' }}">{{ choice.recorded_at|date:request.forge_datetime }}</time>
+                    · {% if choice.opted_in %}{% trans "Opted in" %}{% else %}{% trans "Consent withdrawn" %}{% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+        {% if choices.has_previous %}<a href="{% url 'accounts:legal_center' %}?choices={{ choices.previous_page_number }}#marketing">{% trans "More recent choices" %}</a>{% endif %}
+        {% if choices.has_next %}<a href="{% url 'accounts:legal_center' %}?choices={{ choices.next_page_number }}#marketing">{% trans "Older choices" %}</a>{% endif %}
+    {% endif %}
+</section>
+{% endblock %}

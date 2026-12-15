@@ -1,0 +1,15 @@
+Bienvenue sur PigmentForge !
+
+Votre compte a été créé.
+
+Pour vérifier votre adresse e-mail et activer votre compte, ouvrez le lien suivant :
+
+{{ activation_url }}
+
+Ce lien est valable pendant {{ validity_hours }} heures et ne peut être utilisé qu'une seule fois.
+
+Si vous n'êtes pas à l'origine de cette inscription, vous pouvez ignorer cet e-mail.
+
+L'équipe PigmentForge
+
+Master your painting arsenal.

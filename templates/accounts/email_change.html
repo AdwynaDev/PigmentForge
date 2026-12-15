@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Change email address" %} — PigmentForge{% endblock %}
+
+{% block content %}
+
+<h1>{% trans "Change email address" %}</h1>
+
+<section class="dashboard-panel">
+
+    <p>
+        {% trans "Current email address:" %}
+        <strong>{{ request.user.email }}</strong>
+    </p>
+
+    <p>
+        {% trans "Your current address will remain unchanged until the new address has been verified." %}
+    </p>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            {% trans "Send verification link" %}
+        </button>
+
+    </form>
+
+    <p>
+        <a href="{% url 'accounts:account_overview' %}">
+            {% trans "Back to my account" %}
+        </a>
+    </p>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Sign in" %} — PigmentForge{% endblock %}
+
+{% block content %}
+
+<h1>{% trans "Sign in" %}</h1>
+{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+        <div role="alert">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <div>
+        {{ form.username.label_tag }}
+        {{ form.username }}
+        {{ form.username.errors }}
+    </div>
+
+    <div>
+        {{ form.password.label_tag }}
+        {{ form.password }}
+        {{ form.password.errors }}
+    </div>
+
+    <div>
+        {{ form.remember_me }}
+        {{ form.remember_me.label_tag }}
+        {{ form.remember_me.errors }}
+    </div>
+
+    <button type="submit">
+        {% trans "Sign in" %}
+    </button>
+
+</form>
+    <p>
+        <a href="{% url 'accounts:password_reset' %}">
+            {% trans "Forgot password?" %}
+        </a>
+    </p>
+
+
+<p>
+    <a href="{% url 'accounts:register' %}">
+        {% trans "Create an account" %}
+    </a>
+</p>
+
+<p>
+    <a href="{% url 'accounts:resend_activation' %}">
+        {% trans "Request a new activation link" %}
+    </a>
+</p>
+
+<p>
+    <a href="{% url 'accounts:restore_request' %}">
+        {% trans "Reactivate an account or cancel deletion" %}
+    </a>
+</p>
+
+<p>
+    <a href="{% url 'core:home' %}">
+        {% trans "Back to home" %}
+    </a>
+</p>
+
+{% endblock %}

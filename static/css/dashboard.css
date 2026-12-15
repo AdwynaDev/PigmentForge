@@ -1,0 +1,96 @@
+.muted {
+    color: var(--muted);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(220px, 100%), 1fr)
+    );
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.dashboard-card,
+.dashboard-panel {
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.dashboard-panel {
+    margin-bottom: 28px;
+}
+
+.dashboard-panel h2,
+.dashboard-card h3 {
+    margin-top: 0;
+}
+
+.card-label {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.card-value {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.status-success {
+    color: #76c893;
+}
+
+.account-details {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) 2fr;
+    margin-bottom: 0;
+}
+
+.account-details dt,
+.account-details dd {
+    margin: 0;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.account-details dt {
+    color: var(--muted);
+}
+
+.card-link {
+    display: block;
+    text-decoration: none;
+    color: var(--text);
+}
+
+.card-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.card-link p,
+.card-unavailable p {
+    color: var(--muted);
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+.card-unavailable {
+    color: var(--muted);
+    background: transparent;
+}
+
+@media (max-width: 700px) {
+    .account-details {
+        grid-template-columns: 1fr;
+    }
+
+    .account-details dt {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+}

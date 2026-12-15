@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Verification requested" %} — PigmentForge{% endblock %}
+
+{% block content %}
+
+<h1>{% trans "Verification requested" %}</h1>
+
+<section class="dashboard-panel">
+
+    <p>
+        {% trans "A verification link has been requested for your new email address." %}
+    </p>
+
+    <p>
+        {% trans "The link is valid for 30 minutes." %}
+    </p>
+
+    <p>
+        {% trans "Your current email address remains unchanged." %}
+    </p>
+
+    <a href="{% url 'accounts:account_overview' %}">
+        {% trans "Back to my account" %}
+    </a>
+
+</section>
+
+{% endblock %}

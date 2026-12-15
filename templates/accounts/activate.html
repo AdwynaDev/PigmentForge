@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+
+<h1>{% trans "Account activation" %}</h1>
+
+{% if activation_success %}
+
+    <p role="status">
+        {% trans "Your email address has been verified." %}
+    </p>
+
+    <p>
+        {% trans "Your account is now active." %}
+    </p>
+
+{% elif activation_pending %}
+
+    <p>
+        {% trans "Confirm the activation of your account." %}
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <button type="submit">
+            {% trans "Activate my account" %}
+        </button>
+    </form>
+
+{% elif activation_invalid %}
+
+    <p role="alert">
+        {% trans "This activation link is invalid or has expired." %}
+    </p>
+
+    <p>
+        <a href="{% url 'accounts:resend_activation' %}">
+            {% trans "Request a new activation link" %}
+        </a>
+    </p>
+
+{% endif %}
+
+<p>
+    <a href="{% url 'core:home' %}">
+        {% trans "Back to home" %}
+    </a>
+</p>
+
+{% endblock %}

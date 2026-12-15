@@ -1,0 +1,15 @@
+Bonjour,
+
+Une connexion depuis un environnement inhabituel a ete detectee sur votre compte PigmentForge.
+
+Adresse IP masquee : {{ masked_ip }}
+Informations du navigateur : {{ user_agent }}
+
+Si vous etes a l'origine de cette connexion, aucune action n'est necessaire.
+
+Dans le cas contraire, consultez votre historique de securite, modifiez votre mot de passe et revoquez les sessions inconnues.
+
+Historique de securite :
+{{ security_url }}
+
+L'equipe de securite PigmentForge

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Confirm email address" %} — PigmentForge{% endblock %}
+
+{% block content %}
+
+<h1>{% trans "Confirm email address" %}</h1>
+
+<section class="dashboard-panel">
+
+    <p>
+        {% trans "New email address:" %}
+        <strong>{{ new_email }}</strong>
+    </p>
+
+    <p>
+        {% trans "Confirming this change will revoke your other account sessions." %}
+    </p>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <button type="submit">
+            {% trans "Confirm email change" %}
+        </button>
+
+    </form>
+
+    <p>
+        <a href="{% url 'accounts:account_overview' %}">
+            {% trans "Cancel" %}
+        </a>
+    </p>
+
+</section>
+
+{% endblock %}

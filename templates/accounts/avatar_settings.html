@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load i18n l10n %}
+
+{% block title %}{% trans "Manage avatar" %} — PigmentForge{% endblock %}
+
+{% block content %}
+<h1>{% trans "Manage avatar" %}</h1>
+<p><a href="{% url 'accounts:profile_edit' %}">{% trans "Back to my profile" %}</a></p>
+
+{% for message in messages %}
+    <p role="status">{{ message }}</p>
+{% endfor %}
+{% if form.errors %}
+    <div role="alert">
+        <p>{% trans "Your avatar was not changed." %}</p>
+        {% for errors in form.errors.values %}{{ errors }}{% endfor %}
+    </div>
+{% endif %}
+
+<section class="dashboard-panel">
+    <h2>{% trans "Current avatar" %}</h2>
+    {% if profile.avatar %}
+        <img src="{% url 'accounts:avatar_image' %}" alt="{% trans 'Current avatar' %}"
+             width="128" height="128">
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="revision" value="{{ profile.revision|unlocalize }}">
+            {% if profile.avatar.is_visible %}
+                {% if profile.public_id %}
+                    <p>{% trans "Anyone with your profile link can see this avatar." %}</p>
+                {% else %}
+                    <p>{% trans "Your profile is private. This avatar will appear if you share it." %}</p>
+                {% endif %}
+                <button type="submit" name="action" value="hide">{% trans "Hide avatar" %}</button>
+            {% else %}
+                <p>{% trans "Only you can see this avatar." %}</p>
+                {% if profile.public_id %}
+                    <p>{% trans "Showing it will update your shared profile immediately." %}</p>
+                {% else %}
+                    <p>{% trans "Choosing to show it will not create a share link." %}</p>
+                {% endif %}
+                <button type="submit" name="action" value="show">{% trans "Show on shared profile" %}</button>
+            {% endif %}
+        </form>
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="revision" value="{{ profile.revision|unlocalize }}">
+            <button type="submit" name="action" value="remove">{% trans "Remove avatar and use initials" %}</button>
+        </form>
+    {% else %}
+        <p><strong>{{ initials }}</strong> · {{ user.username }}</p>
+        <p>{% trans "Your initials are used until you choose an image." %}</p>
+    {% endif %}
+</section>
+
+<p>{% trans "Choosing an image replaces your current avatar. New images start private." %}</p>
+
+<section class="dashboard-panel">
+    <h2>{% trans "Avatar gallery" %}</h2>
+    <div class="dashboard-grid">
+        {% for key, label in presets %}
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="revision" value="{{ profile.revision|unlocalize }}">
+                <input type="hidden" name="action" value="preset">
+                <button type="submit" name="preset" value="{{ key }}">
+                    <img src="{% url 'accounts:avatar_preset' key=key %}" width="96" height="96" alt="">
+                    <br>{{ label }}
+                </button>
+            </form>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="dashboard-panel">
+    <h2>{% trans "Upload an image" %}</h2>
+    <p>{% trans "Choose a still JPEG, PNG or WebP up to 5 MB, 20 megapixels and 8192 pixels per side." %}</p>
+    <p>{% trans "Only the 256 × 256 centre crop is saved. Image metadata is removed." %}</p>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="hidden" name="revision" value="{{ profile.revision|unlocalize }}">
+        <p>{{ form.image.label_tag }} {{ form.image }}</p>
+        <button type="submit" name="action" value="upload">{% trans "Save image" %}</button>
+    </form>
+</section>
+{% endblock %}

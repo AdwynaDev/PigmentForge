@@ -23,7 +23,8 @@ NOTIFICATION_PAGE_SIZE = 25
     redirect_field_name=None,
 )
 def notification_center(request):
-    selected_status = request.GET.get("status", "all")
+    prefs = getattr(request, "account_preferences", None)
+    selected_status = request.GET.get("status", getattr(prefs, "notification_filter", "all"))
 
     if selected_status not in {"all", "read", "unread"}:
         selected_status = "all"
@@ -47,7 +48,7 @@ def notification_center(request):
 
     paginator = Paginator(
         notifications,
-        NOTIFICATION_PAGE_SIZE,
+        getattr(prefs, "page_size", NOTIFICATION_PAGE_SIZE),
     )
 
     page_number = request.GET.get("page", "1")

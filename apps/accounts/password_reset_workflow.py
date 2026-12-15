@@ -6,6 +6,7 @@ from .password_reset_email import (
     send_password_reset_email,
     send_password_reset_complete_email,
 )
+from .preference_services import recipient_email_language, recipient_language
 
 
 def get_request_language(request):
@@ -37,7 +38,7 @@ def initiate_password_recovery(*, request, email):
             email=result["email"],
             uid=result["uid"],
             token=result["token"],
-            language=language,
+            language=recipient_email_language(result["email"], language),
         ),
         robust=True,
     )
@@ -64,7 +65,7 @@ def complete_password_recovery(
     transaction.on_commit(
         lambda: send_password_reset_complete_email(
             email=recipient,
-            language=language,
+            language=recipient_language(user, language),
         ),
         robust=True,
     )

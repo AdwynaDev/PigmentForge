@@ -15,6 +15,7 @@ from .login_security import (
     reset_login_attempts,
 )
 from .login_security_email import send_login_security_email
+from .preference_services import recipient_language
 from .security_events import (
     EventType,
     Outcome,
@@ -189,7 +190,7 @@ class CaseInsensitiveModelBackend(ModelBackend):
                 transaction.on_commit(
                     lambda: send_login_security_email(
                         email=recipient,
-                        language="en",
+                        language=recipient_language(user, "en"),
                     ),
                     robust=True,
                 )

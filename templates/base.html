@@ -67,6 +67,10 @@
                         {% trans "My account" %}
                     </a>
 
+                    <a href="{% url 'accounts:preferences' %}">
+                        {% trans "Settings" %}
+                    </a>
+
                     <a href="{% url 'accounts:security_settings' %}">
                         {% trans "Security settings" %}
                     </a>
@@ -154,6 +158,18 @@
         </div>
 
         <footer class="site-footer">
+            {% if not user.is_authenticated and request.resolver_match.view_name in request.guest_language_pages %}
+                <form method="post" action="{% url 'accounts:guest_language' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="page" value="{{ request.resolver_match.view_name }}">
+                    <fieldset>
+                        <legend>{% trans "Language" %}</legend>
+                        <button type="submit" name="language" value="fr" lang="fr">Français</button>
+                        <button type="submit" name="language" value="en" lang="en">English</button>
+                        <button type="submit" name="language" value="auto">{% trans "Browser preference" %}</button>
+                    </fieldset>
+                </form>
+            {% endif %}
             &copy; 2026 AdwynaDev — PigmentForge
             |
             {% trans "Development build" %}

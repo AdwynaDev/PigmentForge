@@ -6,6 +6,7 @@ from django.utils import timezone
 
 from .device_detection_email import send_new_device_email
 from .login_ip_security import get_request_ip
+from .preference_services import recipient_language
 from .security_events import (
     EventType,
     Outcome,
@@ -104,7 +105,7 @@ def detect_new_device(*, user, request):
                 email=email,
                 masked_ip=masked_ip,
                 user_agent=user_agent,
-                language=language,
+                language=recipient_language(user, language),
             ),
             robust=True,
         )

@@ -55,7 +55,7 @@ def security_history(request):
 
     paginator = Paginator(
         events,
-        SECURITY_HISTORY_PAGE_SIZE,
+        getattr(getattr(request, "account_preferences", None), "page_size", SECURITY_HISTORY_PAGE_SIZE),
     )
 
     page_number = request.GET.get("page", "1")

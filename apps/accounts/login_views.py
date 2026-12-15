@@ -14,6 +14,7 @@ from django.views.decorators.http import (
 )
 
 from .login_forms import LoginForm
+from .preference_services import landing_route
 from .session_management import get_active_sessions
 from .session_policy import is_privileged_user
 from .two_factor_login import (
@@ -72,7 +73,7 @@ def sign_in(request):
 
                 login(request, user)
 
-                return redirect("accounts:dashboard")
+                return redirect(landing_route(user))
 
     else:
         form = LoginForm(request=request)

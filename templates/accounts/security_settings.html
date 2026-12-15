@@ -96,12 +96,12 @@
 
         <dt>{% trans "Session started" %}</dt>
         <dd>
-            {{ current_session.created_at|date:"DATETIME_FORMAT"|default:"—" }}
+            {{ current_session.created_at|date:request.forge_datetime|default:"—" }}
         </dd>
 
         <dt>{% trans "Stored absolute expiration" %}</dt>
         <dd>
-            {{ current_session.absolute_expires_at|date:"DATETIME_FORMAT"|default:"—" }}
+            {{ current_session.absolute_expires_at|date:request.forge_datetime|default:"—" }}
         </dd>
 
     </dl>

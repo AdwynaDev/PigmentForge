@@ -96,7 +96,7 @@
                 <dt>{% trans "Date and time" %}</dt>
                 <dd>
                     <time datetime="{{ event.created_at|date:'c' }}">
-                        {{ event.created_at|date:"DATETIME_FORMAT" }}
+                        {{ event.created_at|date:request.forge_datetime }}
                     </time>
                 </dd>
 

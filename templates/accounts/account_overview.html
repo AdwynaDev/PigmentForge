@@ -20,7 +20,7 @@
         <dd>{{ user.email }}</dd>
 
         <dt>{% trans "Member since" %}</dt>
-        <dd>{{ user.date_joined|date:"DATE_FORMAT" }}</dd>
+        <dd>{{ user.date_joined|date:request.forge_date }}</dd>
 
         <dt>{% trans "Age confirmation" %}</dt>
         <dd>
@@ -52,12 +52,12 @@
 
         <dt>{% trans "Verification date" %}</dt>
         <dd>
-            {{ user.email_verified_at|date:"DATETIME_FORMAT"|default:"—" }}
+            {{ user.email_verified_at|date:request.forge_datetime|default:"—" }}
         </dd>
 
         <dt>{% trans "Last sign in" %}</dt>
         <dd>
-            {{ user.last_login|date:"DATETIME_FORMAT"|default:"—" }}
+            {{ user.last_login|date:request.forge_datetime|default:"—" }}
         </dd>
 
     </dl>

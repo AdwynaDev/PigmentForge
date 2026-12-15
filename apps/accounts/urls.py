@@ -1,6 +1,12 @@
 from django.urls import path
 
 from . import views
+from .preference_views import (
+    guest_language,
+    preference_section,
+    preferences,
+    preferences_reset,
+)
 from .account_views import account_overview
 from .avatar_views import (
     avatar_image,
@@ -74,6 +80,10 @@ app_name = "accounts"
 
 
 urlpatterns = [
+    path("language/", guest_language, name="guest_language"),
+    path("settings/", preferences, name="preferences"),
+    path("settings/reset/", preferences_reset, name="preferences_reset"),
+    path("settings/<slug:section>/", preference_section, name="preference_section"),
     path(
         "notifications/",
         notification_center,

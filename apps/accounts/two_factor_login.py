@@ -8,6 +8,7 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from .preference_services import recipient_language
 from .security_events import (
     EventType,
     Outcome,
@@ -123,7 +124,7 @@ def initiate_two_factor_login(
             lambda: send_two_factor_email(
                 email=email,
                 code=code,
-                language=language,
+                language=recipient_language(locked_user, language),
             ),
             robust=True,
         )

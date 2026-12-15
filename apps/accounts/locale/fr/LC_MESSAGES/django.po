@@ -1,0 +1,1544 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PigmentForge\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "A new activation link is valid for 24 hours."
+msgstr "Chaque nouveau lien d’activation est valable 24 heures."
+
+msgid "A new verification code has been requested."
+msgstr "Un nouveau code de vérification a été demandé."
+
+msgid "A newer version was saved. Reload the settings to review it before trying again."
+msgstr ""
+"Les préférences ont été modifiées depuis l’ouverture de cette page. Rechargez les paramètres"
+" avant de réessayer."
+
+msgid "A username is required."
+msgstr "Un nom d’utilisateur est obligatoire."
+
+msgid "A verification link has been requested for your new email address."
+msgstr "Un lien de vérification a été demandé pour votre nouvelle adresse e-mail."
+
+msgid "Accent colour"
+msgstr "Couleur d’accent"
+
+msgid "Account"
+msgstr "Compte"
+
+msgid "Account activation"
+msgstr "Activation du compte"
+
+msgid "Account deactivation"
+msgstr "Désactivation du compte"
+
+msgid "Account deletion cancellation"
+msgstr "Annulation de la suppression du compte"
+
+msgid "Account deletion request"
+msgstr "Demande de suppression du compte"
+
+msgid "Account management"
+msgstr "Gestion du compte"
+
+msgid "Account overview"
+msgstr "Aperçu du compte"
+
+msgid "Account protection"
+msgstr "Protection du compte"
+
+msgid "Account protection and session duration"
+msgstr "Protection du compte et durée des sessions"
+
+msgid "Account reactivation"
+msgstr "Réactivation du compte"
+
+msgid "Account registration"
+msgstr "Création du compte"
+
+msgid "Account security"
+msgstr "Sécurité du compte"
+
+msgid "Account status"
+msgstr "État du compte"
+
+msgid "Account suspension"
+msgstr "Suspension du compte"
+
+msgid "Account suspension lifted"
+msgstr "Levée de la suspension du compte"
+
+msgid "Account type"
+msgstr "Type de compte"
+
+msgid "Activate my account"
+msgstr "Activer mon compte"
+
+msgid "Activation link resend"
+msgstr "Renvoi du lien d’activation"
+
+msgid "Activation request received"
+msgstr "Demande d’activation reçue"
+
+msgid "Active"
+msgstr "Actif"
+
+msgid "Active sessions"
+msgstr "Sessions actives"
+
+msgid "Add an extra layer of account protection."
+msgstr "Renforcez la protection de votre compte."
+
+msgid "Additional identity verification is required."
+msgstr "Une vérification supplémentaire de votre identité est nécessaire."
+
+msgid "Affected sessions"
+msgstr "Sessions concernées"
+
+msgid "Age confirmation"
+msgstr "Confirmation de l’âge"
+
+msgid "All"
+msgstr "Toutes"
+
+msgid "All account sessions have been revoked for your security."
+msgstr "Pour votre sécurité, toutes les sessions de votre compte ont été fermées."
+
+msgid "All events"
+msgstr "Tous les événements"
+
+msgid "All existing account sessions will be revoked."
+msgstr "Toutes les sessions de votre compte seront fermées."
+
+msgid "All notifications"
+msgstr "Toutes les notifications"
+
+msgid "All other account sessions have been revoked."
+msgstr "Toutes les autres sessions de votre compte ont été fermées."
+
+msgid "All other registered sessions have been revoked."
+msgstr "Toutes les autres sessions enregistrées ont été fermées."
+
+msgid "All outcomes"
+msgstr "Tous les résultats"
+
+msgid "All previous account sessions have been revoked."
+msgstr "Toutes les sessions précédentes de votre compte ont été fermées."
+
+msgid "All rights reserved"
+msgstr "Tous droits réservés"
+
+msgid "Amethyst palette"
+msgstr "Palette améthyste"
+
+msgid "An authenticated session already exists."
+msgstr "Une session est déjà ouverte."
+
+msgid "An email address is required."
+msgstr "Une adresse e-mail est obligatoire."
+
+msgid ""
+"Anyone with the link will see your username and the details in this preview, even without an"
+" account."
+msgstr ""
+"Toute personne disposant du lien verra votre nom d’utilisateur et les informations de cet "
+"aperçu, même sans compte."
+
+msgid ""
+"Anyone with this link can see the details above. Stopping sharing invalidates the link."
+msgstr ""
+"Toute personne disposant de ce lien peut voir les informations ci-dessus. Si vous arrêtez le"
+" partage, ce lien ne fonctionnera plus."
+
+msgid "Anyone with your profile link can see this avatar."
+msgstr "Toute personne disposant du lien vers votre profil peut voir cet avatar."
+
+msgid "Appearance"
+msgstr "Apparence"
+
+msgid "Applies to notifications and security history."
+msgstr "Ce réglage s’applique aux notifications et à l’historique de sécurité."
+
+msgid "Apply filter"
+msgstr "Appliquer le filtre"
+
+msgid "Apply filters"
+msgstr "Appliquer les filtres"
+
+msgid "Archived"
+msgstr "Archivé"
+
+msgid "Authentication is required."
+msgstr "Vous devez vous connecter."
+
+msgid "Avatar gallery"
+msgstr "Galerie d’avatars"
+
+msgid "Avatar hidden from your shared profile."
+msgstr "Votre avatar est masqué sur votre profil partagé."
+
+msgid "Avatar removed. Your initials are back."
+msgstr "Avatar supprimé. Vos initiales s’affichent à nouveau."
+
+msgid "Avatar saved. It is private."
+msgstr "Avatar enregistré. Il est privé."
+
+msgid "Back to dashboard"
+msgstr "Retour au tableau de bord"
+
+msgid "Back to home"
+msgstr "Retour à l’accueil"
+
+msgid "Back to my account"
+msgstr "Retour à mon compte"
+
+msgid "Back to my profile"
+msgstr "Retour à mon profil"
+
+msgid "Back to security settings"
+msgstr "Retour aux paramètres de sécurité"
+
+msgid "Back to settings"
+msgstr "Retour aux paramètres"
+
+msgid "Back to sign in"
+msgstr "Retour à la connexion"
+
+msgid "Bio"
+msgstr "Bio"
+
+msgid "Bio, country, portfolio and sharing"
+msgstr "Biographie, pays, portfolio et partage"
+
+msgid "Blocked"
+msgstr "Blocage"
+
+msgid "Blue"
+msgstr "Bleu"
+
+msgid "Browser"
+msgstr "Navigateur"
+
+msgid "Browser information"
+msgstr "Informations sur le navigateur"
+
+msgid "Browser preference"
+msgstr "Langue du navigateur"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Category"
+msgstr "Catégorie"
+
+msgid "Change email address"
+msgstr "Changer d’adresse e-mail"
+
+msgid "Change password"
+msgstr "Changer de mot de passe"
+
+msgid "Change username"
+msgstr "Changer de nom d’utilisateur"
+
+msgid "Changing your password will disconnect all other devices."
+msgstr "Le changement de mot de passe déconnectera tous les autres appareils."
+
+msgid "Check the fields below."
+msgstr "Vérifiez les champs ci-dessous."
+
+msgid "Choose a JPEG, PNG or WebP image with the correct file extension."
+msgstr "Choisissez une image JPEG, PNG ou WebP dont l’extension correspond au format."
+
+msgid "Choose a different email address."
+msgstr "Choisissez une autre adresse e-mail."
+
+msgid "Choose a different username."
+msgstr "Choisissez un autre nom d’utilisateur."
+
+msgid "Choose a still JPEG, PNG or WebP up to 5 MB, 20 megapixels and 8192 pixels per side."
+msgstr ""
+"Choisissez une image fixe JPEG, PNG ou WebP de 5 Mo et 20 mégapixels maximum, sans dépasser "
+"8 192 pixels par côté."
+
+msgid "Choose a still image. Animated images are not supported."
+msgstr "Choisissez une image fixe. Les images animées ne sont pas prises en charge."
+
+msgid "Choose an image"
+msgstr "Choisir une image"
+
+msgid "Choose an image up to 5 MB."
+msgstr "Choisissez une image de 5 Mo maximum."
+
+msgid "Choose and confirm your new password."
+msgstr "Choisissez et confirmez votre nouveau mot de passe."
+
+msgid "Choosing an image replaces your current avatar. New images start private."
+msgstr ""
+"L’image choisie remplacera votre avatar actuel. Toute nouvelle image est privée par défaut."
+
+msgid "Choosing to show it will not create a share link."
+msgstr "Afficher cet avatar ne créera aucun lien de partage."
+
+msgid "Clear search"
+msgstr "Effacer la recherche"
+
+msgid "Collaboration"
+msgstr "Collaboration"
+
+msgid "Collaboration updates by email"
+msgstr "Actualités de collaboration par e-mail"
+
+msgid "Comfortable"
+msgstr "Confortable"
+
+msgid "Coming soon"
+msgstr "Bientôt disponible"
+
+msgid "Compact"
+msgstr "Compacte"
+
+msgid "Configured"
+msgstr "Configuré"
+
+msgid "Confirm"
+msgstr "Confirmer"
+
+msgid "Confirm email address"
+msgstr "Confirmer l’adresse e-mail"
+
+msgid "Confirm email change"
+msgstr "Confirmer le changement d’adresse e-mail"
+
+msgid "Confirm new password"
+msgstr "Confirmer le nouveau mot de passe"
+
+msgid "Confirm password"
+msgstr "Confirmer le mot de passe"
+
+msgid "Confirm the activation of your account."
+msgstr "Confirmez l’activation de votre compte."
+
+msgid "Confirm your current password to continue."
+msgstr "Confirmez votre mot de passe actuel pour continuer."
+
+msgid "Confirmed"
+msgstr "Confirmé"
+
+msgid "Confirming this change will revoke your other account sessions."
+msgstr ""
+"La confirmation de cette modification fermera toutes les autres sessions de votre compte."
+
+msgid "Connected device"
+msgstr "Appareil connecté"
+
+msgid "Connected devices"
+msgstr "Appareils connectés"
+
+msgid "Copper"
+msgstr "Cuivre"
+
+msgid "Copper drop"
+msgstr "Goutte de cuivre"
+
+msgid "Country"
+msgstr "Pays"
+
+msgid "Create account"
+msgstr "Créer mon compte"
+
+msgid "Create an account"
+msgstr "Créer un compte"
+
+msgid "Create share link"
+msgstr "Créer un lien de partage"
+
+msgid "Create your account"
+msgstr "Créer votre compte"
+
+msgid "Crimson brush"
+msgstr "Pinceau cramoisi"
+
+msgid "Critical"
+msgstr "Critique"
+
+msgid "Current avatar"
+msgstr "Avatar actuel"
+
+msgid "Current device"
+msgstr "Appareil actuel"
+
+msgid "Current email address:"
+msgstr "Adresse e-mail actuelle ·"
+
+msgid "Current local time"
+msgstr "Heure locale actuelle"
+
+msgid "Current password"
+msgstr "Mot de passe actuel"
+
+msgid "Current session policy"
+msgstr "Règles de la session en cours"
+
+msgid "Current username:"
+msgstr "Nom d’utilisateur actuel ·"
+
+msgid "Daily"
+msgstr "Quotidien"
+
+msgid "Dark"
+msgstr "Sombre"
+
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+msgid "Data export request"
+msgstr "Demande d’export des données"
+
+msgid "Date and time"
+msgstr "Date et heure"
+
+msgid "Date format"
+msgstr "Format de date"
+
+msgid "Deactivate account"
+msgstr "Désactiver le compte"
+
+msgid "Default filter and optional messages"
+msgstr "Filtre par défaut et messages facultatifs"
+
+msgid "Default notification filter"
+msgstr "Filtre de notifications par défaut"
+
+msgid "Default preferences restored."
+msgstr "Les préférences par défaut ont été rétablies."
+
+msgid "Delete account"
+msgstr "Supprimer le compte"
+
+msgid "Development build"
+msgstr "Version de développement"
+
+msgid "Disable two-factor authentication"
+msgstr "Désactiver l’authentification à deux facteurs"
+
+msgid "Disabled"
+msgstr "Désactivée"
+
+msgid "Disconnect all other devices"
+msgstr "Déconnecter tous les autres appareils"
+
+msgid "Disconnect this device"
+msgstr "Déconnecter cet appareil"
+
+msgid "Display and navigation"
+msgstr "Affichage et navigation"
+
+msgid "Display density"
+msgstr "Densité d’affichage"
+
+msgid "Draft"
+msgstr "Brouillon"
+
+msgid "Each recovery code can only be used once."
+msgstr "Chaque code de secours ne peut être utilisé qu’une seule fois."
+
+msgid "Edit your bio, add a portfolio and choose what to share."
+msgstr ""
+"Modifiez votre bio, ajoutez un portfolio et choisissez ce que vous souhaitez partager."
+
+msgid "Email address"
+msgstr "Adresse e-mail"
+
+msgid "Email address changed"
+msgstr "Adresse e-mail modifiée"
+
+msgid "Email change"
+msgstr "Changement d’adresse e-mail"
+
+msgid "Email change request"
+msgstr "Demande de changement d’adresse e-mail"
+
+msgid "Email summary"
+msgstr "Récapitulatif par e-mail"
+
+msgid "Email verification"
+msgstr "Vérification de l’adresse e-mail"
+
+msgid "Emerald gem"
+msgstr "Émeraude"
+
+msgid "Enable two-factor authentication"
+msgstr "Activer l’authentification à deux facteurs"
+
+msgid "Enabled"
+msgstr "Activée"
+
+msgid "English"
+msgstr "Anglais"
+
+msgid "Enter a country on a single line."
+msgstr "Saisissez le pays sur une seule ligne."
+
+msgid "Enter an HTTPS link without a username or password."
+msgstr "Saisissez un lien HTTPS sans identifiant ni mot de passe."
+
+msgid "Enter the email address associated with your account."
+msgstr "Saisissez l’adresse e-mail associée à votre compte."
+
+msgid "Enter the six-digit verification code sent to your email address."
+msgstr "Saisissez le code de vérification à six chiffres reçu par e-mail."
+
+msgid "Enter the verification code sent to your email address or use a recovery code."
+msgstr "Saisissez le code de vérification reçu par e-mail ou utilisez un code de secours."
+
+msgid "Enter the verification code sent to your email address."
+msgstr "Saisissez le code de vérification reçu par e-mail."
+
+msgid "Enter your current password and choose a new password."
+msgstr "Saisissez votre mot de passe actuel et choisissez un nouveau mot de passe."
+
+msgid "Essential security alerts always stay on."
+msgstr "Les alertes de sécurité essentielles restent toujours actives."
+
+msgid "Event type"
+msgstr "Type d’événement"
+
+msgid "Extra large"
+msgstr "Très grande"
+
+msgid "Failure"
+msgstr "Échec"
+
+msgid "Filter security events"
+msgstr "Filtrer les événements de sécurité"
+
+msgid "First"
+msgstr "Première"
+
+msgid "Forgot password"
+msgstr "Mot de passe oublié"
+
+msgid "Forgot password?"
+msgstr "Mot de passe oublié ?"
+
+msgid "French"
+msgstr "Français"
+
+msgid "Gallery avatar saved. It is private."
+msgstr "Avatar de la galerie enregistré. Il est privé."
+
+msgid "Gallery, uploads and avatar visibility"
+msgstr "Galerie, import et visibilité de l’avatar"
+
+msgid "Guest"
+msgstr "Visiteur"
+
+msgid "Hide avatar"
+msgstr "Masquer l’avatar"
+
+msgid "Home"
+msgstr "Accueil"
+
+msgid "I accept the Terms of Service."
+msgstr "J’accepte les conditions générales d’utilisation."
+
+msgid "I acknowledge the Privacy Policy."
+msgstr "Je reconnais avoir pris connaissance de la politique de confidentialité."
+
+msgid "I confirm that I am at least 18 years old."
+msgstr "Je confirme avoir au moins 18 ans."
+
+msgid "I have saved my recovery codes"
+msgstr "J’ai enregistré mes codes de secours"
+
+msgid ""
+"If an eligible account exists and a new link can be issued, an activation email will be "
+"sent."
+msgstr ""
+"Si un compte éligible existe et qu’un nouveau lien peut être émis, vous recevrez un e-mail "
+"d’activation."
+
+msgid ""
+"If an eligible account is associated with this email address, a recovery link will be sent."
+msgstr ""
+"Si un compte éligible est associé à cette adresse e-mail, vous recevrez un lien de "
+"récupération."
+
+msgid "If your registration was successful, check your email for an activation link."
+msgstr "Si votre inscription a abouti, vous recevrez un lien d’activation par e-mail."
+
+msgid "Inactive"
+msgstr "Inactif"
+
+msgid "Inactivity timeout"
+msgstr "Délai d’inactivité"
+
+msgid "Information"
+msgstr "Information"
+
+msgid "Initials when no avatar is shared"
+msgstr "Initiales si aucun avatar n’est partagé"
+
+msgid "Invalid current password or temporarily restricted access."
+msgstr "Mot de passe actuel incorrect ou accès temporairement restreint."
+
+msgid "Invalid email address."
+msgstr "Adresse e-mail invalide."
+
+msgid "Invalid new password length."
+msgstr "La longueur du nouveau mot de passe est incorrecte."
+
+msgid "Invalid or expired verification code."
+msgstr "Code de vérification invalide ou expiré."
+
+msgid "Invalid password or temporarily restricted access."
+msgstr "Mot de passe incorrect ou accès temporairement restreint."
+
+msgid "Invalid recovery link"
+msgstr "Lien de récupération invalide"
+
+msgid "Invalid username or password."
+msgstr "Nom d’utilisateur ou mot de passe incorrect."
+
+msgid "Invalid username."
+msgstr "Nom d’utilisateur invalide."
+
+msgid "Invalid verification link"
+msgstr "Lien de vérification invalide"
+
+msgid "Invalid verification purpose."
+msgstr "L’objet de la vérification est invalide."
+
+msgid "Inventory"
+msgstr "Inventaire"
+
+msgid "Items per page"
+msgstr "Éléments par page"
+
+msgid "Jade"
+msgstr "Jade"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Language and region"
+msgstr "Langue et région"
+
+msgid "Language default"
+msgstr "Selon la langue"
+
+msgid "Language, time zone, currency and date format"
+msgstr "Langue, fuseau horaire, devise et format de date"
+
+msgid "Large"
+msgstr "Grande"
+
+msgid "Last"
+msgstr "Dernière"
+
+msgid "Last activity"
+msgstr "Dernière activité"
+
+msgid "Last sign in"
+msgstr "Dernière connexion"
+
+msgid "Light"
+msgstr "Clair"
+
+msgid "Login"
+msgstr "Connexion"
+
+msgid "Login attempt protection"
+msgstr "Protection contre les tentatives de connexion"
+
+msgid "Logout"
+msgstr "Déconnexion"
+
+msgid "Main navigation"
+msgstr "Navigation principale"
+
+msgid "Manage avatar"
+msgstr "Gérer mon avatar"
+
+msgid "Manage connected devices"
+msgstr "Gérer les appareils connectés"
+
+msgid "Manage notifications"
+msgstr "Gérer les notifications"
+
+msgid "Manage the security of your PigmentForge account."
+msgstr "Gérez la sécurité de votre compte PigmentForge."
+
+msgid "Manage your PigmentForge notifications."
+msgstr "Gérez vos notifications PigmentForge."
+
+msgid "Manage your account security."
+msgstr "Gérez la sécurité de votre compte."
+
+msgid "Manage your active sessions and disconnect devices you no longer use."
+msgstr "Gérez vos sessions actives et déconnectez les appareils que vous n’utilisez plus."
+
+msgid "Manage your active sessions."
+msgstr "Gérez vos sessions actives."
+
+msgid "Manage your personal information."
+msgstr "Gérez vos informations personnelles."
+
+msgid "Manage your verification settings."
+msgstr "Gérez vos paramètres de vérification."
+
+msgid "Mark all as read"
+msgstr "Tout marquer comme lu"
+
+msgid "Mark as read"
+msgstr "Marquer comme lue"
+
+msgid "Mark as unread"
+msgstr "Marquer comme non lue"
+
+msgid "Masked IP address"
+msgstr "Adresse IP masquée"
+
+msgid "Masked IP at sign-in"
+msgstr "Adresse IP masquée lors de la connexion"
+
+msgid "Matching events"
+msgstr "Événements correspondant aux filtres"
+
+msgid "Matching notifications"
+msgstr "Notifications correspondant au filtre"
+
+msgid "Maximum session duration"
+msgstr "Durée maximale de la session"
+
+msgid "Member"
+msgstr "Membre"
+
+msgid "Member since"
+msgstr "Membre depuis"
+
+msgid "Multiple session revocation"
+msgstr "Fermeture de plusieurs sessions"
+
+msgid "My account"
+msgstr "Mon compte"
+
+msgid "My arsenal"
+msgstr "Mon arsenal"
+
+msgid "My profile"
+msgstr "Mon profil"
+
+msgid "Never share your recovery codes."
+msgstr "Ne communiquez jamais vos codes de secours."
+
+msgid "New device"
+msgstr "Nouvel appareil"
+
+msgid "New email address"
+msgstr "Nouvelle adresse e-mail"
+
+msgid "New email address:"
+msgstr "Nouvelle adresse e-mail ·"
+
+msgid "New password"
+msgstr "Nouveau mot de passe"
+
+msgid "New username"
+msgstr "Nouveau nom d’utilisateur"
+
+msgid "New verified email address:"
+msgstr "Nouvelle adresse e-mail vérifiée ·"
+
+msgid "Next"
+msgstr "Suivante"
+
+msgid "No"
+msgstr "Non"
+
+msgid "No active sessions."
+msgstr "Aucune session active."
+
+msgid "No notifications found."
+msgstr "Aucune notification trouvée."
+
+msgid "No security events found."
+msgstr "Aucun événement de sécurité trouvé."
+
+msgid "No settings found. Try another word."
+msgstr "Aucun paramètre trouvé. Essayez un autre mot."
+
+msgid "Not configured"
+msgstr "Non configuré"
+
+msgid "Not confirmed"
+msgstr "Non confirmé"
+
+msgid "Not verified"
+msgstr "Non vérifiée"
+
+msgid "Notification history"
+msgstr "Historique des notifications"
+
+msgid "Notification pagination"
+msgstr "Pagination des notifications"
+
+msgid "Notification preferences"
+msgstr "Préférences de notification"
+
+msgid "Notifications"
+msgstr "Notifications"
+
+msgid "Off"
+msgstr "Désactivé"
+
+msgid "Once verified, you have five minutes to complete your operation."
+msgstr ""
+"Une fois votre identité vérifiée, vous avez cinq minutes pour terminer cette opération."
+
+msgid "Only the 256 × 256 centre crop is saved. Image metadata is removed."
+msgstr ""
+"Seul le carré central de 256 × 256 pixels est enregistré. Les métadonnées de l’image sont "
+"supprimées."
+
+msgid "Only you can see this avatar."
+msgstr "Cet avatar est visible uniquement par vous."
+
+msgid "Open shared profile"
+msgstr "Ouvrir le profil partagé"
+
+msgid "Optional emails"
+msgstr "E-mails facultatifs"
+
+msgid "Outcome"
+msgstr "Résultat"
+
+msgid "Page"
+msgstr "Page"
+
+msgid "Page after sign-in"
+msgstr "Page après connexion"
+
+msgid "Paint catalogue"
+msgstr "Catalogue de peintures"
+
+msgid "Painter profile"
+msgstr "Profil de peintre"
+
+msgid "Palettes"
+msgstr "Palettes"
+
+msgid "Password"
+msgstr "Mot de passe"
+
+msgid "Password change"
+msgstr "Changement de mot de passe"
+
+msgid "Password changed"
+msgstr "Mot de passe modifié"
+
+msgid "Password reset completed"
+msgstr "Mot de passe réinitialisé"
+
+msgid "Password reset completion"
+msgstr "Réinitialisation du mot de passe"
+
+msgid "Password reset request"
+msgstr "Demande de réinitialisation du mot de passe"
+
+msgid "Password security verification is temporarily unavailable. Please try again later."
+msgstr ""
+"La vérification de sécurité du mot de passe est temporairement indisponible. Veuillez "
+"réessayer plus tard."
+
+msgid "Personal data export"
+msgstr "Export des données personnelles"
+
+msgid "Personal information"
+msgstr "Informations personnelles"
+
+msgid "Personal space"
+msgstr "Espace personnel"
+
+msgid "Please check your inbox and spam folder."
+msgstr "Pensez à vérifier votre boîte de réception et vos courriers indésirables."
+
+msgid "Please review the current legal documents before registering."
+msgstr "Veuillez consulter les documents légaux en vigueur avant de vous inscrire."
+
+msgid "Please sign in again. Your verification codes will be sent to your new email address."
+msgstr ""
+"Veuillez vous reconnecter. Vous recevrez vos codes de vérification à votre nouvelle adresse "
+"e-mail."
+
+msgid "Please wait before requesting another code."
+msgstr "Veuillez patienter avant de demander un autre code."
+
+msgid "Please wait before requesting another link."
+msgstr "Veuillez patienter avant de demander un autre lien."
+
+msgid "Portfolio or social link"
+msgstr "Lien vers votre portfolio ou un réseau social"
+
+msgid "Preferences changed"
+msgstr "Préférences modifiées"
+
+msgid "Preferences saved."
+msgstr "Préférences enregistrées."
+
+msgid "Preferred currency"
+msgstr "Devise préférée"
+
+msgid "Preview of saved details"
+msgstr "Aperçu des informations enregistrées"
+
+msgid "Previous"
+msgstr "Précédente"
+
+msgid "Privacy Policy"
+msgstr "Politique de confidentialité"
+
+msgid "Privileged account"
+msgstr "Compte à privilèges"
+
+msgid "Privileged accounts cannot disable this protection."
+msgstr "Les comptes à privilèges ne peuvent pas désactiver cette protection."
+
+msgid "Profile not updated"
+msgstr "Profil non modifié"
+
+msgid "Profile saved."
+msgstr "Profil enregistré."
+
+msgid "Profile unavailable"
+msgstr "Profil indisponible"
+
+msgid "Published"
+msgstr "Publié"
+
+msgid "Quick access"
+msgstr "Accès rapide"
+
+msgid "Read"
+msgstr "Lue"
+
+msgid "Read status"
+msgstr "État de lecture"
+
+msgid "Reason"
+msgstr "Motif"
+
+msgid "Recent account activity"
+msgstr "Activité récente du compte"
+
+msgid "Recipes"
+msgstr "Recettes"
+
+msgid "Recorded activity"
+msgstr "Activité enregistrée"
+
+msgid "Recovery code usage"
+msgstr "Utilisation d’un code de secours"
+
+msgid "Recovery codes"
+msgstr "Codes de secours"
+
+msgid "Recovery codes regeneration"
+msgstr "Renouvellement des codes de secours"
+
+msgid "Recovery request received"
+msgstr "Demande de récupération reçue"
+
+msgid "Reduce animations"
+msgstr "Réduire les animations"
+
+msgid "Registration complete"
+msgstr "Inscription terminée"
+
+msgid "Registration is temporarily unavailable."
+msgstr "Les inscriptions sont temporairement indisponibles."
+
+msgid "Reload my profile"
+msgstr "Recharger mon profil"
+
+msgid "Reload settings"
+msgstr "Recharger les paramètres"
+
+msgid "Remaining recovery codes"
+msgstr "Codes de secours restants"
+
+msgid "Remaining recovery codes:"
+msgstr "Codes de secours restants ·"
+
+msgid "Remember me"
+msgstr "Se souvenir de moi"
+
+msgid "Remember to check your spam folder."
+msgstr "Pensez à vérifier vos courriers indésirables."
+
+msgid "Remove avatar and use initials"
+msgstr "Supprimer l’avatar et utiliser mes initiales"
+
+msgid "Request a new activation link"
+msgstr "Demander un nouveau lien d’activation"
+
+msgid "Request a new link"
+msgstr "Demander un nouveau lien"
+
+msgid "Request a new verification link"
+msgstr "Demander un nouveau lien de vérification"
+
+msgid "Resend activation link"
+msgstr "Renvoyer le lien d’activation"
+
+msgid "Reset filters"
+msgstr "Réinitialiser les filtres"
+
+msgid "Reset password"
+msgstr "Réinitialiser le mot de passe"
+
+msgid "Reset preferences"
+msgstr "Réinitialiser les préférences"
+
+msgid "Restore the default preferences for my account."
+msgstr "Rétablir les préférences par défaut de mon compte."
+
+msgid "Results"
+msgstr "Résultats"
+
+msgid "Review recent security activity on your account."
+msgstr "Consultez les événements de sécurité récents de votre compte."
+
+msgid "Review your account security activity."
+msgstr "Consultez l’activité liée à la sécurité de votre compte."
+
+msgid "Role change"
+msgstr "Changement de rôle"
+
+msgid "Save and update shared profile"
+msgstr "Enregistrer et mettre à jour le profil partagé"
+
+msgid "Save image"
+msgstr "Enregistrer l’image"
+
+msgid "Save preferences"
+msgstr "Enregistrer les préférences"
+
+msgid "Save profile"
+msgstr "Enregistrer le profil"
+
+msgid "Save these codes in a secure location. They will only be displayed once."
+msgstr "Conservez ces codes en lieu sûr. Ils ne s’afficheront qu’une seule fois."
+
+msgid "Search"
+msgstr "Rechercher"
+
+msgid "Search settings"
+msgstr "Rechercher un paramètre"
+
+msgid "Security"
+msgstr "Sécurité"
+
+msgid "Security confirmation"
+msgstr "Confirmation de sécurité"
+
+msgid "Security history"
+msgstr "Historique de sécurité"
+
+msgid "Security history pagination"
+msgstr "Pagination de l’historique de sécurité"
+
+msgid "Security management"
+msgstr "Gestion de la sécurité"
+
+msgid "Security notifications"
+msgstr "Notifications de sécurité"
+
+msgid "Security settings"
+msgstr "Paramètres de sécurité"
+
+msgid "Security verification"
+msgstr "Vérification de sécurité"
+
+msgid "Select one image or one gallery avatar."
+msgstr "Choisissez une seule image ou un seul avatar de la galerie."
+
+msgid "Send a new verification code"
+msgstr "Envoyer un nouveau code de vérification"
+
+msgid "Send activation link"
+msgstr "Envoyer le lien d’activation"
+
+msgid "Send recovery link"
+msgstr "Envoyer le lien de récupération"
+
+msgid "Send verification code"
+msgstr "Envoyer le code de vérification"
+
+msgid "Send verification link"
+msgstr "Envoyer le lien de vérification"
+
+msgid "Sensitive action"
+msgstr "Action sensible"
+
+msgid "Sensitive action verification"
+msgstr "Vérification d’une action sensible"
+
+msgid "Session expiration"
+msgstr "Expiration de la session"
+
+msgid "Session revocation"
+msgstr "Fermeture de session"
+
+msgid "Session started"
+msgstr "Début de la session"
+
+msgid "Settings"
+msgstr "Paramètres"
+
+msgid "Severity"
+msgstr "Niveau de gravité"
+
+msgid "Sharing is off. The old link no longer works."
+msgstr "Partage désactivé. L’ancien lien ne fonctionne plus."
+
+msgid "Sharing is on. Anyone with the link can see the preview."
+msgstr ""
+"Partage activé. Toute personne disposant du lien peut voir les informations de l’aperçu."
+
+msgid "Sharing is on. Saving updates the shared profile immediately."
+msgstr ""
+"Le partage est activé. Vos modifications seront visibles sur le profil partagé dès "
+"l’enregistrement."
+
+msgid "Shopping list"
+msgstr "Liste d’achats"
+
+msgid "Show on shared profile"
+msgstr "Afficher sur le profil partagé"
+
+msgid "Show on the shared profile"
+msgstr "Afficher sur le profil partagé"
+
+msgid "Showing it will update your shared profile immediately."
+msgstr "Si vous affichez cet avatar, il apparaîtra immédiatement sur votre profil partagé."
+
+msgid "Sign in"
+msgstr "Se connecter"
+
+msgid "Sign in again"
+msgstr "Se reconnecter"
+
+msgid "Sign out"
+msgstr "Se déconnecter"
+
+msgid "Signed in"
+msgstr "Connexion"
+
+msgid "Site default"
+msgstr "Fuseau horaire du site"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Start page, pagination and appearance"
+msgstr "Page d’accueil, pagination et apparence"
+
+msgid "Status"
+msgstr "État"
+
+msgid "Stock"
+msgstr "Stock"
+
+msgid "Stock alerts by email"
+msgstr "Alertes de stock par e-mail"
+
+msgid "Stop sharing"
+msgstr "Arrêter le partage"
+
+msgid "Stored absolute expiration"
+msgstr "Échéance maximale enregistrée"
+
+msgid "Success"
+msgstr "Réussite"
+
+msgid "System"
+msgstr "Système"
+
+msgid "System default"
+msgstr "Selon le système"
+
+msgid "Terms of Service"
+msgstr "Conditions générales d’utilisation"
+
+msgid "Text size"
+msgstr "Taille du texte"
+
+msgid "The account could not be created."
+msgstr "La création du compte a échoué."
+
+msgid "The account could not be created. Please review your information."
+msgstr "La création du compte a échoué. Vérifiez les informations saisies."
+
+msgid "The activation link is valid for 24 hours."
+msgstr "Le lien d’activation est valable 24 heures."
+
+msgid "The code expires after five minutes."
+msgstr "Le code expire au bout de cinq minutes."
+
+msgid "The legal documents have changed. Please review the current versions."
+msgstr "Les documents légaux ont changé. Consultez les versions en vigueur."
+
+msgid "The link is valid for 30 minutes."
+msgstr "Le lien est valable 30 minutes."
+
+msgid "The new password must be different from the current password."
+msgstr "Le nouveau mot de passe doit être différent du mot de passe actuel."
+
+msgid "The new password must be different."
+msgstr "Le nouveau mot de passe doit être différent."
+
+msgid "The passwords do not match."
+msgstr "Les mots de passe ne correspondent pas."
+
+msgid "The recovery link is valid for 30 minutes."
+msgstr "Le lien de récupération est valable 30 minutes."
+
+msgid "Theme"
+msgstr "Thème"
+
+msgid ""
+"These choices are saved for future inventory and collaboration features. No optional emails "
+"are sent yet."
+msgstr ""
+"Vos choix sont enregistrés pour les futurs modules d’inventaire et de collaboration. L’envoi"
+" des e-mails facultatifs sera disponible avec ces modules."
+
+msgid ""
+"These choices are saved for the final design. The prototype will keep its current "
+"appearance."
+msgstr ""
+"Vos choix sont enregistrés pour la version graphique finale. Le prototype garde son "
+"apparence actuelle."
+
+msgid "This account cannot request activation."
+msgstr "Ce compte ne peut pas faire l’objet d’une demande d’activation."
+
+msgid "This activation link is invalid or has expired."
+msgstr "Ce lien d’activation est invalide ou a expiré."
+
+msgid "This email address is unavailable."
+msgstr "Cette adresse e-mail n’est pas disponible."
+
+msgid "This email change link is invalid or expired."
+msgstr "Ce lien de changement d’adresse e-mail est invalide ou a expiré."
+
+msgid "This file is unreadable or does not match its format."
+msgstr "Ce fichier est illisible ou son contenu ne correspond pas au format indiqué."
+
+msgid "This link is invalid, expired or has already been used."
+msgstr "Ce lien est invalide, a expiré ou a déjà été utilisé."
+
+msgid "This operation requires additional identity verification."
+msgstr "Cette opération nécessite une vérification supplémentaire de votre identité."
+
+msgid "This password has appeared in a data breach. Please choose another password."
+msgstr "Ce mot de passe figure dans une fuite de données. Choisissez un autre mot de passe."
+
+msgid "This password reset link is invalid or expired."
+msgstr "Ce lien de réinitialisation du mot de passe est invalide ou a expiré."
+
+msgid "This profile link is unavailable."
+msgstr "Ce lien de profil est indisponible."
+
+msgid "This recovery link is invalid, expired or has already been used."
+msgstr "Ce lien de récupération est invalide, a expiré ou a déjà été utilisé."
+
+msgid ""
+"This resets language, display and notification preferences. Your profile, avatar, sharing "
+"and account security stay unchanged."
+msgstr ""
+"Cette action réinitialise la langue, l’affichage et les notifications. Votre profil, votre "
+"avatar, le partage et la sécurité de votre compte restent inchangés."
+
+msgid "This username is reserved."
+msgstr "Ce nom d’utilisateur est réservé."
+
+msgid "This username is unavailable."
+msgstr "Ce nom d’utilisateur n’est pas disponible."
+
+msgid "Time zone"
+msgstr "Fuseau horaire"
+
+msgid "Too many activation requests."
+msgstr "Trop de demandes d’activation."
+
+msgid "Too many requests. Please try again later."
+msgstr "Trop de demandes. Veuillez réessayer plus tard."
+
+msgid "Too many verification requests."
+msgstr "Trop de demandes de vérification."
+
+msgid "Two-factor authentication"
+msgstr "Authentification à deux facteurs"
+
+msgid "Two-factor authentication disabled"
+msgstr "Désactivation de l’authentification à deux facteurs"
+
+msgid "Two-factor authentication enabled"
+msgstr "Activation de l’authentification à deux facteurs"
+
+msgid "Two-factor authentication has been enabled."
+msgstr "L’authentification à deux facteurs a été activée."
+
+msgid "Two-factor authentication is already enabled."
+msgstr "L’authentification à deux facteurs est déjà activée."
+
+msgid "Two-factor authentication is disabled."
+msgstr "L’authentification à deux facteurs est désactivée."
+
+msgid "Two-factor authentication is enabled."
+msgstr "L’authentification à deux facteurs est activée."
+
+msgid "Two-factor authentication is not enabled."
+msgstr "L’authentification à deux facteurs n’est pas activée."
+
+msgid "Two-factor verification"
+msgstr "Vérification à deux facteurs"
+
+msgid "Two-factor verification failed."
+msgstr "La vérification à deux facteurs a échoué."
+
+msgid "Two-factor verification is required."
+msgstr "Une vérification à deux facteurs est nécessaire."
+
+msgid "Unable to initiate verification."
+msgstr "Impossible de démarrer la vérification."
+
+msgid "Unavailable"
+msgstr "Indisponible"
+
+msgid "Unread"
+msgstr "Non lue"
+
+msgid "Unread notifications"
+msgstr "Notifications non lues"
+
+msgid "Unsupported language."
+msgstr "Langue non prise en charge."
+
+msgid "Up to 500 characters."
+msgstr "500 caractères maximum."
+
+msgid "Update your account password."
+msgstr "Modifiez le mot de passe de votre compte."
+
+msgid "Update your public username."
+msgstr "Modifiez votre nom d’utilisateur public."
+
+msgid "Update your verified email address."
+msgstr "Modifiez votre adresse e-mail vérifiée."
+
+msgid "Upload an image"
+msgstr "Importer une image"
+
+msgid "Use an image up to 20 megapixels and 8192 pixels per side."
+msgstr "Choisissez une image de 20 mégapixels maximum, sans dépasser 8 192 pixels par côté."
+
+msgid "Use letters, numbers, underscores and hyphens."
+msgstr "Utilisez des lettres, des chiffres, des tirets et des traits de soulignement."
+
+msgid "Used for future budget entries. No amounts are converted."
+msgstr ""
+"Cette devise sera utilisée pour les futures écritures du budget. Les montants ne sont pas "
+"convertis."
+
+msgid "Username"
+msgstr "Nom d’utilisateur"
+
+msgid "Username change"
+msgstr "Changement de nom d’utilisateur"
+
+msgid "Username may only contain letters, numbers, underscores and hyphens."
+msgstr ""
+"Le nom d’utilisateur ne peut contenir que des lettres, des chiffres, des traits de "
+"soulignement et des tirets."
+
+msgid "Verification and recovery codes"
+msgstr "Codes de vérification et de secours"
+
+msgid "Verification code"
+msgstr "Code de vérification"
+
+msgid "Verification date"
+msgstr "Date de vérification"
+
+msgid "Verification method"
+msgstr "Méthode de vérification"
+
+msgid "Verification or recovery code"
+msgstr "Code de vérification ou de secours"
+
+msgid "Verification purpose"
+msgstr "Objet de la vérification"
+
+msgid "Verification requested"
+msgstr "Vérification demandée"
+
+msgid "Verified"
+msgstr "Vérifiée"
+
+msgid "Verify and continue"
+msgstr "Vérifier et continuer"
+
+msgid "Verify your email address to share your profile."
+msgstr "Vérifiez votre adresse e-mail pour partager votre profil."
+
+msgid "Verify your identity"
+msgstr "Vérifier votre identité"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "View connected devices"
+msgstr "Voir les appareils connectés"
+
+msgid "View or disconnect sessions"
+msgstr "Consulter ou fermer des sessions"
+
+msgid "View security history"
+msgstr "Consulter l’historique de sécurité"
+
+msgid "Violet"
+msgstr "Violet"
+
+msgid "Warning"
+msgstr "Avertissement"
+
+msgid "Weekly"
+msgstr "Hebdomadaire"
+
+msgid "Welcome"
+msgstr "Bienvenue"
+
+msgid "Yes"
+msgstr "Oui"
+
+msgid "You can change your username once every 30 days."
+msgstr "Vous pouvez changer de nom d’utilisateur une fois tous les 30 jours."
+
+msgid "You can now sign in using your new password."
+msgstr "Vous pouvez maintenant vous connecter avec votre nouveau mot de passe."
+
+msgid "You can only change your username once every 30 days."
+msgstr "Vous ne pouvez changer de nom d’utilisateur qu’une fois tous les 30 jours."
+
+msgid "You can request a new recovery link."
+msgstr "Vous pouvez demander un nouveau lien de récupération."
+
+msgid "You must accept the Terms of Service."
+msgstr "Vous devez accepter les conditions générales d’utilisation."
+
+msgid "You must acknowledge the Privacy Policy."
+msgstr "Vous devez confirmer avoir pris connaissance de la politique de confidentialité."
+
+msgid "You must be at least 18 years old."
+msgstr "Vous devez avoir au moins 18 ans."
+
+msgid "You must wait 60 seconds before requesting another code."
+msgstr "Vous devez attendre 60 secondes avant de demander un autre code."
+
+msgid "Your account is not eligible for this operation."
+msgstr "Cette opération n’est pas disponible pour votre compte."
+
+msgid "Your account is not eligible."
+msgstr "Votre compte ne remplit pas les conditions requises."
+
+msgid "Your account is now active."
+msgstr "Votre compte est maintenant actif."
+
+msgid "Your account must be activated before you can sign in."
+msgstr "Vous devez activer votre compte avant de vous connecter."
+
+msgid "Your avatar was not changed."
+msgstr "Votre avatar n’a pas été modifié."
+
+msgid "Your avatar will appear whenever your profile is shared."
+msgstr "Votre avatar s’affichera chaque fois que votre profil sera partagé."
+
+msgid "Your changes could not be saved. Check the latest profile before trying again."
+msgstr ""
+"Vos modifications n’ont pas pu être enregistrées. Consultez la dernière version de votre "
+"profil avant de réessayer."
+
+msgid "Your credentials have changed."
+msgstr "Vos identifiants ont changé."
+
+msgid "Your credentials have changed. Please try again."
+msgstr "Vos identifiants ont changé. Veuillez réessayer."
+
+msgid "Your current address will remain unchanged until the new address has been verified."
+msgstr ""
+"Votre adresse actuelle reste inchangée jusqu’à la vérification de la nouvelle adresse."
+
+msgid "Your current email address remains unchanged."
+msgstr "Votre adresse e-mail actuelle reste inchangée."
+
+msgid "Your current session has been secured."
+msgstr "Votre session actuelle a été sécurisée."
+
+msgid "Your email address has been successfully changed."
+msgstr "Votre adresse e-mail a bien été modifiée."
+
+msgid "Your email address has been verified."
+msgstr "Votre adresse e-mail a été vérifiée."
+
+msgid "Your initials are used until you choose an image."
+msgstr "Vos initiales s’affichent tant que vous n’avez pas choisi d’image."
+
+msgid "Your next username change will be available on:"
+msgstr "Prochain changement de nom d’utilisateur possible à partir du"
+
+msgid "Your password has been successfully changed."
+msgstr "Votre mot de passe a bien été modifié."
+
+msgid "Your password has been successfully reset."
+msgstr "Votre mot de passe a bien été réinitialisé."
+
+#, python-format
+msgid "Your password must not exceed %(max_length)d characters."
+msgstr "Votre mot de passe ne doit pas dépasser %(max_length)d caractères."
+
+msgid "Your password must not have appeared in a known data breach."
+msgstr "Votre mot de passe ne doit figurer dans aucune fuite de données connue."
+
+msgid "Your profile is private. Save your changes to preview them before sharing."
+msgstr ""
+"Votre profil est privé. Enregistrez vos modifications pour les prévisualiser avant de les "
+"partager."
+
+msgid "Your profile is private. This avatar will appear if you share it."
+msgstr "Votre profil est privé. Cet avatar sera visible si vous partagez votre profil."
+
+msgid "Your session is no longer valid."
+msgstr "Votre session n’est plus valide."
+
+msgid "Your two-factor session is invalid."
+msgstr "Votre session d’authentification à deux facteurs n’est pas valide."
+
+msgid "Your username is always shown when sharing is on."
+msgstr "Votre nom d’utilisateur est toujours visible lorsque le partage est activé."
+
+msgid "Your verification request is invalid or expired."
+msgstr "Votre demande de vérification est invalide ou a expiré."
+
+msgid "hours"
+msgstr "heures"
+
+msgid "minutes"
+msgstr "minutes"

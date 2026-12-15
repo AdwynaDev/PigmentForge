@@ -39,7 +39,7 @@
         </p>
 
         <p>
-            <strong>{{ next_change_date|date:"d/m/Y H:i" }}</strong>
+            <strong>{{ next_change_date|date:request.forge_datetime }}</strong>
         </p>
 
     {% endif %}

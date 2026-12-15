@@ -120,7 +120,7 @@
                 <dt>{% trans "Date and time" %}</dt>
                 <dd>
                     <time datetime="{{ notification.created_at|date:'c' }}">
-                        {{ notification.created_at|date:"DATETIME_FORMAT" }}
+                        {{ notification.created_at|date:request.forge_datetime }}
                     </time>
                 </dd>
 

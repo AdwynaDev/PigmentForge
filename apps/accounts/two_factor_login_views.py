@@ -8,6 +8,7 @@ from .security_events import (
     record_security_event,
 )
 from .session_models import UserSession
+from .preference_services import landing_route
 from .session_policy import get_session_policy
 from .session_security import hash_session_key
 
@@ -100,7 +101,7 @@ def two_factor_login(request):
                         login_event__isnull=True,
                     ).update(login_event=event)
 
-                return redirect("accounts:dashboard")
+                return redirect(landing_route(result["user"]))
 
             if get_pending_login(request) is None:
                 clear_pending_login(request)

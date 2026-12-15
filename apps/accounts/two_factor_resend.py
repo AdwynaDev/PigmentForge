@@ -2,6 +2,7 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils.translation import gettext_lazy as _
 
+from .preference_services import recipient_language
 from .two_factor_challenges import issue_two_factor_challenge
 from .two_factor_email import send_two_factor_email
 from .two_factor_login import (
@@ -56,7 +57,7 @@ def resend_login_code(*, request):
         lambda: send_two_factor_email(
             email=email,
             code=code,
-            language=language,
+            language=recipient_language(user, language),
         ),
         robust=True,
     )

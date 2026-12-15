@@ -77,10 +77,10 @@
         </dd>
 
         <dt>{% trans "Member since" %}</dt>
-        <dd>{{ user.date_joined|date:"DATE_FORMAT" }}</dd>
+        <dd>{{ user.date_joined|date:request.forge_date }}</dd>
 
         <dt>{% trans "Last sign in" %}</dt>
-        <dd>{{ user.last_login|date:"DATETIME_FORMAT" }}</dd>
+        <dd>{{ user.last_login|date:request.forge_datetime }}</dd>
 
     </dl>
 

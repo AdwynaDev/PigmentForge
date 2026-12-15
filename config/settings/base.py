@@ -66,6 +66,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'apps.accounts.session_middleware.SessionSecurityMiddleware',
     'apps.accounts.privileged_middleware.PrivilegedTwoFactorMiddleware',
+    'apps.accounts.preference_middleware.PreferenceMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]

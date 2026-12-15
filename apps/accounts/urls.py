@@ -2,6 +2,12 @@ from django.urls import path
 
 from . import views
 from .account_views import account_overview
+from .avatar_views import (
+    avatar_image,
+    avatar_preset,
+    avatar_settings,
+    shared_avatar_image,
+)
 from .profile_views import profile_edit, profile_sharing, shared_profile
 from .activation_views import activate
 from .activation_resend_views import (
@@ -132,6 +138,18 @@ urlpatterns = [
         "security/two-factor/cancel/",
         cancel_two_factor_management,
         name="two_factor_manage_cancel",
+    ),
+    path("profile/avatar/", avatar_settings, name="avatar_settings"),
+    path("profile/avatar/image.png", avatar_image, name="avatar_image"),
+    path(
+        "profile/avatar/gallery/<slug:key>.png",
+        avatar_preset,
+        name="avatar_preset",
+    ),
+    path(
+        "profile/shared/<uuid:public_id>/avatar.png",
+        shared_avatar_image,
+        name="shared_avatar_image",
     ),
     path(
         "profile/edit/",

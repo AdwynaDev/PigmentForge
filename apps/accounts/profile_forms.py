@@ -7,7 +7,7 @@ from django.utils.translation import gettext_lazy as _
 
 
 PROFILE_FIELDS = (
-    ("initials", _("Initials")),
+    ("initials", _("Initials when no avatar is shared")),
     ("bio", _("Bio")),
     ("country", _("Country")),
     ("website", _("Portfolio or social link")),

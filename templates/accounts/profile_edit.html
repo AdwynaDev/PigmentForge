@@ -10,7 +10,15 @@
 {% endfor %}
 
 <section class="dashboard-panel">
-    <h2>{{ initials }} · {{ user.username }}</h2>
+    {% if profile.avatar %}
+        <img src="{% url 'accounts:avatar_image' %}" width="96" height="96" alt="">
+        <h2>{{ user.username }}</h2>
+    {% else %}
+        <h2>{{ initials }} · {{ user.username }}</h2>
+    {% endif %}
+    <p>
+        <a href="{% url 'accounts:avatar_settings' %}">{% trans "Manage avatar" %}</a>
+    </p>
     {% if profile.public_id %}
         <p>{% trans "Sharing is on. Saving updates the shared profile immediately." %}</p>
     {% else %}

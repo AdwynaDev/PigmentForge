@@ -1,5 +1,8 @@
 {% load i18n %}
 <article class="dashboard-card">
+    {% if card.avatar_url %}
+        <img src="{{ card.avatar_url }}" width="96" height="96" alt="">
+    {% endif %}
     <h2>
         {% if card.initials %}<span aria-hidden="true">{{ card.initials }} · </span>{% endif %}{{ card.username }}
     </h2>

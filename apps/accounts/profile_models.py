@@ -28,3 +28,19 @@ class UserProfile(models.Model):
 
     def __str__(self):
         return f"Profile #{self.pk}"
+
+
+class ProfileAvatar(models.Model):
+    """One processed PNG per profile. No filename or original file is stored."""
+
+    profile = models.OneToOneField(
+        UserProfile,
+        primary_key=True,
+        related_name="avatar",
+        on_delete=models.CASCADE,
+    )
+    png = models.BinaryField()
+    is_visible = models.BooleanField(default=False)
+
+    class Meta:
+        default_permissions = ()

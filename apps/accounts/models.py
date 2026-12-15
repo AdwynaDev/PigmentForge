@@ -319,7 +319,7 @@ from .login_security_models import LoginAttemptState
 from .login_ip_models import LoginIPState
 
 from .session_models import UserSession
-from .profile_models import UserProfile
+from .profile_models import ProfileAvatar, UserProfile
 
 
 from .password_reset_models import PasswordResetRequestState

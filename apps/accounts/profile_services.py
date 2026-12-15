@@ -4,6 +4,7 @@ import uuid
 from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
+from django.urls import reverse
 
 from .profile_forms import PROFILE_FIELDS, validate_profile_link
 from .profile_models import UserProfile
@@ -28,7 +29,12 @@ def profile_initials(username):
 
 
 def get_private_profile(user):
-    profile = UserProfile.objects.filter(user_id=user.pk).first()
+    profile = (
+        UserProfile.objects.select_related("avatar")
+        .defer("avatar__png")
+        .filter(user_id=user.pk)
+        .first()
+    )
     if profile is None:
         return UserProfile(user_id=user.pk)
     return profile
@@ -47,10 +53,19 @@ def initial_profile_data(profile):
     }
 
 
-def shared_card(profile, username):
+def shared_card(profile, username, *, public_id=None):
     """One explicit projection for both owner preview and shared pages."""
     card = {"username": username}
-    if profile.show_initials:
+    avatar = getattr(profile, "avatar", None)
+    if avatar is not None and avatar.is_visible:
+        if public_id is None:
+            card["avatar_url"] = reverse("accounts:avatar_image")
+        else:
+            card["avatar_url"] = reverse(
+                "accounts:shared_avatar_image",
+                kwargs={"public_id": public_id},
+            )
+    elif profile.show_initials:
         card["initials"] = profile_initials(username)
     if profile.show_bio and profile.bio:
         card["bio"] = profile.bio
@@ -66,25 +81,29 @@ def shared_card(profile, username):
     return card
 
 
-def get_shared_card(public_id):
+def shared_profiles(public_id):
     if public_id is None:
-        return None
+        return UserProfile.objects.none()
+    return UserProfile.objects.filter(
+        public_id=public_id,
+        user__is_active=True,
+        user__email_verified_at__isnull=False,
+    )
+
+
+def get_shared_card(public_id):
     profile = (
-        UserProfile.objects.select_related("user")
+        shared_profiles(public_id)
+        .select_related("user", "avatar")
         .only(
-            "user__username", "bio", "country", "website",
+            "user__username", "avatar__is_visible", "bio", "country", "website",
             "show_initials", "show_bio", "show_country", "show_website",
-        )
-        .filter(
-            public_id=public_id,
-            user__is_active=True,
-            user__email_verified_at__isnull=False,
         )
         .first()
     )
     if profile is None:
         return None
-    return shared_card(profile, profile.user.username)
+    return shared_card(profile, profile.user.username, public_id=public_id)
 
 
 def _locked_profile(request, revision):

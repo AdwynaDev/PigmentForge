@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% load i18n %}
 
+{% block title %}{% trans "Create your account" %} — PigmentForge{% endblock %}
+
 {% block content %}
 
 <h1>{% trans "Create your account" %}</h1>
@@ -28,7 +30,9 @@
             value="{{ legal_signature }}"
         >
 
-        {{ form.non_field_errors }}
+        {% if form.non_field_errors %}
+            <div role="alert">{{ form.non_field_errors }}</div>
+        {% endif %}
 
         {% for field in form.hidden_fields %}
             {{ field }}
@@ -37,16 +41,16 @@
 
         {% for field in form.visible_fields %}
 
-            <p>
+            <div>
                 {{ field.label_tag }}
                 {{ field }}
                 {{ field.errors }}
 
                 {% if field.help_text %}
                     <br>
-                    <small>{{ field.help_text }}</small>
+                    <small id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>
                 {% endif %}
-            </p>
+            </div>
 
         {% endfor %}
 

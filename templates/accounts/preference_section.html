@@ -30,9 +30,13 @@
         {% if field.name == "theme" %}
             <h2>{% trans "Appearance" %}</h2>
             <p class="muted">{% trans "These choices are saved for the final design. The prototype will keep its current appearance." %}</p>
+        {% elif field.name == "inactivity_reminder" %}
+            <h2>{% trans "Inactivity reminders" %}</h2>
+            <p>{% trans "The 12-month reminder is optional. Notices at 24 and 36 months remain enabled for regular accounts." %}</p>
+            <p>{% trans "The final notice gives you 30 days to return before review. No account is automatically deleted." %}</p>
         {% elif field.name == "stock_email" %}
             <h2>{% trans "Optional emails" %}</h2>
-            <p class="muted">{% trans "These choices are saved for future inventory and collaboration features. No optional emails are sent yet." %}</p>
+            <p class="muted">{% trans "Inventory alerts, collaboration updates and summaries are saved for future use." %}</p>
         {% endif %}
         <div>{{ field.as_field_group }}</div>
     {% endfor %}

@@ -7,6 +7,7 @@ from django.db import transaction
 from django.dispatch import receiver
 
 from .device_detection import detect_new_device
+from .inactivity_services import clear_inactivity_cycle
 from .security_events import (
     EventType,
     Outcome,
@@ -88,6 +89,7 @@ def register_user_session(
             and not getattr(request, "pigmentforge_defer_login_event", False)
             and get_enabled_configuration(user) is None
         ):
+            clear_inactivity_cycle(user)
             detect_new_device(
                 user=user,
                 request=request,

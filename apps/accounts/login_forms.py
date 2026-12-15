@@ -10,7 +10,6 @@ class LoginForm(AuthenticationForm):
         widget=forms.TextInput(
             attrs={
                 "autocomplete": "username",
-                "autofocus": True,
             }
         ),
     )

@@ -1,0 +1,4 @@
+{% load i18n %}
+{% trans "Server error" as error_heading %}
+{% trans "We could not complete your request. Please try again later." as error_instruction %}
+{% include "account_error.html" with code="500" heading=error_heading instruction=error_instruction only %}

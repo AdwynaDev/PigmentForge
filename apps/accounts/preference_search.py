@@ -28,7 +28,14 @@ _LINKS = (
         _("Notification preferences"),
         _("Default filter and optional messages"),
         "notifications filtre défaut lu non lus messages facultatifs alertes résumé "
-        "read unread filter optional messages digest",
+        "read unread filter optional messages digest inactivité rappel inactivity reminder",
+    ),
+    (
+        "account_overview",
+        _("My account"),
+        _("Account status"),
+        "conservation conserver désactiver désactivation suppression annulation "
+        "retention keep deactivate deactivation deletion cancellation",
     ),
     (
         "profile_edit",

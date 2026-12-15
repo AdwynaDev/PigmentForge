@@ -2,6 +2,7 @@ from django.contrib.auth import get_user_model
 from django.db import transaction
 
 from .device_detection import detect_new_device
+from .inactivity_services import clear_inactivity_cycle
 from .security_events import (
     EventType,
     Outcome,
@@ -77,6 +78,7 @@ def two_factor_login(request):
                         logout(request)
                         return redirect("accounts:login")
 
+                    clear_inactivity_cycle(result["user"])
                     detect_new_device(
                         user=result["user"],
                         request=request,

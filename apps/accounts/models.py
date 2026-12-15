@@ -322,6 +322,7 @@ from .session_models import UserSession
 from .profile_models import ProfileAvatar, UserProfile
 from .preference_models import AccountPreferences
 from .lifecycle_models import AccountHold
+from .inactivity_models import InactivityState
 
 
 from .password_reset_models import PasswordResetRequestState

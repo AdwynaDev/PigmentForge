@@ -11,9 +11,15 @@
 
         <link rel="stylesheet" href="{% static 'css/prototype.css' %}">
         <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+        {% if form %}
+            <script defer src="{% static 'js/account_accessibility.js' %}"
+                    data-show-password="{% trans 'Show password' %}"
+                    data-hide-password="{% trans 'Hide password' %}"></script>
+        {% endif %}
     </head>
 
     <body>
+        <a href="#main-content">{% trans "Skip to main content" context "PigmentForge skip link" %}</a>
 
         <header class="site-header">
 
@@ -148,7 +154,7 @@
 
             </nav>
 
-            <main class="main-content" id="main-content">
+            <main class="main-content" id="main-content" tabindex="-1">
 
                 {% block content %}
                 {% endblock %}

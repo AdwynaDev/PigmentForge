@@ -13,7 +13,6 @@ class SecurePasswordChangeForm(forms.Form):
         widget=forms.PasswordInput(
             attrs={
                 "autocomplete": "current-password",
-                "autofocus": True,
             }
         ),
     )

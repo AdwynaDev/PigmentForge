@@ -8,6 +8,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "12-month inactivity reminder"
+msgstr "Rappel après 12 mois d’inactivité"
+
+msgid "24-month account retention notice"
+msgstr "Avis de conservation du compte après 24 mois d’inactivité"
+
+msgid "36-month inactivity notice"
+msgstr "Avis après 36 mois d’inactivité"
+
 msgid "A new activation link is valid for 24 hours."
 msgstr "Chaque nouveau lien d’activation est valable 24 heures."
 
@@ -27,6 +36,9 @@ msgstr "Un lien de vérification a été demandé pour votre nouvelle adresse e-
 
 msgid "Accent colour"
 msgstr "Couleur d’accent"
+
+msgid "Access denied"
+msgstr "Accès refusé"
 
 msgid "Account"
 msgstr "Compte"
@@ -258,6 +270,12 @@ msgstr "Changer de nom d’utilisateur"
 msgid "Changing your password will disconnect all other devices."
 msgstr "Le changement de mot de passe déconnectera tous les autres appareils."
 
+msgid "Check the address or reopen the form and try again."
+msgstr "Vérifiez l’adresse ou ouvrez à nouveau le formulaire, puis réessayez."
+
+msgid "Check the address or return to the home page."
+msgstr "Vérifiez l’adresse ou revenez à la page d’accueil."
+
 msgid "Check the fields below."
 msgstr "Vérifiez les champs ci-dessous."
 
@@ -317,6 +335,9 @@ msgstr "Configuré"
 
 msgid "Confirm"
 msgstr "Confirmer"
+
+msgid "Confirm I want to keep my account"
+msgstr "Je confirme vouloir conserver mon compte"
 
 msgid "Confirm email address"
 msgstr "Confirmer l’adresse e-mail"
@@ -476,6 +497,9 @@ msgstr "Changement d’adresse e-mail"
 msgid "Email change request"
 msgstr "Demande de changement d’adresse e-mail"
 
+msgid "Email me after 12 months without activity"
+msgstr "M’envoyer un e-mail après 12 mois d’inactivité"
+
 msgid "Email summary"
 msgstr "Récapitulatif par e-mail"
 
@@ -542,6 +566,9 @@ msgstr "Mot de passe oublié"
 msgid "Forgot password?"
 msgstr "Mot de passe oublié ?"
 
+msgid "Form verification failed"
+msgstr "Échec de la vérification du formulaire"
+
 msgid "French"
 msgstr "Français"
 
@@ -556,6 +583,9 @@ msgstr "Visiteur"
 
 msgid "Hide avatar"
 msgstr "Masquer l’avatar"
+
+msgid "Hide password"
+msgstr "Masquer le mot de passe"
 
 msgid "Home"
 msgstr "Accueil"
@@ -606,6 +636,9 @@ msgstr "Si votre inscription a abouti, vous recevrez un lien d’activation par 
 msgid "Inactive"
 msgstr "Inactif"
 
+msgid "Inactivity reminders"
+msgstr "Rappels d’inactivité"
+
 msgid "Inactivity timeout"
 msgstr "Délai d’inactivité"
 
@@ -633,6 +666,9 @@ msgstr "Mot de passe incorrect ou accès temporairement restreint."
 msgid "Invalid recovery link"
 msgstr "Lien de récupération invalide"
 
+msgid "Invalid request"
+msgstr "Requête invalide"
+
 msgid "Invalid username or password."
 msgstr "Nom d’utilisateur ou mot de passe incorrect."
 
@@ -648,11 +684,19 @@ msgstr "L’objet de la vérification est invalide."
 msgid "Inventory"
 msgstr "Inventaire"
 
+msgid "Inventory alerts, collaboration updates and summaries are saved for future use."
+msgstr ""
+"Vos choix concernant les alertes de stock, les mises à jour de collaboration et les résumés "
+"sont enregistrés pour une utilisation ultérieure."
+
 msgid "Items per page"
 msgstr "Éléments par page"
 
 msgid "Jade"
 msgstr "Jade"
+
+msgid "Keep my account"
+msgstr "Conserver mon compte"
 
 msgid "Language"
 msgstr "Langue"
@@ -674,6 +718,9 @@ msgstr "Dernière"
 
 msgid "Last activity"
 msgstr "Dernière activité"
+
+msgid "Last confirmation"
+msgstr "Dernière confirmation"
 
 msgid "Last sign in"
 msgstr "Dernière connexion"
@@ -855,6 +902,10 @@ msgstr "Page"
 msgid "Page after sign-in"
 msgstr "Page après connexion"
 
+msgctxt "PigmentForge public error title"
+msgid "Page not found"
+msgstr "Page introuvable"
+
 msgid "Paint catalogue"
 msgstr "Catalogue de peintures"
 
@@ -1029,6 +1080,9 @@ msgstr "Pensez à vérifier vos courriers indésirables."
 msgid "Remove avatar and use initials"
 msgstr "Supprimer l’avatar et utiliser mes initiales"
 
+msgid "Reopen the form before submitting it again."
+msgstr "Ouvrez à nouveau le formulaire avant de le renvoyer."
+
 msgid "Request a new activation link"
 msgstr "Demander un nouveau lien d’activation"
 
@@ -1143,6 +1197,9 @@ msgstr "Action sensible"
 msgid "Sensitive action verification"
 msgstr "Vérification d’une action sensible"
 
+msgid "Server error"
+msgstr "Erreur du serveur"
+
 msgid "Session expiration"
 msgstr "Expiration de la session"
 
@@ -1179,6 +1236,9 @@ msgstr "Afficher sur le profil partagé"
 msgid "Show on the shared profile"
 msgstr "Afficher sur le profil partagé"
 
+msgid "Show password"
+msgstr "Afficher le mot de passe"
+
 msgid "Showing it will update your shared profile immediately."
 msgstr "Si vous affichez cet avatar, il apparaîtra immédiatement sur votre profil partagé."
 
@@ -1194,8 +1254,19 @@ msgstr "Se déconnecter"
 msgid "Signed in"
 msgstr "Connexion"
 
+msgid ""
+"Signing in or using an active session restarts the inactivity period. You can also confirm "
+"here."
+msgstr ""
+"Le délai d’inactivité repart de zéro à chaque connexion ou utilisation d’une session active."
+" Vous pouvez aussi confirmer ici que vous souhaitez conserver votre compte."
+
 msgid "Site default"
 msgstr "Fuseau horaire du site"
+
+msgctxt "PigmentForge skip link"
+msgid "Skip to main content"
+msgstr "Aller au contenu principal"
 
 msgid "Standard"
 msgstr "Standard"
@@ -1236,6 +1307,13 @@ msgstr "Conditions générales d’utilisation"
 msgid "Text size"
 msgstr "Taille du texte"
 
+msgid ""
+"The 12-month reminder is optional. Notices at 24 and 36 months remain enabled for regular "
+"accounts."
+msgstr ""
+"Le rappel à 12 mois est facultatif. Les avis à 24 et 36 mois restent activés pour les "
+"comptes standard."
+
 msgid "The account could not be created."
 msgstr "La création du compte a échoué."
 
@@ -1247,6 +1325,13 @@ msgstr "Le lien d’activation est valable 24 heures."
 
 msgid "The code expires after five minutes."
 msgstr "Le code expire au bout de cinq minutes."
+
+msgid ""
+"The final notice gives you 30 days to return before review. No account is automatically "
+"deleted."
+msgstr ""
+"Après le dernier avis, vous avez 30 jours pour vous reconnecter avant l’examen de votre "
+"compte. Aucun compte n’est supprimé automatiquement."
 
 msgid "The legal documents have changed. Please review the current versions."
 msgstr "Les documents légaux ont changé. Consultez les versions en vigueur."
@@ -1340,6 +1425,9 @@ msgstr ""
 
 msgid "Too many activation requests."
 msgstr "Trop de demandes d’activation."
+
+msgid "Too many requests"
+msgstr "Trop de demandes"
 
 msgid "Too many requests. Please try again later."
 msgstr "Trop de demandes. Veuillez réessayer plus tard."
@@ -1494,8 +1582,14 @@ msgstr "Consulter l’historique de sécurité"
 msgid "Violet"
 msgstr "Violet"
 
+msgid "Wait a moment before trying again."
+msgstr "Patientez un instant avant de réessayer."
+
 msgid "Warning"
 msgstr "Avertissement"
+
+msgid "We could not complete your request. Please try again later."
+msgstr "Nous n’avons pas pu traiter votre demande. Veuillez réessayer plus tard."
 
 msgid "Weekly"
 msgstr "Hebdomadaire"
@@ -1517,6 +1611,12 @@ msgstr "Vous ne pouvez changer de nom d’utilisateur qu’une fois tous les 30 
 
 msgid "You can request a new recovery link."
 msgstr "Vous pouvez demander un nouveau lien de récupération."
+
+msgid "You confirmed that you want to keep your account."
+msgstr "Vous avez confirmé que vous souhaitez conserver votre compte."
+
+msgid "You do not have permission to access this page."
+msgstr "Vous n’avez pas l’autorisation d’accéder à cette page."
 
 msgid "You have 30 days to cancel your request."
 msgstr "Vous avez 30 jours pour annuler votre demande."

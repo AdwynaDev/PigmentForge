@@ -1,6 +1,7 @@
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from django.conf import settings
+from django.template.loader import render_to_string
 from django.utils import timezone, translation
 from django.utils.cache import patch_vary_headers
 from django.utils.translation.trans_real import parse_accept_lang_header
@@ -55,6 +56,13 @@ class PreferenceMiddleware:
 
         with translation.override(lang), timezone.override(zone):
             response = self.get_response(request)
+            if (
+                response.status_code in {400, 429} and not response.streaming
+                and request.method != "HEAD" and not response.content
+                and response.get("Content-Type", "").split(";")[0] == "text/html"
+            ):
+                response.content = render_to_string(f"{response.status_code}.html")
+                response["Content-Length"] = str(len(response.content))
         patch_vary_headers(response, ("Accept-Language", "Cookie"))
         response.setdefault("Content-Language", lang)
         return response

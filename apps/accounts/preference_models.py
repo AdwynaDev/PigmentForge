@@ -64,6 +64,9 @@ class AccountPreferences(models.Model):
         _("Default notification filter"), max_length=6, default="all",
         choices=[("all", _("All")), ("unread", _("Unread")), ("read", _("Read"))],
     )
+    inactivity_reminder = models.BooleanField(
+        _("Email me after 12 months without activity"), default=False,
+    )
     stock_email = models.BooleanField(_("Stock alerts by email"), default=False)
     collaboration_email = models.BooleanField(_("Collaboration updates by email"), default=False)
     digest = models.CharField(

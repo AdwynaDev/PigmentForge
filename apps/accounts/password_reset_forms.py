@@ -12,7 +12,6 @@ class PasswordResetRequestForm(forms.Form):
         widget=forms.EmailInput(
             attrs={
                 "autocomplete": "email",
-                "autofocus": True,
             }
         ),
     )
@@ -30,7 +29,6 @@ class PasswordResetConfirmForm(forms.Form):
         widget=forms.PasswordInput(
             attrs={
                 "autocomplete": "new-password",
-                "autofocus": True,
             }
         ),
     )

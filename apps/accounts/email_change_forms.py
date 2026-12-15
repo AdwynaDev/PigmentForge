@@ -10,7 +10,6 @@ class EmailChangeForm(forms.Form):
         widget=forms.EmailInput(
             attrs={
                 "autocomplete": "email",
-                "autofocus": True,
             }
         ),
     )

@@ -1,0 +1,4 @@
+{% load i18n %}
+{% trans "Invalid request" as error_heading %}
+{% trans "Check the address or reopen the form and try again." as error_instruction %}
+{% include "account_error.html" with code="400" heading=error_heading instruction=error_instruction only %}

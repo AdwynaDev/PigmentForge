@@ -12,25 +12,27 @@
 
     {% csrf_token %}
 
-    {{ form.non_field_errors }}
+    {% if form.non_field_errors %}
+        <div role="alert">{{ form.non_field_errors }}</div>
+    {% endif %}
 
-    <p>
+    <div>
         {{ form.username.label_tag }}
         {{ form.username }}
         {{ form.username.errors }}
-    </p>
+    </div>
 
-    <p>
+    <div>
         {{ form.password.label_tag }}
         {{ form.password }}
         {{ form.password.errors }}
-    </p>
+    </div>
 
-    <p>
+    <div>
         {{ form.remember_me }}
         {{ form.remember_me.label_tag }}
         {{ form.remember_me.errors }}
-    </p>
+    </div>
 
     <button type="submit">
         {% trans "Sign in" %}

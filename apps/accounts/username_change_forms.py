@@ -19,7 +19,6 @@ class UsernameChangeForm(forms.Form):
         widget=forms.TextInput(
             attrs={
                 "autocomplete": "off",
-                "autofocus": True,
             }
         ),
     )

@@ -1,0 +1,4 @@
+{% load i18n %}
+{% trans "Access denied" as error_heading %}
+{% trans "You do not have permission to access this page." as error_instruction %}
+{% include "account_error.html" with code="403" heading=error_heading instruction=error_instruction only %}

@@ -1,0 +1,4 @@
+{% load i18n %}
+{% trans "Page not found" context "PigmentForge public error title" as error_heading %}
+{% trans "Check the address or return to the home page." as error_instruction %}
+{% include "account_error.html" with code="404" heading=error_heading instruction=error_instruction only %}

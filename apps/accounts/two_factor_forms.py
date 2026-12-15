@@ -11,7 +11,6 @@ class TwoFactorManagementForm(forms.Form):
         widget=forms.PasswordInput(
             attrs={
                 "autocomplete": "current-password",
-                "autofocus": True,
             }
         ),
     )
@@ -27,7 +26,6 @@ class TwoFactorVerificationForm(forms.Form):
             attrs={
                 "autocomplete": "one-time-code",
                 "inputmode": "numeric",
-                "autofocus": True,
             }
         ),
     )
@@ -42,7 +40,6 @@ class TwoFactorLoginForm(forms.Form):
         widget=forms.TextInput(
             attrs={
                 "autocomplete": "one-time-code",
-                "autofocus": True,
             }
         ),
     )

@@ -1,0 +1,4 @@
+{% load i18n %}
+{% trans "Form verification failed" as error_heading %}
+{% trans "Reopen the form before submitting it again." as error_instruction %}
+{% include "account_error.html" with code="403" heading=error_heading instruction=error_instruction only %}

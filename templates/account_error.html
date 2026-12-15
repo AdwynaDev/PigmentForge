@@ -1,0 +1,19 @@
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="robots" content="noindex, nofollow">
+        <meta name="referrer" content="no-referrer">
+        <title>{{ code }} — {{ heading }} — PigmentForge</title>
+    </head>
+    <body>
+        <main aria-labelledby="error-heading">
+            <h1 id="error-heading">{{ code }} — {{ heading }}</h1>
+            <p role="alert">{{ instruction }}</p>
+            <p><a href="/">{% trans "Back to home" %}</a></p>
+        </main>
+    </body>
+</html>

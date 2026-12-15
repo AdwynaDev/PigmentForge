@@ -55,7 +55,10 @@ class DisplayForm(PreferenceForm):
 
 class NotificationForm(PreferenceForm):
     class Meta(PreferenceForm.Meta):
-        fields = ("notification_filter", "stock_email", "collaboration_email", "digest")
+        fields = (
+            "notification_filter", "inactivity_reminder", "stock_email",
+            "collaboration_email", "digest",
+        )
 
 
 SECTIONS = {

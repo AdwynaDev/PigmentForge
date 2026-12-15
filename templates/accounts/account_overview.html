@@ -6,6 +6,7 @@
 {% block content %}
 
 <h1>{% trans "My account" %}</h1>
+{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
 
 <section class="dashboard-panel">
 
@@ -69,6 +70,21 @@
     </p>
 
 </section>
+
+{% if allow_account_hold %}
+<section class="dashboard-panel">
+    <h2>{% trans "Keep my account" %}</h2>
+    <p>{% trans "Signing in or using an active session restarts the inactivity period. You can also confirm here." %}</p>
+    {% if last_confirmation %}
+        <p>{% trans "Last confirmation" %} · <time datetime="{{ last_confirmation|date:'c' }}">{{ last_confirmation|date:request.forge_datetime }}</time></p>
+    {% endif %}
+    <form method="post" action="{% url 'accounts:keep_account' %}">
+        {% csrf_token %}
+        <button type="submit">{% trans "Confirm I want to keep my account" %}</button>
+    </form>
+    <p><a href="{% url 'accounts:preference_section' section='notifications' %}">{% trans "Inactivity reminders" %}</a></p>
+</section>
+{% endif %}
 
 <h2>{% trans "Account management" %}</h2>
 

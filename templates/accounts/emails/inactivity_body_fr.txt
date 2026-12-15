@@ -1,0 +1,19 @@
+Bonjour,
+
+Votre compte PigmentForge est inactif depuis au moins {{ months }} mois.
+{% if months == 12 %}
+Ceci est un simple rappel. Aucune démarche n’est nécessaire.
+{% elif months == 24 %}
+Pour confirmer que vous souhaitez conserver votre compte, connectez-vous à PigmentForge ou reprenez votre session.
+{% else %}
+Vous avez 30 jours, jusqu’au {{ deadline }}, pour reprendre votre activité. Sans retour de votre part, votre compte sera signalé pour examen. Cette échéance n’entraîne ni suspension automatique du compte ni suppression automatique de vos données.
+{% endif %}
+Le délai d’inactivité repart de zéro dès que vous reprenez une session ouverte ou terminez la procédure de connexion.
+
+Se connecter
+{{ login_url }}
+
+Accéder à mon compte une fois la connexion établie
+{{ account_url }}
+
+L’équipe PigmentForge

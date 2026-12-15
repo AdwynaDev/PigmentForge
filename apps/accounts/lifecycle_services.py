@@ -14,6 +14,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.decorators.debug import sensitive_variables
 
 from .activation_models import EmailVerificationToken
+from .inactivity_services import clear_inactivity_cycle
 from .lifecycle_email import send_lifecycle_email
 from .lifecycle_models import AccountHold
 from .login_ip_security import get_request_ip
@@ -129,6 +130,7 @@ def place_hold(*, request, action, password):
             ).update(revoked_at=now)
         UserProfile.objects.filter(user=user).update(public_id=None, revision=F("revision") + 1)
         revoked = revoke_all_sessions(user=user)
+        clear_inactivity_cycle(user)
         _set_active(user, False)
         hold = AccountHold(
             user=user,
@@ -223,6 +225,7 @@ def restore_account(*, request, email, code, password):
         revoke_all_sessions(user=user)
         _set_active(user, True)
         hold.delete()
+        clear_inactivity_cycle(user, confirmed=True)
         if cancelled:
             _audit(request, user, EventType.ACCOUNT_DELETION_CANCELLED)
             _notify(request, user, "deletion_cancelled")

@@ -1,0 +1,18 @@
+{% load i18n %}
+<article class="dashboard-card">
+    <h2>
+        {% if card.initials %}<span aria-hidden="true">{{ card.initials }} · </span>{% endif %}{{ card.username }}
+    </h2>
+    {% if card.bio %}
+        <p>{{ card.bio|linebreaksbr }}</p>
+    {% endif %}
+    {% if card.country %}
+        <p>{% trans "Country" %} · {{ card.country }}</p>
+    {% endif %}
+    {% if card.website %}
+        <p>
+            <a href="{{ card.website }}" rel="noopener noreferrer nofollow ugc"
+               referrerpolicy="no-referrer">{{ card.website }}</a>
+        </p>
+    {% endif %}
+</article>

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Painter profile" %} — PigmentForge{% endblock %}
+
+{% block content %}
+{% if card %}
+    <h1>{% trans "Painter profile" %}</h1>
+    {% include "accounts/profile_card.html" with card=card only %}
+{% else %}
+    <h1>{% trans "Profile unavailable" %}</h1>
+    <p>{% trans "This profile link is unavailable." %}</p>
+{% endif %}
+{% endblock %}

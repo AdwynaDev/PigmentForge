@@ -2,6 +2,7 @@ from django.urls import path
 
 from . import views
 from .account_views import account_overview
+from .profile_views import profile_edit, profile_sharing, shared_profile
 from .activation_views import activate
 from .activation_resend_views import (
     resend_activation,
@@ -131,6 +132,21 @@ urlpatterns = [
         "security/two-factor/cancel/",
         cancel_two_factor_management,
         name="two_factor_manage_cancel",
+    ),
+    path(
+        "profile/edit/",
+        profile_edit,
+        name="profile_edit",
+    ),
+    path(
+        "profile/sharing/",
+        profile_sharing,
+        name="profile_sharing",
+    ),
+    path(
+        "profile/shared/<uuid:public_id>/",
+        shared_profile,
+        name="shared_profile",
     ),
     path(
         "profile/email/",

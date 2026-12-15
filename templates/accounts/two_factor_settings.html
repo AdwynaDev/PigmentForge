@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Two-factor authentication" %} — PigmentForge{% endblock %}
+
+{% block content %}
+
+<h1>{% trans "Two-factor authentication" %}</h1>
+
+<section class="dashboard-panel">
+
+    {% if enabled %}
+
+        <p class="status-success">
+            {% trans "Two-factor authentication is enabled." %}
+        </p>
+
+        <p>
+            {% trans "Remaining recovery codes:" %}
+            <strong>{{ recovery_count }}</strong>
+        </p>
+
+    {% else %}
+
+        <p>
+            {% trans "Two-factor authentication is disabled." %}
+        </p>
+
+    {% endif %}
+
+    {% if can_manage %}
+
+        <p>
+            {% trans "Confirm your current password to continue." %}
+        </p>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+
+                {% if enabled %}
+                    {% trans "Disable two-factor authentication" %}
+                {% else %}
+                    {% trans "Enable two-factor authentication" %}
+                {% endif %}
+
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <p>
+            {% trans "Privileged accounts cannot disable this protection." %}
+        </p>
+
+    {% endif %}
+
+    <p>
+        <a href="{% url 'accounts:security_settings' %}">
+            {% trans "Back to security settings" %}
+        </a>
+    </p>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Site administration" context "PigmentForge staff panel" %} — PigmentForge{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'accounts:dashboard' %}">{% trans "Dashboard" %}</a></p>
+<h1>{% trans "Site administration" context "PigmentForge staff panel" %}</h1>
+<p>
+    {% trans "Read-only overview" %} ·
+    <time datetime="{{ as_of|date:'c' }}">{{ as_of|date:request.forge_datetime }}</time>
+</p>
+
+{% if account_metrics %}
+<section class="dashboard-panel" aria-labelledby="accounts-heading">
+    <h2 id="accounts-heading">{% trans "Accounts and sign-in security" %}</h2>
+    <dl class="account-details">
+        <dt>{% trans "Total accounts" %}</dt>
+        <dd>{{ account_metrics.total }}</dd>
+        <dt>{% trans "Active accounts with a verified email address" %}</dt>
+        <dd>{{ account_metrics.verified_active }}</dd>
+        <dt>{% trans "Of these, accounts with two-factor authentication" %}</dt>
+        <dd>{{ account_metrics.with_two_factor }}</dd>
+        <dt>{% trans "Inactive accounts without a verified email address" %}</dt>
+        <dd>{{ account_metrics.unverified_inactive }}</dd>
+    </dl>
+</section>
+{% endif %}
+
+{% if lifecycle_metrics %}
+<section class="dashboard-panel" aria-labelledby="lifecycle-heading">
+    <h2 id="lifecycle-heading">{% trans "Account deactivation and deletion" %}</h2>
+    <dl class="account-details">
+        <dt>{% trans "Voluntarily deactivated accounts" %}</dt>
+        <dd>{{ lifecycle_metrics.deactivated }}</dd>
+        <dt>{% trans "Deletion requests within the cancellation period" %}</dt>
+        <dd>{{ lifecycle_metrics.cancellable }}</dd>
+        <dt>{% trans "Deletion requests awaiting review after 30 days" %}</dt>
+        <dd>{{ lifecycle_metrics.awaiting_review }}</dd>
+    </dl>
+    <p>{% trans "Reaching the deadline does not automatically erase account data." %}</p>
+</section>
+{% endif %}
+{% endblock %}

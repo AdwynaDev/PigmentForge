@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Terms and privacy" %} — PigmentForge{% endblock %}
+
+{% block content %}
+<h1>{% trans "Terms and privacy" %}</h1>
+{% if user.is_authenticated %}
+    <p><a href="{% url 'accounts:legal_center' %}">{% trans "Documents and email choices" %}</a></p>
+{% endif %}
+
+<section id="terms" class="dashboard-panel" aria-labelledby="terms-heading">
+    <h2 id="terms-heading">{% trans "Terms of Service" %}</h2>
+    {% if documents.terms %}
+        {% include "accounts/legal_document_text.html" with document=documents.terms %}
+    {% else %}
+        <p>{% trans "This document is not available in this language yet." %}</p>
+    {% endif %}
+</section>
+<section id="privacy" class="dashboard-panel" aria-labelledby="privacy-heading">
+    <h2 id="privacy-heading">{% trans "Privacy Policy" %}</h2>
+    {% if documents.privacy %}
+        {% include "accounts/legal_document_text.html" with document=documents.privacy %}
+    {% else %}
+        <p>{% trans "This document is not available in this language yet." %}</p>
+    {% endif %}
+</section>
+{% endblock %}

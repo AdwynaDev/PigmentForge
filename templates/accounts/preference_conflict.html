@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Preferences changed" %} — PigmentForge{% endblock %}
+{% block content %}
+<h1>{% trans "Preferences changed" %}</h1>
+<p>{% trans "A newer version was saved. Reload the settings to review it before trying again." %}</p>
+<a href="{% url 'accounts:preferences' %}">{% trans "Reload settings" %}</a>
+{% endblock %}

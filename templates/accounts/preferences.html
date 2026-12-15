@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Settings" %} — PigmentForge{% endblock %}
+
+{% block content %}
+<h1>{% trans "Settings" %}</h1>
+{% for message in messages %}
+    <p role="status">{{ message }}</p>
+{% endfor %}
+
+<section class="dashboard-panel" aria-label="{% trans 'Search settings' %}">
+    <form method="get" role="search" action="{% url 'accounts:preferences' %}">
+        <label for="settings-search">{% trans "Search settings" %}</label>
+        <input id="settings-search" name="q" type="search" maxlength="80"
+               value="{{ search_query }}" autocomplete="off" aria-controls="settings-links">
+        <button type="submit">{% trans "Search" %}</button>
+        <a href="{% url 'accounts:preferences' %}">{% trans "Clear search" %}</a>
+    </form>
+    <p role="status" aria-atomic="true">
+        <span id="settings-found"{% if not match_count %} hidden{% endif %}>
+            {% trans "Results" %} · <span id="settings-count">{{ match_count }}</span>
+        </span>
+        <span id="settings-empty"{% if match_count %} hidden{% endif %}>
+            {% trans "No settings found. Try another word." %}
+        </span>
+    </p>
+</section>
+
+<div class="dashboard-grid" id="settings-links">
+    {% for card in settings_cards %}
+        <div data-search-terms="{{ card.terms }}"{% if not card.visible %} hidden{% endif %}>
+            <a class="dashboard-card card-link" href="{{ card.url }}">
+                <h2>{{ card.title }}</h2>
+                {% if card.description %}<p>{{ card.description }}</p>{% endif %}
+            </a>
+        </div>
+    {% endfor %}
+</div>
+<script src="{% static 'js/preference_search.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+
+<h1>{% trans "Activation request received" %}</h1>
+
+<p role="status">
+    {% trans "If an eligible account exists and a new link can be issued, an activation email will be sent." %}
+</p>
+
+<p>
+    {% trans "Please check your inbox and spam folder." %}
+</p>
+
+<p>
+    {% trans "A new activation link is valid for 24 hours." %}
+</p>
+
+<p>
+    <a href="{% url 'core:home' %}">
+        {% trans "Back to home" %}
+    </a>
+</p>
+
+{% endblock %}

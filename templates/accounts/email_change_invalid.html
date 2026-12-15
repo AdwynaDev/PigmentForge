@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Invalid verification link" %} — PigmentForge{% endblock %}
+
+{% block content %}
+
+<h1>{% trans "Invalid verification link" %}</h1>
+
+<section class="dashboard-panel">
+
+    <p>
+        {% trans "This link is invalid, expired or has already been used." %}
+    </p>
+
+    <a href="{% url 'accounts:change_email' %}">
+        {% trans "Request a new verification link" %}
+    </a>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,4 @@
+{% load i18n %}
+{% trans "Too many requests" as error_heading %}
+{% trans "Wait a moment before trying again." as error_instruction %}
+{% include "account_error.html" with code="429" heading=error_heading instruction=error_instruction only %}

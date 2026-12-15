@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}Dashboard — PigmentForge{% endblock %}
+
+{% block content %}
+
+<h1>{% trans "Dashboard" %}</h1>
+
+<p class="muted">
+    {% trans "Welcome" %}, {{ user.username }}.
+</p>
+
+<div class="dashboard-grid">
+
+    <section class="dashboard-card">
+        <div class="card-label">
+            {% trans "Email verification" %}
+        </div>
+
+        {% if email_verified %}
+            <div class="card-value status-success">
+                {% trans "Verified" %}
+            </div>
+        {% else %}
+            <div class="card-value">
+                {% trans "Not verified" %}
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="dashboard-card">
+        <div class="card-label">
+            {% trans "Active sessions" %}
+        </div>
+
+        <div class="card-value">
+            {{ active_session_count }}
+        </div>
+    </section>
+
+    <section class="dashboard-card">
+        <div class="card-label">
+            {% trans "Account type" %}
+        </div>
+
+        <div class="card-value">
+            {% if is_privileged_account %}
+                {% trans "Privileged account" %}
+            {% else %}
+                {% trans "Member" %}
+            {% endif %}
+        </div>
+    </section>
+
+</div>
+
+<section class="dashboard-panel">
+
+    <h2>{% trans "Account overview" %}</h2>
+
+    <dl class="account-details">
+
+        <dt>{% trans "Username" %}</dt>
+        <dd>{{ user.username }}</dd>
+
+        <dt>{% trans "Email address" %}</dt>
+        <dd>{{ user.email }}</dd>
+
+        <dt>{% trans "Account status" %}</dt>
+        <dd>
+            {% if user.is_active %}
+                {% trans "Active" %}
+            {% else %}
+                {% trans "Inactive" %}
+            {% endif %}
+        </dd>
+
+        <dt>{% trans "Member since" %}</dt>
+        <dd>{{ user.date_joined|date:request.forge_date }}</dd>
+
+        <dt>{% trans "Last sign in" %}</dt>
+        <dd>{{ user.last_login|date:request.forge_datetime }}</dd>
+
+    </dl>
+
+</section>
+
+<h2>{% trans "Quick access" %}</h2>
+
+<div class="dashboard-grid">
+
+    {% if show_administration %}
+        <a class="dashboard-card card-link" href="{% url 'accounts:administration' %}">
+            <h3>{% trans "Site administration" context "PigmentForge staff panel" %}</h3>
+            <p>{% trans "View the account statistics available to you." %}</p>
+        </a>
+    {% endif %}
+
+    <a class="dashboard-card card-link"
+       href="{% url 'accounts:connected_devices' %}">
+
+        <h3>{% trans "Connected devices" %}</h3>
+
+        <p>
+            {% trans "Manage your active sessions." %}
+        </p>
+
+    </a>
+
+    <a class="dashboard-card card-link"
+       href="{% url 'accounts:account_overview' %}">
+
+        <h3>{% trans "My account" %}</h3>
+
+        <p>{% trans "Manage your personal information." %}</p>
+
+    </a>
+
+    <a class="dashboard-card card-link"
+       href="{% url 'accounts:security_settings' %}">
+
+        <h3>{% trans "Security settings" %}</h3>
+
+        <p>{% trans "Manage your account security." %}</p>
+
+    </a>
+
+</div>
+
+<section class="dashboard-panel">
+
+    <h2>{% trans "Security history" %}</h2>
+
+    <p>
+        {% trans "Review recent security activity on your account." %}
+    </p>
+
+    <a href="{% url 'accounts:security_history' %}">
+        {% trans "View security history" %}
+    </a>
+
+</section>
+
+<h2>{% trans "My arsenal" %}</h2>
+
+<div class="dashboard-grid">
+
+    <section class="dashboard-card card-unavailable">
+        <h3>{% trans "Paint catalogue" %}</h3>
+        <p>{% trans "Coming soon" %}</p>
+    </section>
+
+    <section class="dashboard-card card-unavailable">
+        <h3>{% trans "Inventory" %}</h3>
+        <p>{% trans "Coming soon" %}</p>
+    </section>
+
+    <section class="dashboard-card card-unavailable">
+        <h3>{% trans "Palettes" %}</h3>
+        <p>{% trans "Coming soon" %}</p>
+    </section>
+
+    <section class="dashboard-card card-unavailable">
+        <h3>{% trans "Recipes" %}</h3>
+        <p>{% trans "Coming soon" %}</p>
+    </section>
+
+    <section class="dashboard-card card-unavailable">
+        <h3>{% trans "Shopping list" %}</h3>
+        <p>{% trans "Coming soon" %}</p>
+    </section>
+
+</div>
+
+{% endblock %}

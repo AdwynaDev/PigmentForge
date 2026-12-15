@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Reactivate an account or cancel deletion" %} — PigmentForge{% endblock %}
+
+{% block content %}
+<section class="dashboard-panel">
+    <h1>{% trans "Reactivate an account or cancel deletion" %}</h1>
+    <p>{% trans "Use the verified email address on your account. Wait at least one minute between requests." %}</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">{% trans "Send a reactivation code" %}</button>
+    </form>
+    <p><a href="{% url 'accounts:restore_confirm' %}">{% trans "I already have a code" %}</a></p>
+    <p><a href="{% url 'accounts:login' %}">{% trans "Back to sign in" %}</a></p>
+</section>
+{% endblock %}

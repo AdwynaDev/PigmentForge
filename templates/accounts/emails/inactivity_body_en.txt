@@ -1,0 +1,19 @@
+Hello,
+
+Your PigmentForge account has been inactive for at least {{ months }} months.
+{% if months == 12 %}
+This is a reminder only. No action is needed.
+{% elif months == 24 %}
+To confirm you want to keep your account, sign in to PigmentForge or resume your existing session.
+{% else %}
+You have 30 days to return, until {{ deadline }}. If you remain inactive, your account will be flagged for review. We will not automatically suspend your account or delete your data at that time.
+{% endif %}
+The inactivity period starts over as soon as you resume an existing session or complete sign-in.
+
+Sign in
+{{ login_url }}
+
+View your account after signing in
+{{ account_url }}
+
+The PigmentForge team

@@ -1,0 +1,8 @@
+{% load i18n %}
+<strong lang="{{ document.language }}">{{ document.title }}</strong>
+<p>
+    {% trans "Version" %} {{ document.version }} ·
+    {% trans "Published on" %}
+    <time datetime="{{ document.published_at|date:'c' }}">{{ document.published_at|date:request.forge_datetime }}</time>
+</p>
+<div lang="{{ document.language }}">{{ document.content|linebreaksbr }}</div>

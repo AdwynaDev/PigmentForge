@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "My account" %} — PigmentForge{% endblock %}
+
+{% block content %}
+
+<h1>{% trans "My account" %}</h1>
+{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+
+<section class="dashboard-panel">
+
+    <h2>{% trans "Personal information" %}</h2>
+
+    <dl class="account-details">
+
+        <dt>{% trans "Username" %}</dt>
+        <dd>{{ user.username }}</dd>
+
+        <dt>{% trans "Email address" %}</dt>
+        <dd>{{ user.email }}</dd>
+
+        <dt>{% trans "Account roles" %}</dt>
+        <dd>{{ role_labels|join:", " }}</dd>
+
+        <dt>{% trans "Member since" %}</dt>
+        <dd>{{ user.date_joined|date:request.forge_date }}</dd>
+
+        <dt>{% trans "Age confirmation" %}</dt>
+        <dd>
+            {% if user.age_confirmed_at %}
+                {% trans "Confirmed" %}
+            {% else %}
+                {% trans "Not confirmed" %}
+            {% endif %}
+        </dd>
+
+    </dl>
+
+</section>
+
+<section class="dashboard-panel">
+
+    <h2>{% trans "Account security" %}</h2>
+
+    <dl class="account-details">
+
+        <dt>{% trans "Email verification" %}</dt>
+        <dd>
+            {% if user.email_verified_at %}
+                {% trans "Verified" %}
+            {% else %}
+                {% trans "Not verified" %}
+            {% endif %}
+        </dd>
+
+        <dt>{% trans "Verification date" %}</dt>
+        <dd>
+            {{ user.email_verified_at|date:request.forge_datetime|default:"—" }}
+        </dd>
+
+        <dt>{% trans "Last sign in" %}</dt>
+        <dd>
+            {{ user.last_login|date:request.forge_datetime|default:"—" }}
+        </dd>
+
+    </dl>
+
+    <p>
+        <a href="{% url 'accounts:connected_devices' %}">
+            {% trans "Manage connected devices" %}
+        </a>
+    </p>
+
+</section>
+
+{% if allow_account_hold %}
+<section class="dashboard-panel">
+    <h2>{% trans "Keep my account" %}</h2>
+    <p>{% trans "Signing in or using an active session restarts the inactivity period. You can also confirm here." %}</p>
+    {% if last_confirmation %}
+        <p>{% trans "Last confirmation" %} · <time datetime="{{ last_confirmation|date:'c' }}">{{ last_confirmation|date:request.forge_datetime }}</time></p>
+    {% endif %}
+    <form method="post" action="{% url 'accounts:keep_account' %}">
+        {% csrf_token %}
+        <button type="submit">{% trans "Confirm I want to keep my account" %}</button>
+    </form>
+    <p><a href="{% url 'accounts:preference_section' section='notifications' %}">{% trans "Inactivity reminders" %}</a></p>
+</section>
+{% endif %}
+
+<h2>{% trans "Account management" %}</h2>
+
+<div class="dashboard-grid">
+
+    <a class="dashboard-card card-link" href="{% url 'accounts:legal_center' %}">
+        <h3>{% trans "Documents and email choices" %}</h3>
+        <p>{% trans "Review updates, see past versions and manage promotional emails." %}</p>
+    </a>
+
+    <a class="dashboard-card card-link"
+       href="{% url 'accounts:profile_edit' %}">
+        <h3>{% trans "My profile" %}</h3>
+        <p>{% trans "Edit your bio, add a portfolio and choose what to share." %}</p>
+    </a>
+
+    <a class="dashboard-card card-link"
+   href="{% url 'accounts:change_username' %}">
+
+    <h3>{% trans "Change username" %}</h3>
+
+    <p>{% trans "Update your public username." %}</p>
+
+</a>
+
+    <a class="dashboard-card card-link"
+   href="{% url 'accounts:change_email' %}">
+
+    <h3>{% trans "Change email address" %}</h3>
+
+    <p>{% trans "Update your verified email address." %}</p>
+
+</a>
+
+    <a class="dashboard-card card-link"
+       href="{% url 'accounts:change_password' %}">
+
+        <h3>{% trans "Change password" %}</h3>
+
+        <p>{% trans "Update your account password." %}</p>
+
+    </a>
+
+    <section class="dashboard-card card-unavailable">
+        <h3>{% trans "Personal data export" %}</h3>
+        <p>{% trans "Coming soon" %}</p>
+    </section>
+
+    {% if allow_account_hold %}
+        <a class="dashboard-card card-link" href="{% url 'accounts:deactivate_account' %}">
+            <h3>{% trans "Deactivate account" %}</h3>
+            <p>{% trans "Take a break and keep your data." %}</p>
+        </a>
+        <a class="dashboard-card card-link" href="{% url 'accounts:delete_account' %}">
+            <h3>{% trans "Request account deletion" %}</h3>
+            <p>{% trans "You have 30 days to cancel your request." %}</p>
+        </a>
+    {% else %}
+        <section class="dashboard-card">
+            <h3>{% trans "Account status" %}</h3>
+            <p>{% trans "Accounts with privileged roles cannot be deactivated or deleted here." %}</p>
+        </section>
+    {% endif %}
+
+</div>
+
+{% endblock %}

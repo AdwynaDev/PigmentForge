@@ -10,6 +10,7 @@ from .activation import (
     validate_token_format,
 )
 from .activation_models import EmailVerificationToken
+from .session_policy import is_privileged_user
 
 
 @never_cache
@@ -40,8 +41,7 @@ def activate(request, token):
                 or verification.email != verification.user.email
                 or verification.user.is_active
                 or verification.user.email_verified_at is not None
-                or verification.user.is_staff
-                or verification.user.is_superuser
+                or is_privileged_user(verification.user)
                 or verification.user.age_confirmed_at is None
             ):
                 raise ValidationError(

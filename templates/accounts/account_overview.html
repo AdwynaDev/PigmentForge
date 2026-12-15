@@ -93,6 +93,11 @@
 
 <div class="dashboard-grid">
 
+    <a class="dashboard-card card-link" href="{% url 'accounts:legal_center' %}">
+        <h3>{% trans "Documents and email choices" %}</h3>
+        <p>{% trans "Review updates, see past versions and manage promotional emails." %}</p>
+    </a>
+
     <a class="dashboard-card card-link"
        href="{% url 'accounts:profile_edit' %}">
         <h3>{% trans "My profile" %}</h3>

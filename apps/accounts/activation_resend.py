@@ -10,6 +10,7 @@ from .security_events import (
 
 from .activation import issue_verification_token
 from .registration_workflow import deliver_activation_email
+from .session_policy import is_privileged_user
 
 
 User = get_user_model()
@@ -37,7 +38,7 @@ def resend_activation_email(*, email, language="en"):
             .first()
         )
 
-        if user is None:
+        if user is None or is_privileged_user(user):
             return
 
         try:

@@ -156,6 +156,13 @@
 
             <main class="main-content" id="main-content" tabindex="-1">
 
+                {% if legal_updates_pending %}
+                    <p role="status">
+                        {% trans "An important update to your account documents needs your review." %}
+                        <a href="{% url 'accounts:legal_center' %}#updates">{% trans "Review updates" %}</a>
+                    </p>
+                {% endif %}
+
                 {% block content %}
                 {% endblock %}
 
@@ -176,6 +183,10 @@
                     </fieldset>
                 </form>
             {% endif %}
+            <a href="{% url 'accounts:legal_documents' %}#terms">{% trans "Terms of Service" %}</a>
+            |
+            <a href="{% url 'accounts:legal_documents' %}#privacy">{% trans "Privacy Policy" %}</a>
+            |
             &copy; 2026 AdwynaDev — PigmentForge
             |
             {% trans "Development build" %}

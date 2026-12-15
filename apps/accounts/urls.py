@@ -2,6 +2,7 @@ from django.urls import path
 
 from . import views
 from .administration import administration
+from .legal_views import legal_center, legal_documents, marketing_choice, review_document
 from .preference_views import (
     guest_language,
     preference_section,
@@ -82,6 +83,10 @@ app_name = "accounts"
 
 
 urlpatterns = [
+    path("legal/", legal_documents, name="legal_documents"),
+    path("profile/legal/", legal_center, name="legal_center"),
+    path("profile/legal/review/", review_document, name="review_document"),
+    path("profile/legal/marketing/", marketing_choice, name="marketing_choice"),
     path("administration/", administration, name="administration"),
     path("profile/keep/", keep_account, name="keep_account"),
     path("restore/", restore_request, name="restore_request"),

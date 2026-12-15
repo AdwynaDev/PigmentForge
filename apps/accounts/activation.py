@@ -16,6 +16,7 @@ from .security_events import (
 )
 
 from .activation_models import EmailVerificationToken
+from .session_policy import is_privileged_user
 
 
 User = get_user_model()
@@ -58,8 +59,7 @@ def issue_verification_token(*, user):
         if (
             locked_user.is_active
             or locked_user.email_verified_at is not None
-            or locked_user.is_staff
-            or locked_user.is_superuser
+            or is_privileged_user(locked_user)
         ):
             raise ValidationError(
                 _("This account cannot request activation."),
@@ -156,8 +156,7 @@ def activate_user(*, raw_token):
             or token.email != user.email
             or user.is_active
             or user.email_verified_at is not None
-            or user.is_staff
-            or user.is_superuser
+            or is_privileged_user(user)
             or user.age_confirmed_at is None
         ):
             raise invalid_token_error()

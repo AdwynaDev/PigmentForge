@@ -179,6 +179,9 @@ msgstr "Une session est déjà ouverte."
 msgid "An email address is required."
 msgstr "Une adresse e-mail est obligatoire."
 
+msgid "An important update to your account documents needs your review."
+msgstr "Une mise à jour importante des documents de votre compte nécessite votre attention."
+
 msgid ""
 "Anyone with the link will see your username and the details in this preview, even without an"
 " account."
@@ -354,8 +357,14 @@ msgstr "Configuré"
 msgid "Confirm"
 msgstr "Confirmer"
 
+msgid "Confirm I have read the privacy policy"
+msgstr "Confirmer la lecture de la politique de confidentialité"
+
 msgid "Confirm I want to keep my account"
 msgstr "Je confirme vouloir conserver mon compte"
+
+msgid "Confirm acceptance of the terms"
+msgstr "Confirmer l’acceptation des conditions d’utilisation"
 
 msgid "Confirm email address"
 msgstr "Confirmer l’adresse e-mail"
@@ -387,6 +396,9 @@ msgstr "Appareil connecté"
 
 msgid "Connected devices"
 msgstr "Appareils connectés"
+
+msgid "Consent withdrawn"
+msgstr "Consentement retiré"
 
 msgid "Copper"
 msgstr "Cuivre"
@@ -498,6 +510,12 @@ msgstr "Affichage et navigation"
 
 msgid "Display density"
 msgstr "Densité d’affichage"
+
+msgid "Document updates"
+msgstr "Mises à jour des documents"
+
+msgid "Documents and email choices"
+msgstr "Documents et préférences e-mail"
 
 msgid "Draft"
 msgstr "Brouillon"
@@ -631,6 +649,9 @@ msgstr "J’ai enregistré mes codes de secours"
 
 msgid "I want to deactivate my account."
 msgstr "Je souhaite désactiver mon compte."
+
+msgid "I want to receive news and offers from PigmentForge by email."
+msgstr "Je souhaite recevoir les actualités et les offres de PigmentForge par e-mail."
 
 msgid "I want to request deletion of my account."
 msgstr "Je demande la suppression de mon compte."
@@ -830,6 +851,12 @@ msgstr "Membre depuis"
 msgid "Moderator"
 msgstr "Modérateur"
 
+msgid "More recent choices"
+msgstr "Choix plus récents"
+
+msgid "More recent documents"
+msgstr "Documents plus récents"
+
 msgid "Multiple session revocation"
 msgstr "Fermeture de plusieurs sessions"
 
@@ -872,6 +899,15 @@ msgstr "Non"
 msgid "No active sessions."
 msgstr "Aucune session active."
 
+msgid "No change was saved. Check your selection and try again."
+msgstr "Aucune modification n’a été enregistrée. Vérifiez votre choix et réessayez."
+
+msgid "No confirmations recorded."
+msgstr "Aucune confirmation enregistrée."
+
+msgid "No documents currently need your confirmation."
+msgstr "Aucun document ne nécessite votre confirmation pour le moment."
+
 msgid "No notifications found."
 msgstr "Aucune notification trouvée."
 
@@ -908,6 +944,12 @@ msgstr "Dont comptes avec double authentification"
 msgid "Off"
 msgstr "Désactivé"
 
+msgid "Older choices"
+msgstr "Choix plus anciens"
+
+msgid "Older documents"
+msgstr "Documents plus anciens"
+
 msgid "Once verified, you have five minutes to complete your operation."
 msgstr ""
 "Une fois votre identité vérifiée, vous avez cinq minutes pour terminer cette opération."
@@ -922,6 +964,9 @@ msgstr "Cet avatar est visible uniquement par vous."
 
 msgid "Open shared profile"
 msgstr "Ouvrir le profil partagé"
+
+msgid "Opted in"
+msgstr "Consentement donné"
 
 msgid "Optional emails"
 msgstr "E-mails facultatifs"
@@ -1033,8 +1078,17 @@ msgstr "Profil enregistré."
 msgid "Profile unavailable"
 msgstr "Profil indisponible"
 
+msgid "Promotional emails"
+msgstr "E-mails promotionnels"
+
+msgid "Promotional emails are off."
+msgstr "Les e-mails promotionnels sont désactivés."
+
 msgid "Published"
 msgstr "Publié"
+
+msgid "Published on"
+msgstr "Publié le"
 
 msgid "Quick access"
 msgstr "Accès rapide"
@@ -1061,6 +1115,11 @@ msgstr "Lue"
 
 msgid "Read status"
 msgstr "État de lecture"
+
+msgid "Read the current terms and privacy policy"
+msgstr ""
+"Consulter les conditions générales d’utilisation et la politique de confidentialité en "
+"vigueur"
 
 msgid "Read-only overview"
 msgstr "Vue d’ensemble en lecture seule"
@@ -1157,6 +1216,14 @@ msgstr "Résultats"
 
 msgid "Review recent security activity on your account."
 msgstr "Consultez les événements de sécurité récents de votre compte."
+
+msgid "Review updates"
+msgstr "Consulter les mises à jour"
+
+msgid "Review updates, see past versions and manage promotional emails."
+msgstr ""
+"Consultez les mises à jour et les versions précédentes des documents, puis gérez vos "
+"préférences pour les e-mails promotionnels."
 
 msgid "Review your account security activity."
 msgstr "Consultez l’activité liée à la sécurité de votre compte."
@@ -1335,6 +1402,9 @@ msgstr "Arrêter le partage"
 msgid "Stored absolute expiration"
 msgstr "Échéance maximale enregistrée"
 
+msgid "Subscribe to promotional emails"
+msgstr "M’abonner aux e-mails promotionnels"
+
 msgid "Success"
 msgstr "Réussite"
 
@@ -1349,6 +1419,9 @@ msgstr "Selon le système"
 
 msgid "Take a break and keep your data."
 msgstr "Faites une pause tout en conservant vos données."
+
+msgid "Terms and privacy"
+msgstr "Conditions d’utilisation et confidentialité"
 
 msgid "Terms of Service"
 msgstr "Conditions générales d’utilisation"
@@ -1374,6 +1447,10 @@ msgstr "Le lien d’activation est valable 24 heures."
 
 msgid "The code expires after five minutes."
 msgstr "Le code expire au bout de cinq minutes."
+
+msgid "The document or your preference has changed. Check the latest information below."
+msgstr ""
+"Le document ou votre préférence a changé. Vérifiez les informations à jour ci-dessous."
 
 msgid ""
 "The final notice gives you 30 days to return before review. No account is automatically "
@@ -1422,6 +1499,15 @@ msgstr "Ce compte ne peut pas faire l’objet d’une demande d’activation."
 
 msgid "This activation link is invalid or has expired."
 msgstr "Ce lien d’activation est invalide ou a expiré."
+
+msgid ""
+"This choice is optional. You can withdraw it here at any time. Security alerts stay enabled."
+msgstr ""
+"L’abonnement est facultatif. Vous pouvez retirer votre consentement ici à tout moment. Les "
+"alertes de sécurité restent activées."
+
+msgid "This document is not available in this language yet."
+msgstr "Ce document n’est pas encore disponible dans cette langue."
 
 msgid "This email address is unavailable."
 msgstr "Cette adresse e-mail n’est pas disponible."
@@ -1655,6 +1741,9 @@ msgstr "Hebdomadaire"
 msgid "Welcome"
 msgstr "Bienvenue"
 
+msgid "Withdraw my consent"
+msgstr "Retirer mon consentement"
+
 msgid "Yes"
 msgstr "Oui"
 
@@ -1678,6 +1767,9 @@ msgstr "Vous n’avez pas l’autorisation d’accéder à cette page."
 
 msgid "You have 30 days to cancel your request."
 msgstr "Vous avez 30 jours pour annuler votre demande."
+
+msgid "You have opted in to promotional emails."
+msgstr "Vous avez choisi de recevoir les e-mails promotionnels."
 
 msgid "You must accept the Terms of Service."
 msgstr "Vous devez accepter les conditions générales d’utilisation."
@@ -1733,6 +1825,12 @@ msgstr ""
 "Vos modifications n’ont pas pu être enregistrées. Consultez la dernière version de votre "
 "profil avant de réessayer."
 
+msgid "Your confirmation has been recorded."
+msgstr "Votre confirmation a bien été enregistrée."
+
+msgid "Your confirmation history"
+msgstr "Historique de vos confirmations"
+
 msgid "Your credentials have changed."
 msgstr "Vos identifiants ont changé."
 
@@ -1757,6 +1855,9 @@ msgstr "Votre adresse e-mail a bien été modifiée."
 
 msgid "Your email address has been verified."
 msgstr "Votre adresse e-mail a été vérifiée."
+
+msgid "Your email choices"
+msgstr "Historique de vos choix"
 
 msgid "Your initials are used until you choose an image."
 msgstr "Vos initiales s’affichent tant que vous n’avez pas choisi d’image."
@@ -1784,6 +1885,9 @@ msgstr ""
 
 msgid "Your profile is private. This avatar will appear if you share it."
 msgstr "Votre profil est privé. Cet avatar sera visible si vous partagez votre profil."
+
+msgid "Your promotional email choice has been saved."
+msgstr "Votre choix concernant les e-mails promotionnels a bien été enregistré."
 
 msgid "Your session is no longer valid."
 msgstr "Votre session n’est plus valide."

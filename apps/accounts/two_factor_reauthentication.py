@@ -41,6 +41,25 @@ ALLOWED_ACTIONS = frozenset({
 })
 
 
+def parse_step_up_proof_id(value):
+    if not isinstance(value, str):
+        return None
+
+    if not value.isascii() or not value.isdigit():
+        return None
+
+    if len(value) > 19:
+        return None
+
+    proof_id = int(value)
+
+    if not 0 < proof_id <= 9223372036854775807:
+        return None
+
+    return proof_id
+
+
+
 def clear_step_up(request):
     request.session.pop(STEP_UP_PENDING_KEY, None)
     request.session.pop(STEP_UP_PROOF_KEY, None)
@@ -234,13 +253,20 @@ def consume_step_up_proof(*, request, action):
     ):
         return False
 
+    proof_id = parse_step_up_proof_id(
+        data.get("proof_id")
+    )
+
+    if proof_id is None:
+        return False
+
     try:
         proof = (
             TwoFactorActionProof.objects
             .select_for_update()
             .select_related("challenge")
             .filter(
-                pk=data.get("proof_id"),
+                pk=proof_id,
                 action=action,
                 challenge__user=user,
                 challenge__purpose=(

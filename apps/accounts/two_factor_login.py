@@ -1,6 +1,7 @@
 import hmac
 from datetime import timedelta
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.db import transaction
@@ -32,6 +33,17 @@ PENDING_LOGIN_KEY = "pigmentforge_pending_login"
 PENDING_LOGIN_TIMEOUT = timedelta(minutes=5)
 
 
+class RecoveryChallengeExpired(Exception):
+    pass
+
+
+def is_allowed_backend(backend):
+    return (
+        isinstance(backend, str)
+        and backend in settings.AUTHENTICATION_BACKENDS
+    )
+
+
 def clear_pending_login(request):
     request.session.pop(
         PENDING_LOGIN_KEY,
@@ -52,6 +64,14 @@ def initiate_two_factor_login(
         )
 
     clear_pending_login(request)
+
+    backend = getattr(user, "backend", None)
+
+    if not is_allowed_backend(backend):
+        raise ValidationError(
+            _("Unable to initiate verification."),
+            code="invalid_backend",
+        )
 
     request.session.cycle_key()
 
@@ -87,7 +107,7 @@ def initiate_two_factor_login(
             "user_id": str(locked_user.pk),
             "challenge_id": str(challenge.pk),
             "remember_me": remember_me is True,
-            "backend": user.backend,
+            "backend": backend,
         }
 
         email = locked_user.email
@@ -117,6 +137,12 @@ def get_pending_login(request):
     }
 
     if set(data) != required_keys:
+        return None
+
+    if not is_allowed_backend(data["backend"]):
+        return None
+
+    if not isinstance(data["remember_me"], bool):
         return None
 
     if request.user.is_authenticated:
@@ -178,7 +204,7 @@ def get_pending_login(request):
     return {
         "user": user,
         "challenge": challenge,
-        "remember_me": data["remember_me"] is True,
+        "remember_me": data["remember_me"],
         "backend": data["backend"],
     }
 
@@ -206,32 +232,43 @@ def verify_pending_login(*, request, code):
     )
 
     if normalize_recovery_code(code) is not None:
-        verified = consume_recovery_code(
-            user=user,
-            code=code,
-        )
+        if challenge.expires_at <= timezone.now():
+            return None
 
-        now = timezone.now()
+        try:
+            with transaction.atomic():
+                verified = consume_recovery_code(
+                    user=user,
+                    code=code,
+                )
 
-        if verified:
-            challenge.used_at = now
+                now = timezone.now()
 
-            challenge.save(
-                update_fields=["used_at"]
-            )
+                if challenge.expires_at <= now:
+                    raise RecoveryChallengeExpired()
 
-        else:
-            challenge.failed_attempts += 1
+                if verified:
+                    challenge.used_at = now
 
-            if challenge.failed_attempts >= 5:
-                challenge.revoked_at = now
+                    challenge.save(
+                        update_fields=["used_at"]
+                    )
 
-            challenge.save(
-                update_fields=[
-                    "failed_attempts",
-                    "revoked_at",
-                ]
-            )
+                else:
+                    challenge.failed_attempts += 1
+
+                    if challenge.failed_attempts >= 5:
+                        challenge.revoked_at = now
+
+                    challenge.save(
+                        update_fields=[
+                            "failed_attempts",
+                            "revoked_at",
+                        ]
+                    )
+
+        except RecoveryChallengeExpired:
+            return None
 
     else:
         verified = consume_two_factor_challenge(

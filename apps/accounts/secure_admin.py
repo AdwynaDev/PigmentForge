@@ -1,5 +1,6 @@
 from django.contrib.admin import AdminSite
 from django.shortcuts import redirect
+from django.utils.decorators import method_decorator
 from django.views.decorators.cache import never_cache
 
 from .reauthentication import has_valid_registered_session
@@ -19,7 +20,7 @@ class PigmentForgeAdminSite(AdminSite):
             and has_verified_two_factor_session(request)
         )
 
-    @never_cache
+    @method_decorator(never_cache)
     def login(self, request, extra_context=None):
         if self.has_permission(request):
             return redirect("admin:index")
@@ -29,7 +30,7 @@ class PigmentForgeAdminSite(AdminSite):
 
         return redirect("accounts:login")
 
-    @never_cache
+    @method_decorator(never_cache)
     def password_change(self, request, extra_context=None):
         return redirect("accounts:change_password")
 

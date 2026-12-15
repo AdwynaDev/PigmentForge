@@ -4,6 +4,7 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from .email_change_security import revoke_pending_email_changes
 from .reauthentication import (
     clear_reauthentication,
     has_valid_registered_session,
@@ -20,6 +21,7 @@ from .two_factor_models import (
     TwoFactorSettings,
     TwoFactorChallenge,
 )
+from .two_factor_proof_models import TwoFactorActionProof
 from .two_factor_recovery import (
     generate_recovery_codes,
     revoke_recovery_codes,
@@ -82,6 +84,21 @@ def validate_management_purpose(user, purpose):
             _("Invalid verification purpose."),
             code="invalid_purpose",
         )
+
+
+def invalidate_sensitive_authorizations(*, user):
+    now = timezone.now()
+
+    revoke_pending_email_changes(user=user)
+
+    TwoFactorActionProof.objects.filter(
+        challenge__user=user,
+        consumed_at__isnull=True,
+        expires_at__gt=now,
+        created_at__lte=now,
+    ).update(
+        consumed_at=now,
+    )
 
 
 def initiate_two_factor_management(
@@ -209,6 +226,10 @@ def complete_two_factor_management(
             else:
                 revoke_recovery_codes(user=user)
 
+            invalidate_sensitive_authorizations(
+                user=user,
+            )
+
             TwoFactorChallenge.objects.filter(
                 user=user,
                 used_at__isnull=True,
@@ -226,5 +247,12 @@ def complete_two_factor_management(
         raise error
 
     clear_reauthentication(request)
+
+    # Local import prevents a circular dependency.
+    from .two_factor_reauthentication import clear_step_up
+    from .two_factor_session import clear_two_factor_proof
+
+    clear_step_up(request)
+    clear_two_factor_proof(request)
 
     return recovery_codes

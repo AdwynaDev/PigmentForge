@@ -10,6 +10,7 @@ from .two_factor_proof_models import TwoFactorActionProof
 from .two_factor_reauthentication import (
     ALLOWED_ACTIONS,
     STEP_UP_PROOF_KEY,
+    parse_step_up_proof_id,
 )
 from .two_factor_session import (
     get_enabled_configuration,
@@ -47,20 +48,11 @@ def has_available_step_up_proof(*, request, action):
     ):
         return False
 
-    proof_id = data.get("proof_id")
+    proof_id = parse_step_up_proof_id(
+        data.get("proof_id")
+    )
 
-    if not isinstance(proof_id, str):
-        return False
-
-    if not proof_id.isascii() or not proof_id.isdigit():
-        return False
-
-    if len(proof_id) > 19:
-        return False
-
-    proof_id = int(proof_id)
-
-    if not 0 < proof_id <= 9223372036854775807:
+    if proof_id is None:
         return False
 
     return TwoFactorActionProof.objects.filter(

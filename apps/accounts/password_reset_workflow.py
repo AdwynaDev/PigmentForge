@@ -69,4 +69,3 @@ def complete_password_recovery(
         ),
         robust=True,
     )
-    

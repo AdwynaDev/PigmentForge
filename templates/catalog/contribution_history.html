@@ -1,0 +1,15 @@
+{% load i18n %}
+{% if history %}
+    <section class="dashboard-panel" id="history">
+        <h2>{% trans "Submission history" %}</h2>
+        <ol>
+            {% for event in history %}
+                <li>
+                    <strong>{{ event.get_kind_display }}</strong>
+                    · <time datetime="{{ event.created_at|date:'c' }}">{{ event.created_at|date:request.forge_datetime }}</time>
+                    {% if event.message %}<p>{{ event.message|linebreaksbr }}</p>{% endif %}
+                </li>
+            {% endfor %}
+        </ol>
+    </section>
+{% endif %}

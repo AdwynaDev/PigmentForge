@@ -1,0 +1,49 @@
+{% load i18n %}
+{% if page_obj.paginator.count %}
+    <form method="get" action="#results">
+        <label for="id_page_size">{% trans "Per page" %}</label>
+        <select name="size" id="id_page_size">
+            <option value="25"{% if page_obj.paginator.per_page == 25 %} selected{% endif %}>25</option>
+            <option value="50"{% if page_obj.paginator.per_page == 50 %} selected{% endif %}>50</option>
+            <option value="100"{% if page_obj.paginator.per_page == 100 %} selected{% endif %}>100</option>
+        </select>
+        <button type="submit">{% trans "Apply" %}</button>
+    </form>
+    <p id="results" role="status" tabindex="-1">
+        {% blocktrans with first=page_obj.start_index last=page_obj.end_index total=page_obj.paginator.count %}Showing {{ first }}–{{ last }} of {{ total }}{% endblocktrans %}
+    </p>
+    <div class="dashboard-grid">
+        {% for item in page_obj %}
+            {% if reviewing %}
+                {% url 'catalog:review' item.pk as target %}
+            {% else %}
+                {% url 'catalog:private_detail' item.pk as target %}
+            {% endif %}
+            <a class="dashboard-card card-link" href="{{ target }}#main-content">
+                <article>
+                    {% include "catalog/swatch.html" with paint=item only %}
+                    <h2>{{ item.name }}</h2>
+                    <p>{{ item.brand }}{% if item.reference %} · {{ item.reference }}{% endif %}
+                        <br>{{ item.category }}{% if item.paint_range %} · {{ item.paint_range }}{% endif %}
+                    </p>
+                    <p>{{ item.get_status_display }}{% if not reviewing and item.unread %} · <strong>{% trans "Unread decision" %}</strong>{% endif %}</p>
+                </article>
+            </a>
+        {% endfor %}
+    </div>
+    {% if page_obj.has_other_pages %}
+        <nav aria-label="{% trans 'Catalogue pages' %}">
+            {% if page_obj.has_previous %}
+                <a rel="prev" href="{% querystring params page=page_obj.previous_page_number %}#results">{% trans "Previous" %}</a>
+            {% endif %}
+            {% blocktrans with page=page_obj.number pages=page_obj.paginator.num_pages %}Page {{ page }} of {{ pages }}{% endblocktrans %}
+            {% if page_obj.has_next %}
+                <a rel="next" href="{% querystring params page=page_obj.next_page_number %}#results">{% trans "Next" %}</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% else %}
+    <p id="results" role="status" tabindex="-1">
+        {% if reviewing %}{% trans "No submissions are waiting for your review." %}{% else %}{% trans "You have no private paints yet." %}{% endif %}
+    </p>
+{% endif %}

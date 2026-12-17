@@ -1,0 +1,12 @@
+{% load i18n %}
+{% include "catalog/swatch.html" with paint=item only %}
+<dl class="account-details">
+    <dt>{% trans "Brand" %}</dt><dd>{{ item.brand }}</dd>
+    {% if item.paint_range %}<dt>{% trans "Range" %}</dt><dd>{{ item.paint_range }}</dd>{% endif %}
+    <dt>{% trans "Category" %}</dt><dd>{{ item.category }}</dd>
+    <dt>{% trans "Manufacturer reference" %}</dt><dd>{{ item.reference|default:"—" }}</dd>
+    {% if item.barcode %}<dt>{% trans "Barcode" %}</dt><dd>{{ item.barcode }}</dd>{% endif %}
+    {% if item.volume_ml %}<dt>{% trans "Volume" %}</dt><dd>{{ item.volume_ml|floatformat:"-2" }} ml</dd>{% endif %}
+    {% if item.hex_colour %}<dt>{% trans "Colour preview" %}</dt><dd>{{ item.hex_colour }}</dd>{% endif %}
+    <dt>{% trans "Source" %}</dt><dd>{{ item.source }}</dd>
+</dl>

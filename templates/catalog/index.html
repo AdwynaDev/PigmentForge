@@ -5,6 +5,13 @@
 
 {% block content %}
 <h1>{% trans "Paint catalogue" %}</h1>
+<nav aria-label="{% trans 'Catalogue contributions' %}">
+    <a href="{% url 'catalog:private_list' %}#main-content">{% trans "My private paints" %}{% if unread_count %} · {% trans "Unread decisions" %} ({{ unread_count }}){% endif %}</a>
+    {% if can_review %}
+        · <a href="{% url 'catalog:moderation_queue' %}#main-content">{% trans "Review queue" %}</a>
+    {% endif %}
+</nav>
+{% if problem %}<p role="alert" class="errorlist">{{ problem }}</p>{% endif %}
 <form role="search" class="dashboard-panel" method="get" action="{% url 'catalog:index' %}#results">
     {% if filters.errors %}
         <div id="results" role="alert" tabindex="-1" class="errorlist">

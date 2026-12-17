@@ -1,0 +1,1 @@
+{% load i18n %}{% for family in paint.families.all %}{{ family.label }}{% if not forloop.last %}, {% endif %}{% empty %}{% trans "Unclassified" %}{% endfor %}

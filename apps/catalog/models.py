@@ -1,13 +1,15 @@
-"""Common catalogue. Stock, purchase history and personal notes live separately."""
+"""Shared paint records and separate, owner-scoped references."""
 
 import uuid
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator, URLValidator
 from django.db import models, transaction
 from django.db.models import F, Q
 from django.db.models.functions import Lower, Trim
-from django.utils.translation import get_language, gettext_lazy as _
+from django.utils.translation import get_language
+from django.utils.translation import gettext_lazy as _
 
 from .validators import validate_barcode
 
@@ -216,3 +218,123 @@ class Paint(NamedRecord):
         if self.paint_range_id:
             PaintRange.objects.select_for_update().filter(pk=self.paint_range_id).first()
         return super().save(*args, **kwargs)
+
+
+class PrivatePaint(models.Model):
+    """Stable personal record. Only a separate, reviewed Paint can become public."""
+
+    class Status(models.TextChoices):
+        PRIVATE = "private", _("Private")
+        PENDING = "pending", _("Awaiting review")
+        CHANGES = "changes", _("More information requested")
+        REJECTED = "rejected", _("Declined")
+        LINKED = "linked", _("Linked to the catalogue")
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="private_paints"
+    )
+    name = models.CharField(max_length=150)
+    brand = models.CharField(max_length=150)
+    category = models.CharField(max_length=150)
+    paint_range = models.CharField(max_length=150, blank=True)
+    reference = models.CharField(max_length=80, blank=True)
+    barcode = models.CharField(max_length=13, blank=True, validators=[validate_barcode])
+    volume_ml = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
+    hex_colour = models.CharField(
+        max_length=7,
+        blank=True,
+        validators=[RegexValidator(r"\A#[0-9A-Fa-f]{6}\Z", _("Use the format #RRGGBB."))],
+    )
+    source = models.CharField(max_length=255)
+    notes = models.TextField(max_length=3000, blank=True)
+    status = models.CharField(max_length=12, choices=Status.choices, default=Status.PRIVATE)
+    revision = models.PositiveBigIntegerField(default=1, editable=False)
+    shared_paint = models.ForeignKey(
+        Paint, null=True, blank=True, on_delete=models.PROTECT, related_name="+"
+    )
+    last_notice = models.OneToOneField(
+        "accounts.Notification", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    @property
+    def unread(self):
+        return bool(
+            self.last_notice_id
+            and self.last_notice.user_id == self.owner_id
+            and self.last_notice.read_at is None
+        )
+
+    class Meta:
+        permissions = (("moderate_contributions", "Can moderate catalogue contributions"),)
+        indexes = (
+            models.Index(fields=["owner", "-updated_at", "id"], name="catalog_private_owner"),
+            models.Index("status", "updated_at", "id", name="catalog_private_queue"),
+        )
+        constraints = (
+            models.CheckConstraint(
+                condition=Q(
+                    name__regex=r"\S",
+                    brand__regex=r"\S",
+                    category__regex=r"\S",
+                    source__regex=r"\S",
+                    revision__gte=1,
+                ),
+                name="catalog_private_required",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    Q(status="linked", shared_paint__isnull=False)
+                    | Q(
+                        status__in=["private", "pending", "changes", "rejected"],
+                        shared_paint__isnull=True,
+                    )
+                ),
+                name="catalog_private_link",
+            ),
+            models.CheckConstraint(
+                condition=Q(volume_ml__isnull=True) | Q(volume_ml__gt=0),
+                name="catalog_private_volume",
+            ),
+            models.CheckConstraint(
+                condition=Q(hex_colour="") | Q(hex_colour__regex=r"^#[0-9A-Fa-f]{6}$"),
+                name="catalog_private_hex",
+            ),
+        )
+
+
+class ContributionEvent(models.Model):
+    """One entry for each submission or decision. Private notes never enter the log."""
+
+    class Kind(models.TextChoices):
+        SUBMITTED = "submitted", _("Submitted for review")
+        CHANGES = "changes", _("More information requested")
+        REJECTED = "rejected", _("Declined")
+        APPROVED = "approved", _("Approved and published")
+        LINKED = "linked", _("Matched to an existing paint")
+
+    private_paint = models.ForeignKey(PrivatePaint, on_delete=models.CASCADE, related_name="events")
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    revision = models.PositiveBigIntegerField()
+    kind = models.CharField(max_length=12, choices=Kind.choices)
+    message = models.TextField(max_length=1000, blank=True)
+    snapshot = models.JSONField(default=dict)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("-revision",)
+        constraints = (
+            models.UniqueConstraint(
+                fields=["private_paint", "revision"],
+                name="catalog_event_once",
+            ),
+            models.CheckConstraint(
+                condition=Q(kind__in=["submitted", "approved", "linked"])
+                | Q(kind__in=["changes", "rejected"], message__regex=r"\S"),
+                name="catalog_event_decision",
+            ),
+        )

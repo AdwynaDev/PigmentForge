@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Private paint" %} — PigmentForge{% endblock %}
+
+{% block content %}
+<nav aria-label="{% trans 'Catalogue contributions' %}">
+    <a href="{% url 'catalog:private_list' %}#main-content">{% trans "My private paints" %}</a>
+    · <a href="{% url 'catalog:index' %}#main-content">{% trans "Paint catalogue" %}</a>
+</nav>
+<h1>{{ item.name }}</h1>
+{% if problem %}<p role="alert" class="errorlist">{{ problem }}</p>{% endif %}
+<p role="status">
+    <strong>{{ item.get_status_display }}</strong>
+    {% if item.unread %} · <a href="#history">{% trans "Unread decision" %}</a>{% endif %}
+</p>
+{% if shared %}
+    <p>{% trans "Linked catalogue entry" %} · <a href="{% url 'catalog:detail' shared.pk %}#main-content">{{ shared.brand }} · {{ shared.name }}</a></p>
+{% elif item.status == "linked" %}
+    <p>{% trans "The linked catalogue entry is currently unavailable." %}</p>
+{% elif item.status == "pending" %}
+    <p>{% trans "Your submission is awaiting review. You can still consult your private paint." %}</p>
+{% elif item.status == "changes" %}
+    <p>{% trans "Read the feedback, edit your paint and submit it again when ready." %}</p>
+{% elif item.status == "rejected" %}
+    <p>{% trans "Your paint is still available for private use." %}</p>
+{% endif %}
+{% include "catalog/contribution_history.html" %}
+{% if item.unread %}
+    <form method="post" action="{% url 'catalog:mark_read' item.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="revision" value="{{ item.revision|stringformat:'s' }}">
+        <button type="submit">{% trans "Mark decision as read" %}</button>
+    </form>
+{% endif %}
+<section class="dashboard-panel">
+    <h2>{% trans "Product details" %}</h2>
+    {% include "catalog/contribution_fields.html" with item=item only %}
+    {% if item.notes %}
+        <h3>{% trans "Private notes" %}</h3>
+        <p>{{ item.notes|linebreaksbr }}</p>
+    {% endif %}
+    {% if can_edit %}
+        <a href="{% url 'catalog:private_edit' item.pk %}#main-content">{% trans "Edit private paint" %}</a>
+    {% endif %}
+</section>
+{% if personal_matches %}
+    <section class="dashboard-panel">
+        <h2>{% trans "Similar paints in your private list" %}</h2>
+        <ul>
+            {% for other in personal_matches %}
+                <li><a href="{% url 'catalog:private_detail' other.pk %}#main-content">
+                    {{ other.brand }} · {{ other.name }}{% if other.reference %} · {{ other.reference }}{% endif %}
+                </a></li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endif %}
+{% if not shared %}{% include "catalog/contribution_matches.html" with matches=matches only %}{% endif %}
+{% if can_submit %}
+    <section class="dashboard-panel">
+        <h2>{% trans "Contribute to the catalogue" %}</h2>
+        <p id="submission-info">
+            {% trans "Moderators will see the product details and source. Your profile and notes stay private." %}
+            {% trans "An approved paint becomes visible to all members." %}
+        </p>
+        <form method="post" action="{% url 'catalog:private_submit' item.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="revision" value="{{ item.revision|stringformat:'s' }}">
+            <p>
+                <input type="checkbox" name="confirm" id="id_share" aria-describedby="submission-info" required>
+                <label for="id_share">{% trans "I agree to share these product details for review and possible publication." %}</label>
+            </p>
+            <button type="submit">{% trans "Submit for review" %}</button>
+        </form>
+    </section>
+{% endif %}
+{% endblock %}

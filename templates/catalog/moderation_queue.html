@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Review queue" %} — PigmentForge{% endblock %}
+
+{% block content %}
+<nav aria-label="{% trans 'Catalogue contributions' %}">
+    <a href="{% url 'catalog:index' %}#main-content">{% trans "Paint catalogue" %}</a>
+    · <a href="{% url 'catalog:private_list' %}#main-content">{% trans "My private paints" %}</a>
+</nav>
+<h1>{% trans "Review queue" %}</h1>
+{% if problem %}<p role="alert" class="errorlist">{{ problem }}</p>{% endif %}
+<p>{% trans "Check the source and look for a matching catalogue entry before publishing a paint." %}</p>
+{% include "catalog/contribution_list.html" with reviewing=True %}
+{% endblock %}

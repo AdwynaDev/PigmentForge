@@ -5,6 +5,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
 from .browse import CatalogueFilters, CategoryTree, browse_params
+from .contributions import can_review, own_paints
 from .models import Paint
 
 
@@ -25,6 +26,10 @@ def index(request):
     page = Paginator(items, int(params["size"])).get_page(params.get("page", 1))
     params["page"] = str(page.number)
     return catalogue_page(request, "catalog/index.html", {
+        "can_review": can_review(request),
+        "unread_count": own_paints(request.user).filter(
+            last_notice__user=request.user, last_notice__read_at__isnull=True,
+        ).count(),
         "filters": filters,
         "params": params,
         "page_obj": page,

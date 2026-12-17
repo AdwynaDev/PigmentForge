@@ -103,6 +103,14 @@
 
                 {% if notification.security_event %}
                     {{ notification.security_event.get_event_type_display }}
+                {% elif notification.notification_type == "catalog_approved" %}
+                    {% trans "Your paint was published in the catalogue." %}
+                {% elif notification.notification_type == "catalog_linked" %}
+                    {% trans "Your paint was linked to an existing reference." %}
+                {% elif notification.notification_type == "catalog_changes" %}
+                    {% trans "A reviewer needs more information about your paint." %}
+                {% elif notification.notification_type == "catalog_rejected" %}
+                    {% trans "Your submission was declined. Your paint remains private." %}
                 {% elif notification.notification_type == "inactivity_12" %}
                     {% trans "12-month inactivity reminder" %}
                 {% elif notification.notification_type == "inactivity_24" %}

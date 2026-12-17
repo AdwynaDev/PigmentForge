@@ -180,3 +180,276 @@ msgstr "Utilisez le format #RRGGBB."
 
 msgid "Volume"
 msgstr "Contenance"
+
+msgid "A possible duplicate exists. Review the match before publishing."
+msgstr "Doublon possible. Vérifiez la correspondance avant de publier."
+
+msgid "A reviewer needs more information about your paint."
+msgstr "L’équipe de modération demande des précisions sur votre peinture."
+
+msgid "Add a private paint"
+msgstr "Ajouter une peinture privée"
+
+msgid "An approved paint becomes visible to all members."
+msgstr "Une fois approuvée, la peinture devient visible par tous les membres."
+
+msgid "Apply"
+msgstr "Appliquer"
+
+msgid "Approve and publish"
+msgstr "Approuver et publier"
+
+msgid "Approved and published"
+msgstr "Approuvée et publiée"
+
+msgid "Ask for more information or explain why you declined the submission. The author will receive your message."
+msgstr "Demandez des précisions ou expliquez le motif du refus. La personne qui a proposé cette peinture recevra votre message."
+
+msgid "Awaiting review"
+msgstr "En attente de validation"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Catalogue category"
+msgstr "Catégorie du catalogue"
+
+msgid "Catalogue contributions"
+msgstr "Contributions au catalogue"
+
+msgid "Category"
+msgstr "Catégorie"
+
+msgid "Check the highlighted fields before saving."
+msgstr "Vérifiez les champs signalés avant d’enregistrer."
+
+msgid "Check the highlighted fields."
+msgstr "Vérifiez les champs signalés."
+
+msgid "Check the latest decision before marking it as read."
+msgstr "Consultez la dernière décision avant de la marquer comme lue."
+
+msgid "Check the source and look for a matching catalogue entry before publishing a paint."
+msgstr "Avant de publier une peinture, vérifiez sa source et recherchez une éventuelle fiche correspondante dans le catalogue."
+
+msgid "Colour code"
+msgstr "Code couleur"
+
+msgid "Colour preview"
+msgstr "Aperçu de la teinte"
+
+msgid "Compare the manufacturer reference, range and volume."
+msgstr "Comparez la référence fabricant, la gamme et la contenance."
+
+msgid "Confirm match"
+msgstr "Confirmer le rattachement"
+
+msgid "Confirm sharing before submitting this version."
+msgstr "Confirmez le partage avant de soumettre cette version."
+
+msgid "Contribute to the catalogue"
+msgstr "Contribuer au catalogue"
+
+msgid "Could not publish. Check the details and possible duplicates."
+msgstr "Publication impossible. Vérifiez les données et les éventuels doublons."
+
+msgid "Decision"
+msgstr "Décision"
+
+msgid "Decline the submission"
+msgstr "Refuser la proposition"
+
+msgid "Declined"
+msgstr "Refusée"
+
+msgid "Edit private paint"
+msgstr "Modifier la peinture privée"
+
+msgid "Edit the private paint before submitting it again."
+msgstr "Modifiez votre fiche privée avant de la proposer de nouveau."
+
+msgid "Enter the product details as printed on the label. Keep personal information in your private notes."
+msgstr "Recopiez les informations figurant sur l’étiquette. Réservez les renseignements personnels à vos notes privées."
+
+msgid "Existing catalogue paint"
+msgstr "Peinture du catalogue"
+
+msgid "Explain what is missing or why the submission was declined."
+msgstr "Précisez les éléments manquants ou le motif du refus."
+
+msgid "For example, the bottle label or the manufacturer's catalogue. Avoid personal details."
+msgstr "Par exemple, l’étiquette du pot ou le catalogue du fabricant. Évitez les informations personnelles."
+
+msgid "I agree to share these product details for review and possible publication."
+msgstr "J’accepte de partager les informations de cette fiche pour examen et publication éventuelle."
+
+msgid "I have checked the source and the match."
+msgstr "J’ai vérifié la source et la correspondance des deux fiches."
+
+msgid "I have checked the source and the publication rights."
+msgstr "J’ai vérifié la source et les droits de publication."
+
+msgid "Link an existing paint"
+msgstr "Rattacher à une peinture existante"
+
+msgid "Linked catalogue entry"
+msgstr "Fiche associée dans le catalogue"
+
+msgid "Linked to the catalogue"
+msgstr "Rattachée au catalogue"
+
+msgid "Mark decision as read"
+msgstr "Marquer la décision comme lue"
+
+msgid "Matched to an existing paint"
+msgstr "Rattachée à une peinture existante"
+
+msgid "Message to the painter"
+msgstr "Message à l’auteur de la proposition"
+
+msgid "Moderators will see the product details and source. Your profile and notes stay private."
+msgstr "L’équipe de modération verra les caractéristiques du produit et sa source. Votre profil et vos notes resteront privés."
+
+msgid "More information requested"
+msgstr "Précisions demandées"
+
+msgid "My private paints"
+msgstr "Mes peintures privées"
+
+msgid "Name, brand, category and source are required."
+msgstr "Le nom, la marque, la catégorie et la source sont obligatoires."
+
+msgid "Next"
+msgstr "Suivant"
+
+msgid "No submissions are waiting for your review."
+msgstr "Aucune proposition à examiner pour le moment."
+
+msgid "Only you can see these notes. They are never submitted for review."
+msgstr "Vous seul avez accès à ces notes. Elles ne sont jamais transmises à la modération."
+
+msgid "Paint catalogue"
+msgstr "Catalogue de peintures"
+
+msgid "Paint name"
+msgstr "Nom de la peinture"
+
+msgid "Personal notes"
+msgstr "Notes personnelles"
+
+msgid "Possible matches in the catalogue"
+msgstr "Correspondances possibles dans le catalogue"
+
+msgid "Previous"
+msgstr "Précédent"
+
+msgid "Private"
+msgstr "Privée"
+
+msgid "Private notes"
+msgstr "Notes privées"
+
+msgid "Private paint"
+msgstr "Peinture privée"
+
+msgid "Product details"
+msgstr "Caractéristiques du produit"
+
+msgid "Publish a new paint"
+msgstr "Publier une nouvelle peinture"
+
+msgid "Read the feedback, edit your paint and submit it again when ready."
+msgstr "Consultez la demande de précisions, modifiez votre fiche puis proposez-la de nouveau."
+
+msgid "Request more information"
+msgstr "Demander des précisions"
+
+msgid "Review queue"
+msgstr "File de modération"
+
+msgid "Review submission"
+msgstr "Examiner la proposition"
+
+msgid "Save a paint for your own use. You can decide later whether to submit it to the catalogue."
+msgstr "Enregistrez une peinture pour votre usage personnel. Vous pourrez ensuite la proposer au catalogue si vous le souhaitez."
+
+msgid "Save privately"
+msgstr "Enregistrer dans mes peintures privées"
+
+msgid "Search"
+msgstr "Rechercher"
+
+msgid "Select a decision"
+msgstr "Choisir une décision"
+
+msgid "Select an existing paint only if it matches this submission. Linking preserves both records."
+msgstr "Sélectionnez une peinture existante uniquement si elle correspond à la proposition. Les deux fiches seront conservées."
+
+msgid "Send decision"
+msgstr "Envoyer la décision"
+
+msgid "Send feedback"
+msgstr "Demander des précisions ou refuser"
+
+msgid "Similar paints in your private list"
+msgstr "Peintures similaires dans votre liste privée"
+
+msgid "Submission history"
+msgstr "Historique de la proposition"
+
+msgid "Submit for review"
+msgstr "Proposer au catalogue"
+
+msgid "Submitted details"
+msgstr "Informations soumises"
+
+msgid "Submitted for review"
+msgstr "Proposée au catalogue"
+
+msgid "The linked catalogue entry is currently unavailable."
+msgstr "La fiche associée dans le catalogue est actuellement indisponible."
+
+msgid "This brand or range is archived. Check the submission."
+msgstr "Cette marque ou cette gamme est archivée. Vérifiez la proposition."
+
+msgid "This category is no longer available."
+msgstr "Cette catégorie n’est plus disponible."
+
+msgid "This match is no longer available."
+msgstr "Cette fiche n’est plus disponible."
+
+msgid "This paint is no longer editable."
+msgstr "Cette peinture ne peut plus être modifiée."
+
+msgid "This version is out of date. Reload the page and check the latest changes."
+msgstr "Cette version est dépassée. Rechargez la page pour consulter les dernières modifications."
+
+msgid "Unread decision"
+msgstr "Décision non lue"
+
+msgid "Unread decisions"
+msgstr "Décisions non lues"
+
+msgid "Verify the source, correct any errors and choose a catalogue category. Publishing shares these details with all members."
+msgstr "Vérifiez la source, corrigez les éventuelles erreurs et choisissez une catégorie du catalogue. Tous les membres verront les informations publiées."
+
+msgid "Volume (ml)"
+msgstr "Contenance (ml)"
+
+msgid "You have no private paints yet."
+msgstr "Vous n’avez pas encore de peinture privée."
+
+msgid "Your paint is still available for private use."
+msgstr "Votre peinture reste disponible pour votre usage personnel."
+
+msgid "Your paint was linked to an existing reference."
+msgstr "Votre peinture a été rattachée à une référence existante."
+
+msgid "Your paint was published in the catalogue."
+msgstr "Votre peinture a été publiée dans le catalogue."
+
+msgid "Your submission is awaiting review. You can still consult your private paint."
+msgstr "Votre proposition est en attente de validation. Vous pouvez toujours consulter votre fiche privée."
+
+msgid "Your submission was declined. Your paint remains private."
+msgstr "Votre proposition a été refusée. Votre peinture reste privée."

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Review submission" %} — PigmentForge{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'catalog:moderation_queue' %}#main-content">{% trans "Review queue" %}</a></p>
+<h1>{% trans "Review submission" %} · {{ item.name }}</h1>
+{% if problem %}<p role="alert" class="errorlist">{{ problem }}</p>{% endif %}
+{% if publish_form.errors or link_form.errors or feedback_form.errors %}
+    <p role="alert" class="errorlist">
+        {% trans "Check the highlighted fields." %}
+        {% if publish_form.errors %}<a href="#publish">{% trans "Publish a new paint" %}</a>{% endif %}
+        {% if link_form.errors %}<a href="#link">{% trans "Link an existing paint" %}</a>{% endif %}
+        {% if feedback_form.errors %}<a href="#feedback">{% trans "Send feedback" %}</a>{% endif %}
+    </p>
+{% endif %}
+<section class="dashboard-panel">
+    <h2>{% trans "Submitted details" %}</h2>
+    {% include "catalog/contribution_fields.html" with item=item only %}
+</section>
+{% include "catalog/contribution_history.html" %}
+{% include "catalog/contribution_matches.html" with matches=matches only %}
+{% if matches or link_form.errors %}
+    <section class="dashboard-panel" id="link" tabindex="-1">
+        <h2>{% trans "Link an existing paint" %}</h2>
+        <p>{% trans "Select an existing paint only if it matches this submission. Linking preserves both records." %}</p>
+        <form method="post" aria-label="{% trans 'Link an existing paint' %}">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="link">
+            {{ link_form.as_div }}
+            <button type="submit">{% trans "Confirm match" %}</button>
+        </form>
+    </section>
+{% endif %}
+<section class="dashboard-panel" id="publish" tabindex="-1">
+    <h2>{% trans "Publish a new paint" %}</h2>
+    <p>{% trans "Verify the source, correct any errors and choose a catalogue category. Publishing shares these details with all members." %}</p>
+    <p>{% trans "Name, brand, category and source are required." %}</p>
+    <form method="post" aria-label="{% trans 'Publish a new paint' %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="approve">
+        {{ publish_form.as_div }}
+        <button type="submit">{% trans "Approve and publish" %}</button>
+    </form>
+</section>
+<section class="dashboard-panel" id="feedback" tabindex="-1">
+    <h2>{% trans "Send feedback" %}</h2>
+    <p>{% trans "Ask for more information or explain why you declined the submission. The author will receive your message." %}</p>
+    <form method="post" aria-label="{% trans 'Send feedback' %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="feedback">
+        {{ feedback_form.as_div }}
+        <button type="submit">{% trans "Send decision" %}</button>
+    </form>
+</section>
+{% endblock %}

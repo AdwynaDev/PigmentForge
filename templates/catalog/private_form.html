@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% if item %}{% trans "Edit private paint" %}{% else %}{% trans "Add a private paint" %}{% endif %} — PigmentForge{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'catalog:private_list' %}#main-content">{% trans "My private paints" %}</a></p>
+<h1>{% if item %}{% trans "Edit private paint" %}{% else %}{% trans "Add a private paint" %}{% endif %}</h1>
+{% if problem %}<p role="alert" class="errorlist">{{ problem }}</p>{% endif %}
+<p>{% trans "Enter the product details as printed on the label. Keep personal information in your private notes." %}</p>
+<form method="post" class="dashboard-panel">
+    {% csrf_token %}
+    <p>{% trans "Name, brand, category and source are required." %}</p>
+    {% if form.errors %}<p role="alert">{% trans "Check the highlighted fields before saving." %}</p>{% endif %}
+    {{ form.as_div }}
+    <button type="submit">{% trans "Save privately" %}</button>
+    {% if item %}
+        <a href="{% url 'catalog:private_detail' item.pk %}#main-content">{% trans "Cancel" %}</a>
+    {% else %}
+        <a href="{% url 'catalog:private_list' %}#main-content">{% trans "Cancel" %}</a>
+    {% endif %}
+</form>
+{% endblock %}

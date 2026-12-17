@@ -1,0 +1,18 @@
+{% load i18n %}
+{% if matches %}
+    <section class="dashboard-panel">
+        <h2>{% trans "Possible matches in the catalogue" %}</h2>
+        <p>{% trans "Compare the manufacturer reference, range and volume." %}</p>
+        <ul>
+            {% for paint in matches %}
+                <li>
+                    <a href="{% url 'catalog:detail' paint.pk %}#main-content">
+                        {{ paint.brand }} · {{ paint.name }}{% if paint.reference %} · {{ paint.reference }}{% endif %}
+                    </a>
+                    {% if paint.paint_range %} · {{ paint.paint_range }}{% endif %}
+                    {% if paint.volume_ml %} · {{ paint.volume_ml|floatformat:"-2" }} ml{% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endif %}

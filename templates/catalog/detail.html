@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ paint.name }} — {% trans "Paint catalogue" %} — PigmentForge{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'catalog:index' %}{% querystring params %}#paint-{{ paint.pk }}">{% trans "Back to results" %}</a></p>
+<nav aria-label="{% trans 'Category path' %}">
+    {% for category in categories %}
+        <a href="{% url 'catalog:index' %}?category={{ category.pk }}#results">{{ category.label }}</a>{% if not forloop.last %} › {% endif %}
+    {% endfor %}
+</nav>
+<h1>{{ paint.name }}</h1>
+<section class="dashboard-panel">
+    {% include "catalog/swatch.html" %}
+    {% if paint.hex_colour %}
+        <p class="muted">{{ paint.hex_colour }} · {% trans "Approximate screen colour. Test the paint on a sample first." %}</p>
+    {% endif %}
+    <dl class="account-details">
+        <dt>{% trans "Brand" %}</dt>
+        <dd><a href="{% url 'catalog:index' %}?brand={{ paint.brand_id }}#results">{{ paint.brand }}</a></dd>
+        {% if paint.paint_range %}
+            <dt>{% trans "Range" %}</dt>
+            <dd><a href="{% url 'catalog:index' %}?range={{ paint.paint_range_id }}#results">{{ paint.paint_range }}</a></dd>
+        {% endif %}
+        <dt>{% trans "Manufacturer reference" %}</dt>
+        <dd>{{ paint.reference|default:"—" }}</dd>
+        {% if paint.barcode %}
+            <dt>{% trans "Barcode" %}</dt><dd>{{ paint.barcode }}</dd>
+        {% endif %}
+        <dt>{% trans "Colour families" %}</dt>
+        <dd>{% include "catalog/families.html" %}</dd>
+        {% if paint.volume_ml %}
+            <dt>{% trans "Volume" %}</dt><dd>{{ paint.volume_ml|floatformat:"-2" }} ml</dd>
+        {% endif %}
+        <dt>{% trans "Indicative price" %}</dt>
+        <dd>
+            {% if paint.price_eur != None %}
+                {{ paint.price_eur|floatformat:"2" }} € · {{ paint.price_source }} · {{ paint.price_date|date:request.forge_date }}
+            {% else %}
+                {% trans "Unknown" %}
+            {% endif %}
+        </dd>
+        <dt>{% trans "Source" %}</dt>
+        <dd>
+            {% if paint.source_url|slice:":8" == "https://" %}
+                <a href="{{ paint.source_url }}" rel="noreferrer">{{ paint.source }}</a>
+            {% else %}
+                {{ paint.source }}
+            {% endif %}
+        </dd>
+    </dl>
+    {% if paint.description %}<p>{{ paint.description|linebreaksbr }}</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Paint catalogue" %} — PigmentForge{% endblock %}
+
+{% block content %}
+<h1>{% trans "Paint catalogue" %}</h1>
+<form role="search" class="dashboard-panel" method="get" action="{% url 'catalog:index' %}#results">
+    {% if filters.errors %}
+        <div id="results" role="alert" tabindex="-1" class="errorlist">
+            {% if filters.q.errors %}{{ filters.q.errors }}{% else %}
+                {% trans "A filter is no longer available. Clear the filters or choose another value." %}
+            {% endif %}
+        </div>
+    {% endif %}
+    <div>{{ filters.q.label_tag }}</div>
+    {{ filters.q }}
+    <button type="submit">{% trans "Search" %}</button>
+    <a href="{% url 'catalog:index' %}#main-content">{% trans "Reset" %}</a>
+    <p>
+        {{ filters.sort.label_tag }} {{ filters.sort }}
+        {{ filters.view.label_tag }} {{ filters.view }}
+        {{ filters.size.label_tag }} {{ filters.size }}
+    </p>
+    <details{% if show_filters %} open{% endif %}>
+        <summary>{% trans "Filter by brand, range, category or colour" %}</summary>
+        <p class="muted">{% trans "Choose one or more options in each group. Selecting a category includes its subcategories." %}</p>
+        <div class="dashboard-grid">
+            {% for field in filters %}
+                {% if field.use_fieldset %}
+                    <fieldset>
+                        <legend>{{ field.label }}</legend>
+                        {{ field }}
+                    </fieldset>
+                {% endif %}
+            {% endfor %}
+        </div>
+        <button type="submit">{% trans "Apply filters" %}</button>
+    </details>
+</form>
+
+{% if page_obj.paginator.count %}
+    <p id="results" role="status" tabindex="-1">
+        {% blocktrans with first=page_obj.start_index last=page_obj.end_index total=page_obj.paginator.count %}Showing {{ first }}–{{ last }} of {{ total }}{% endblocktrans %}
+        · {% trans "Swatches are illustrative." %}
+    </p>
+    <div{% if params.view == "grid" %} class="dashboard-grid"{% endif %}>
+        {% for paint in page_obj %}
+            <a id="paint-{{ paint.pk }}" class="{% if params.view == 'grid' %}dashboard-card{% else %}dashboard-panel{% endif %} card-link"
+               href="{% url 'catalog:detail' paint.pk %}{% querystring params %}#main-content">
+                <article>
+                    {% include "catalog/swatch.html" %}
+                    <h2>{{ paint.name }}</h2>
+                    <div>{{ paint.brand }}{% if paint.reference %} · {{ paint.reference }}{% endif %}</div>
+                    {% if paint.paint_range %}<div>{{ paint.paint_range }}</div>{% endif %}
+                    <p>
+                        {{ paint.category.label }}
+                        {% if paint.volume_ml %} · {{ paint.volume_ml|floatformat:"-2" }} ml{% endif %}
+                        <br>{% include "catalog/families.html" %}
+                        {% if paint.price_eur != None %}<br>{{ paint.price_eur|floatformat:"2" }} €{% endif %}
+                    </p>
+                </article>
+            </a>
+        {% endfor %}
+    </div>
+    {% if page_obj.has_other_pages %}
+        <nav aria-label="{% trans 'Catalogue pages' %}">
+            {% if page_obj.has_previous %}
+                <a rel="prev" href="{% querystring params page=page_obj.previous_page_number %}#results">{% trans "Previous" %}</a>
+            {% endif %}
+            {% blocktrans with page=page_obj.number pages=page_obj.paginator.num_pages %}Page {{ page }} of {{ pages }}{% endblocktrans %}
+            {% if page_obj.has_next %}
+                <a rel="next" href="{% querystring params page=page_obj.next_page_number %}#results">{% trans "Next" %}</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% elif not filters.errors %}
+    <p id="results" role="status" tabindex="-1">
+        {% if params.q or show_filters %}
+            {% trans "No paints match your search." %}
+            <a href="{% url 'catalog:index' %}#main-content">{% trans "Show all paints" %}</a>
+        {% else %}
+            {% trans "No paints have been published yet." %}
+        {% endif %}
+    </p>
+{% endif %}
+{% endblock %}

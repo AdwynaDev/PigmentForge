@@ -97,10 +97,9 @@
                         {% trans "My arsenal" %}
                     </div>
 
-                    <span class="nav-disabled">
+                    <a href="{% url 'catalog:index' %}#main-content"{% if request.resolver_match.namespace == 'catalog' %} aria-current="location"{% endif %}>
                         {% trans "Paint catalogue" %}
-                        <small>{% trans "Coming soon" %}</small>
-                    </span>
+                    </a>
 
                     <span class="nav-disabled">
                         {% trans "Inventory" %}

@@ -1,0 +1,228 @@
+[
+  {
+    "brand": "Green Stuff World",
+    "range": "Maxx Formula",
+    "name": "Black Stallion",
+    "reference": "1779",
+    "volume_ml": 17,
+    "kind": "acrylic",
+    "url": "https://www.greenstuffworld.com/en/acrylic-paints/1072-acrylic-color-black-stallion.html",
+    "preview": "#212327",
+    "families": [
+      "Black"
+    ]
+  },
+  {
+    "brand": "Green Stuff World",
+    "range": "Maxx Formula",
+    "name": "Ember Orange",
+    "reference": "1785",
+    "volume_ml": 17,
+    "kind": "acrylic",
+    "url": "https://www.greenstuffworld.com/en/acrylic-paints/1030-acrylic-color-ember-orange.html",
+    "preview": "#EE632D",
+    "families": [
+      "Orange"
+    ]
+  },
+  {
+    "brand": "Green Stuff World",
+    "range": "Maxx Formula",
+    "name": "Kraken Green",
+    "reference": "1796",
+    "volume_ml": 17,
+    "kind": "acrylic",
+    "url": "https://www.greenstuffworld.com/en/acrylic-paints/1043-acrylic-color-kraken-green.html",
+    "preview": "#15736B",
+    "families": [
+      "Green"
+    ]
+  },
+  {
+    "brand": "Green Stuff World",
+    "range": "Maxx Formula",
+    "name": "Forest Green",
+    "reference": "1797",
+    "volume_ml": 17,
+    "kind": "acrylic",
+    "url": "https://www.greenstuffworld.com/en/acrylic-paints/1044-acrylic-color-forest-green.html",
+    "preview": "#355639",
+    "families": [
+      "Green"
+    ]
+  },
+  {
+    "brand": "Green Stuff World",
+    "range": "Maxx Formula",
+    "name": "Hunter Green",
+    "reference": "1798",
+    "volume_ml": 17,
+    "kind": "acrylic",
+    "url": "https://www.greenstuffworld.com/en/acrylic-paints/1045-acrylic-color-hunter-green.html",
+    "preview": "#234839",
+    "families": [
+      "Green"
+    ]
+  },
+  {
+    "brand": "Green Stuff World",
+    "range": "Maxx Formula",
+    "name": "Lollipop Magenta",
+    "reference": "1839",
+    "volume_ml": 17,
+    "kind": "acrylic",
+    "url": "https://www.greenstuffworld.com/en/acrylic-paints/1034-acrylic-color-lollipop-magenta.html",
+    "preview": "#D43179",
+    "families": [
+      "Pink"
+    ]
+  },
+  {
+    "brand": "Green Stuff World",
+    "range": "Maxx Formula",
+    "name": "Imperium Blue",
+    "reference": "1846",
+    "volume_ml": 17,
+    "kind": "acrylic",
+    "url": "https://www.greenstuffworld.com/en/acrylic-paints/1038-acrylic-color-imperium-blue.html",
+    "preview": "#244A8C",
+    "families": [
+      "Blue"
+    ]
+  },
+  {
+    "brand": "Green Stuff World",
+    "range": "Metallic Acrylic Paint",
+    "name": "Gunmetal Grey",
+    "reference": "1860",
+    "volume_ml": 17,
+    "kind": "metallic",
+    "url": "https://www.greenstuffworld.com/en/metallic-acrylic-paints/913-metallic-paint-gunmetal-grey.html",
+    "preview": "#686F75",
+    "families": [
+      "Grey",
+      "Metallic"
+    ]
+  },
+  {
+    "brand": "Green Stuff World",
+    "range": "Metallic Acrylic Paint",
+    "name": "Quicksilver",
+    "reference": "1861",
+    "volume_ml": 17,
+    "kind": "metallic",
+    "url": "https://www.greenstuffworld.com/en/metallic-acrylic-paints/912-metallic-paint-quicksilver.html",
+    "preview": "#C8CED0",
+    "families": [
+      "Grey",
+      "Metallic"
+    ]
+  },
+  {
+    "brand": "Green Stuff World",
+    "range": "Metallic Acrylic Paint",
+    "name": "Anthrax Metal",
+    "reference": "1862",
+    "volume_ml": 17,
+    "kind": "metallic",
+    "url": "https://www.greenstuffworld.com/en/metallic-acrylic-paints/911-metallic-paint-anthrax-metal.html",
+    "preview": "#363A42",
+    "families": [
+      "Black",
+      "Metallic"
+    ]
+  },
+  {
+    "brand": "Green Stuff World",
+    "range": "Metallic Acrylic Paint",
+    "name": "Dark Elder Bronze",
+    "reference": "1866",
+    "volume_ml": 17,
+    "kind": "metallic",
+    "url": "https://www.greenstuffworld.com/en/metallic-acrylic-paints/909-metallic-paint-dark-elder-bronze.html",
+    "preview": "#815943",
+    "families": [
+      "Brown",
+      "Metallic"
+    ]
+  },
+  {
+    "brand": "Green Stuff World",
+    "range": "Metallic Acrylic Paint",
+    "name": "Shiny Gold",
+    "reference": "1869",
+    "volume_ml": 17,
+    "kind": "metallic",
+    "url": "https://www.greenstuffworld.com/en/metallic-acrylic-paints/923-metallic-paint-shiny-gold.html",
+    "preview": "#E2B347",
+    "families": [
+      "Yellow",
+      "Metallic"
+    ]
+  },
+  {
+    "brand": "AK-Interactive",
+    "range": "3GEN Acrylics",
+    "name": "White – Intense",
+    "reference": "AK11001",
+    "volume_ml": 18,
+    "kind": "acrylic",
+    "url": "https://ak-interactive.com/product/white-intense/",
+    "preview": "#F8F9F6",
+    "families": [
+      "White"
+    ]
+  },
+  {
+    "brand": "AK-Interactive",
+    "range": "3GEN Acrylics",
+    "name": "Ivory – Standard",
+    "reference": "AK11004",
+    "volume_ml": 18,
+    "kind": "acrylic",
+    "url": "https://ak-interactive.com/product/ivory-standard/",
+    "preview": "#F1E6CA",
+    "families": [
+      "Beige"
+    ]
+  },
+  {
+    "brand": "AK-Interactive",
+    "range": "3GEN Acrylics",
+    "name": "Graphite – Standard",
+    "reference": "AK11019",
+    "volume_ml": 18,
+    "kind": "acrylic",
+    "url": "https://ak-interactive.com/product/graphite-standard/",
+    "preview": "#46464C",
+    "families": [
+      "Grey"
+    ]
+  },
+  {
+    "brand": "AK-Interactive",
+    "range": "3GEN Acrylics",
+    "name": "Ash Grey – Standard",
+    "reference": "AK11024",
+    "volume_ml": 18,
+    "kind": "acrylic",
+    "url": "https://ak-interactive.com/product/ash-grey-standard/",
+    "preview": "#9C9C97",
+    "families": [
+      "Grey"
+    ]
+  },
+  {
+    "brand": "AK-Interactive",
+    "range": "3GEN Acrylics",
+    "name": "Black – Intense",
+    "reference": "AK11029",
+    "volume_ml": 18,
+    "kind": "acrylic",
+    "url": "https://ak-interactive.com/product/black-intense/",
+    "preview": "#121315",
+    "families": [
+      "Black"
+    ]
+  }
+]

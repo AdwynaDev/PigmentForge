@@ -1,0 +1,182 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PigmentForge\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "A category cannot be its own ancestor."
+msgstr "Une catégorie ne peut pas être son propre ancêtre."
+
+msgid "A filter is no longer available. Clear the filters or choose another value."
+msgstr ""
+"Un filtre n’est plus disponible. Réinitialisez les filtres ou choisissez une autre valeur."
+
+msgid "Apply filters"
+msgstr "Appliquer les filtres"
+
+msgid "Approximate screen colour. Test the paint on a sample first."
+msgstr "Teinte indicative à l’écran. Vérifiez le rendu sur un échantillon."
+
+msgid "Archived"
+msgstr "Archivé"
+
+msgid "Back to results"
+msgstr "Retour aux résultats"
+
+msgid "Barcode"
+msgstr "Code-barres"
+
+msgid "Brand"
+msgstr "Marque"
+
+msgid "Brand (A to Z)"
+msgstr "Marque (A à Z)"
+
+msgid "Brand (Z to A)"
+msgstr "Marque (Z à A)"
+
+msgid "Brands"
+msgstr "Marques"
+
+msgid "Catalogue pages"
+msgstr "Pages du catalogue"
+
+msgid "Categories"
+msgstr "Catégories"
+
+msgid "Category path"
+msgstr "Chemin de la catégorie"
+
+msgid "Check the last digit of the barcode."
+msgstr "Vérifiez le dernier chiffre du code-barres."
+
+msgid "Choose a range from the selected brand."
+msgstr "Choisissez une gamme de la marque sélectionnée."
+
+msgid ""
+"Choose one or more options in each group. Selecting a category includes its subcategories."
+msgstr ""
+"Vous pouvez cocher plusieurs options par groupe. Une catégorie inclut ses sous-catégories."
+
+msgid "Colour families"
+msgstr "Familles de couleurs"
+
+msgid "Display"
+msgstr "Affichage"
+
+msgid "Draft"
+msgstr "Brouillon"
+
+msgid "Enter a name."
+msgstr "Indiquez un nom."
+
+msgid "Enter an EAN-8, EAN-13 or UPC-A code."
+msgstr "Saisissez un code EAN-8, EAN-13 ou UPC-A."
+
+msgid "Enter the source of this product."
+msgstr "Indiquez la source de cette fiche."
+
+msgid "Filter by brand, range, category or colour"
+msgstr "Filtrer par marque, gamme, catégorie ou couleur"
+
+msgid "Find a paint by name, brand or reference."
+msgstr "Trouvez une peinture par nom, marque ou référence."
+
+msgid "Grid"
+msgstr "Grille"
+
+msgid "Highest price first"
+msgstr "Prix décroissant"
+
+msgid "Indicative price"
+msgstr "Prix indicatif"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "Lowest price first"
+msgstr "Prix croissant"
+
+msgid "Manufacturer reference"
+msgstr "Référence fabricant"
+
+msgid "Name (A to Z)"
+msgstr "Nom (A à Z)"
+
+msgid "Name (Z to A)"
+msgstr "Nom (Z à A)"
+
+msgid "Name, brand, range or reference"
+msgstr "Nom, marque, gamme ou référence"
+
+msgid "No colour preview"
+msgstr "Aperçu indisponible"
+
+msgid "No paints have been published yet."
+msgstr "Aucune peinture publiée pour le moment."
+
+msgid "No paints match your search."
+msgstr "Aucune peinture ne correspond à votre recherche."
+
+#, python-format
+msgid "Page %(page)s of %(pages)s"
+msgstr "Page %(page)s sur %(pages)s"
+
+msgid "Per page"
+msgstr "Par page"
+
+msgid "Published"
+msgstr "Publié"
+
+msgid "Range"
+msgstr "Gamme"
+
+msgid "Ranges"
+msgstr "Gammes"
+
+msgid "Reference (ascending)"
+msgstr "Référence croissante"
+
+msgid "Reference (descending)"
+msgstr "Référence décroissante"
+
+msgid "Reset"
+msgstr "Réinitialiser"
+
+msgid "Search for up to 12 words at a time."
+msgstr "Limitez la recherche à 12 mots."
+
+msgid "Show all paints"
+msgstr "Voir toutes les peintures"
+
+#, python-format
+msgid "Showing %(first)s–%(last)s of %(total)s"
+msgstr "Résultats %(first)s–%(last)s sur %(total)s"
+
+msgid "Sort by"
+msgstr "Trier par"
+
+msgid "Source"
+msgstr "Source"
+
+msgid "Swatches are illustrative."
+msgstr "Les teintes affichées sont indicatives."
+
+msgid "This range is already in use by another brand."
+msgstr "Des peintures d’une autre marque utilisent déjà cette gamme."
+
+msgid "Unclassified"
+msgstr "Non classée"
+
+msgid "Unknown"
+msgstr "Inconnu"
+
+msgid "Use the format #RRGGBB."
+msgstr "Utilisez le format #RRGGBB."
+
+msgid "Volume"
+msgstr "Contenance"

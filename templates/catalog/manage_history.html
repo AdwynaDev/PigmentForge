@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Change history" %} — {% trans "Manage catalogue" %} — PigmentForge{% endblock %}
+
+{% block content %}
+{% include "catalog/manage_nav.html" with history_page=True %}
+<h1>{% trans "Change history" %}</h1>
+<p>{% trans "Changes to brands, ranges and categories in the shared catalogue." %}</p>
+{% if page_obj.paginator.count %}
+    <form method="get" action="{% url 'catalog:manage_history' %}#results">
+        {% include "catalog/manage_size.html" %}
+        <button type="submit">{% trans "Apply" %}</button>
+    </form>
+    <p id="results" role="status" tabindex="-1">
+        {% blocktrans with first=page_obj.start_index last=page_obj.end_index total=page_obj.paginator.count %}Showing {{ first }}–{{ last }} of {{ total }}{% endblocktrans %}
+    </p>
+    {% for event in page_obj %}
+        <article class="dashboard-panel">
+            <h2>{{ event.get_kind_display }} #{{ event.object_id|stringformat:"s" }} · {{ event.get_action_display }}</h2>
+            <p><time datetime="{{ event.created_at|date:'c' }}">{{ event.created_at|date:request.forge_datetime }}</time></p>
+            <div class="dashboard-grid">
+                {% if event.before %}
+                    <section>
+                        <h3>{% trans "Before" %}</h3>
+                        {% include "catalog/manage_snapshot.html" with data=event.before only %}
+                    </section>
+                {% endif %}
+                {% if event.after %}
+                    <section>
+                        <h3>{% trans "After" %}</h3>
+                        {% include "catalog/manage_snapshot.html" with data=event.after only %}
+                    </section>
+                {% endif %}
+            </div>
+            {% if event.before and not event.after or event.replacement_name %}
+                <dl class="account-details">
+                    <dt>{% trans "Replacement category" %}</dt><dd>{{ event.replacement_name|default:"—" }}</dd>
+                    <dt>{% trans "Paints moved" %}</dt><dd>{{ event.paints_moved }}</dd>
+                    <dt>{% trans "Subcategories moved" %}</dt><dd>{{ event.children_moved }}</dd>
+                </dl>
+            {% endif %}
+        </article>
+    {% endfor %}
+    {% include "catalog/manage_pager.html" %}
+{% else %}
+    <p role="status">{% trans "No changes have been recorded yet." %}</p>
+{% endif %}
+{% endblock %}

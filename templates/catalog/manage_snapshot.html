@@ -1,0 +1,18 @@
+{% load i18n %}
+<dl class="account-details">
+    <dt>{% trans "Name" %}</dt><dd>{{ data.name }}</dd>
+    {% if "name_fr" in data %}
+        <dt>{% trans "French name" %}</dt><dd lang="fr">{{ data.name_fr|default:"—" }}</dd>
+    {% endif %}
+    {% if "brand" in data %}
+        <dt>{% trans "Brand" %}</dt><dd>{{ data.brand }}</dd>
+    {% endif %}
+    {% if "parent" in data %}
+        <dt>{% trans "Parent category" %}</dt>
+        <dd>{% if data.parent %}{{ data.parent }}{% else %}{% trans "Top level" %}{% endif %}</dd>
+    {% endif %}
+    {% if "is_archived" in data %}
+        <dt>{% trans "Status" %}</dt>
+        <dd>{% if data.is_archived %}{% trans "Archived" %}{% else %}{% trans "Active" %}{% endif %}</dd>
+    {% endif %}
+</dl>

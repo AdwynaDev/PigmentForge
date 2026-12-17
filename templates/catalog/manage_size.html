@@ -1,0 +1,7 @@
+{% load i18n %}
+<label for="id_page_size">{% trans "Per page" %}</label>
+<select name="size" id="id_page_size">
+    <option value="25"{% if page_obj.paginator.per_page == 25 %} selected{% endif %}>25</option>
+    <option value="50"{% if page_obj.paginator.per_page == 50 %} selected{% endif %}>50</option>
+    <option value="100"{% if page_obj.paginator.per_page == 100 %} selected{% endif %}>100</option>
+</select>

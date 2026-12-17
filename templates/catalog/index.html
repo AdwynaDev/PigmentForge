@@ -10,6 +10,9 @@
     {% if can_review %}
         · <a href="{% url 'catalog:moderation_queue' %}#main-content">{% trans "Review queue" %}</a>
     {% endif %}
+    {% if can_manage %}
+        · <a href="{% url 'catalog:manage' %}#main-content">{% trans "Manage catalogue" %}</a>
+    {% endif %}
 </nav>
 {% if problem %}<p role="alert" class="errorlist">{{ problem }}</p>{% endif %}
 <form role="search" class="dashboard-panel" method="get" action="{% url 'catalog:index' %}#results">

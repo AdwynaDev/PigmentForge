@@ -1,0 +1,12 @@
+{% load i18n %}
+{% if action == "delete" %}
+    {% trans "Delete category" %}
+{% elif action == "archive" %}
+    {% if kind == "brand" %}{% trans "Archive brand" %}{% else %}{% trans "Archive range" %}{% endif %}
+{% elif action == "restore" %}
+    {% if kind == "brand" %}{% trans "Restore brand" %}{% else %}{% trans "Restore range" %}{% endif %}
+{% elif item %}
+    {% if kind == "brand" %}{% trans "Edit brand" %}{% elif kind == "range" %}{% trans "Edit range" %}{% else %}{% trans "Edit category" %}{% endif %}
+{% else %}
+    {% if kind == "brand" %}{% trans "Add a brand" %}{% elif kind == "range" %}{% trans "Add a range" %}{% else %}{% trans "Add a category" %}{% endif %}
+{% endif %}

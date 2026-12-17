@@ -3,10 +3,10 @@
 from django import forms
 from django.db.models import F, Q, Value
 from django.db.models.functions import Lower, NullIf
+from django.http import QueryDict
 from django.utils.translation import gettext_lazy as _
 
 from .models import Brand, Category, ColourFamily, PaintRange
-
 
 PAGE_SIZES = (25, 50, 100)
 SORTS = (
@@ -16,6 +16,15 @@ SORTS = (
     ("price", _("Lowest price first")), ("-price", _("Highest price first")),
 )
 VIEWS = (("grid", _("Grid")), ("list", _("List")))
+
+
+def page_params(**values):
+    """Build a QueryDict with just the fields allowed in this list's page links."""
+    params = QueryDict(mutable=True)
+    for name, value in values.items():
+        if value is not None:
+            params[name] = str(value)
+    return params
 
 
 def browse_params(request):

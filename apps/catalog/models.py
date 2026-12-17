@@ -1,6 +1,7 @@
 """Shared paint records and separate, owner-scoped references."""
 
 import uuid
+from typing import ClassVar
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
@@ -19,7 +20,7 @@ class NamedRecord(models.Model):
 
     class Meta:
         abstract = True
-        constraints = [
+        constraints: ClassVar = [
             models.CheckConstraint(
                 condition=Q(name__regex=r"\S"), name="catalog_%(class)s_has_name"
             ),
@@ -118,7 +119,7 @@ class Category(LocalisedRecord):
 
 class ColourFamily(LocalisedRecord):
     class Meta:
-        ordering = ["name", "pk"]
+        ordering: ClassVar = ["name", "pk"]
         constraints = NamedRecord.Meta.constraints + [
             models.UniqueConstraint(Lower(Trim("name")), name="catalog_family_name_ci"),
         ]
@@ -168,7 +169,7 @@ class Paint(NamedRecord):
     objects = PaintQuerySet.as_manager()
 
     class Meta:
-        indexes = [
+        indexes: ClassVar = [
             models.Index("status", Lower("name"), "id", name="catalog_status_name_id"),
         ]
         constraints = NamedRecord.Meta.constraints + [
@@ -336,5 +337,53 @@ class ContributionEvent(models.Model):
                 condition=Q(kind__in=["submitted", "approved", "linked"])
                 | Q(kind__in=["changes", "rejected"], message__regex=r"\S"),
                 name="catalog_event_decision",
+            ),
+        )
+
+
+class CatalogChange(models.Model):
+    """Successful changes to shared catalogue metadata, never to private references."""
+
+    class Kind(models.TextChoices):
+        BRAND = "brand", _("Brand")
+        RANGE = "range", _("Range")
+        CATEGORY = "category", _("Category")
+
+    class Action(models.TextChoices):
+        CREATE = "create", _("Created")
+        UPDATE = "update", _("Updated")
+        ARCHIVE = "archive", _("Archived")
+        RESTORE = "restore", _("Restored")
+        DELETE = "delete", _("Deleted")
+
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    kind = models.CharField(max_length=8, choices=Kind.choices)
+    # Store a stable reference even after the category is deleted.
+    object_id = models.PositiveBigIntegerField()
+    action = models.CharField(max_length=8, choices=Action.choices)
+    before = models.JSONField(default=dict, blank=True)
+    after = models.JSONField(default=dict, blank=True)
+    replacement_name = models.CharField(max_length=150, blank=True)
+    paints_moved = models.PositiveIntegerField(default=0)
+    children_moved = models.PositiveIntegerField(default=0)
+    reassignment = models.JSONField(default=dict, blank=True)
+
+    class Meta:
+        default_permissions = ()
+        permissions = (("manage_catalog", "Can manage shared brands, ranges and categories"),)
+        ordering = ("-pk",)
+        indexes = (
+            models.Index(fields=["kind", "object_id", "-id"], name="catalog_change_target"),
+        )
+        constraints = (
+            models.CheckConstraint(
+                condition=(
+                    Q(kind="category", action__in=["create", "update", "delete"])
+                    | Q(kind__in=["brand", "range"], action__in=["create", "update", "archive", "restore"])
+                ),
+                name="catalog_change_action",
             ),
         )

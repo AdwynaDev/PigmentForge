@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% include "catalog/manage_heading.html" %} — PigmentForge{% endblock %}
+
+{% block content %}
+{% include "catalog/manage_nav.html" %}
+<h1>{% include "catalog/manage_heading.html" %}{% if item %} · {{ item.name }}{% endif %}</h1>
+{% if kind == "brand" %}
+    <p>{% trans "Enter a unique brand name." %}</p>
+{% elif kind == "range" %}
+    <p>{% trans "Choose a brand and enter a range name unique to that brand." %}</p>
+    {% if item %}<p>{% trans "A range with linked paints must keep its current brand." %}</p>{% endif %}
+{% else %}
+    <p>{% trans "Enter a name and an optional French translation. Leave the parent blank for a top-level category." %}</p>
+    {% if item %}<p>{% trans "Moving this category also moves its subcategories. Choose a parent outside this branch." %}</p>{% endif %}
+{% endif %}
+<form method="post" class="dashboard-panel">
+    {% csrf_token %}
+    {% if form.errors %}<p role="alert">{% trans "Check the highlighted fields before saving." %}</p>{% endif %}
+    {{ form.as_div }}
+    {% if reload_required and item %}
+        <a href="{% url 'catalog:manage_edit' kind item.pk %}#main-content">{% trans "Reload the current entry" %}</a>
+    {% else %}
+        <button type="submit">{% trans "Save" %}</button>
+    {% endif %}
+    <a href="{% url 'catalog:manage' %}?kind={{ kind }}#main-content">{% trans "Cancel" %}</a>
+</form>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% load i18n %}
+<dl class="account-details">
+    {% if kind == "category" %}
+        <dt>{% trans "Name" %}</dt><dd>{{ item.name }}</dd>
+        {% if item.name_fr %}<dt>{% trans "French name" %}</dt><dd lang="fr">{{ item.name_fr }}</dd>{% endif %}
+        <dt>{% trans "Direct subcategories" %}</dt><dd>{{ item.child_count }}</dd>
+    {% else %}
+        {% if kind == "brand" %}
+            <dt>{% trans "Ranges" %}</dt><dd>{{ item.range_count }}</dd>
+        {% else %}
+            <dt>{% trans "Brand" %}</dt><dd>{{ item.brand.name }}</dd>
+        {% endif %}
+        <dt>{% trans "Status" %}</dt>
+        <dd>
+            {% if item.is_archived %}{% trans "Archived" %}{% else %}{% trans "Active" %}{% endif %}
+            {% if kind == "range" and item.brand.is_archived %}
+                · <strong>{% trans "Brand archived" %}</strong>
+            {% endif %}
+        </dd>
+    {% endif %}
+    <dt>{% trans "Linked paints" %}</dt><dd>{{ item.paint_count }}</dd>
+</dl>

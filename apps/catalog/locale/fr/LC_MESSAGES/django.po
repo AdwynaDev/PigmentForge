@@ -453,3 +453,222 @@ msgstr "Votre proposition est en attente de validation. Vous pouvez toujours con
 
 msgid "Your submission was declined. Your paint remains private."
 msgstr "Votre proposition a été refusée. Votre peinture reste privée."
+
+msgid "A range with linked paints cannot change brands."
+msgstr "Vous ne pouvez pas changer la marque d’une gamme tant que des peintures lui sont rattachées."
+
+msgid "A range with linked paints must keep its current brand."
+msgstr "Une gamme à laquelle des peintures sont rattachées doit conserver sa marque actuelle."
+
+msgid "Active"
+msgstr "Actif"
+
+msgid "Add a brand"
+msgstr "Ajouter une marque"
+
+msgid "Add a category"
+msgstr "Ajouter une catégorie"
+
+msgid "Add a range"
+msgstr "Ajouter une gamme"
+
+msgid "After"
+msgstr "Après"
+
+msgid "All directly linked paints and immediate subcategories move together. This includes drafts and archived paints. Deeper subcategories keep their parents."
+msgstr "Toutes les peintures et sous-catégories directement rattachées seront déplacées ensemble, y compris les brouillons et les peintures archivées. Les sous-catégories des niveaux suivants conserveront leur catégorie parente."
+
+msgid "Archive"
+msgstr "Archiver"
+
+msgid "Archive brand"
+msgstr "Archiver la marque"
+
+msgid "Archive range"
+msgstr "Archiver la gamme"
+
+msgid "Archiving hides the linked paints from the shared catalogue. All records and links are preserved. You can restore this entry later."
+msgstr "L’archivage masque les peintures associées dans le catalogue commun. Toutes les fiches et leurs liens sont conservés. Vous pourrez rétablir cet élément par la suite."
+
+msgid "Before"
+msgstr "Avant"
+
+msgid "Brand archived"
+msgstr "Marque archivée"
+
+msgid "Cannot save this change. Check for duplicate names or linked records."
+msgstr "Enregistrement impossible. Vérifiez les noms en double et les fiches liées."
+
+msgid "Catalogue management"
+msgstr "Gestion du catalogue"
+
+msgid "Catalogue updated."
+msgstr "Catalogue mis à jour."
+
+msgid "Change history"
+msgstr "Historique des modifications"
+
+msgid "Changes to brands, ranges and categories in the shared catalogue."
+msgstr "Modifications des marques, des gammes et des catégories du catalogue commun."
+
+msgid "Choose a brand and enter a range name unique to that brand."
+msgstr "Choisissez une marque et saisissez un nom de gamme unique pour cette marque."
+
+msgid "Choose a category outside this branch of the tree."
+msgstr "Choisissez une catégorie en dehors de cette branche de l’arborescence."
+
+msgid "Choose a destination"
+msgstr "Choisir une destination"
+
+msgid "Choose a destination before deleting a category that is still in use."
+msgstr "Sélectionnez une destination avant de supprimer une catégorie encore utilisée."
+
+msgid "Choose a replacement outside this branch of the category tree."
+msgstr "Choisissez une catégorie de remplacement en dehors de cette branche de l’arborescence."
+
+msgid "Choose an active brand."
+msgstr "Choisissez une marque active."
+
+msgid "Create a category outside this branch first."
+msgstr "Créez d’abord une catégorie en dehors de cette branche."
+
+msgid "Created"
+msgstr "Création"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "Delete category"
+msgstr "Supprimer la catégorie"
+
+msgid "Deleted"
+msgstr "Suppression"
+
+msgid "Deleting this category is permanent."
+msgstr "La suppression de cette catégorie est définitive."
+
+msgid "Direct subcategories"
+msgstr "Sous-catégories directes"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Edit brand"
+msgstr "Modifier la marque"
+
+msgid "Edit category"
+msgstr "Modifier la catégorie"
+
+msgid "Edit range"
+msgstr "Modifier la gamme"
+
+msgid "Enter a name and an optional French translation. Leave the parent blank for a top-level category."
+msgstr "Saisissez un nom et, si vous le souhaitez, une traduction française. Pour une catégorie de premier niveau, laissez la catégorie parente vide."
+
+msgid "Enter a unique brand name."
+msgstr "Saisissez un nom de marque unique."
+
+msgid "French name"
+msgstr "Nom français"
+
+msgid "I confirm this change."
+msgstr "Je confirme cette opération."
+
+msgid "Linked paints"
+msgstr "Peintures rattachées"
+
+msgid "Manage catalogue"
+msgstr "Gérer le catalogue"
+
+msgid "Moving this category also moves its subcategories. Choose a parent outside this branch."
+msgstr "Déplacer cette catégorie déplace aussi ses sous-catégories. Choisissez une catégorie parente en dehors de cette branche."
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "No changes have been recorded yet."
+msgstr "Aucune modification enregistrée pour le moment."
+
+msgid "No entries match your search."
+msgstr "Aucun élément ne correspond à votre recherche."
+
+msgid "No entries yet."
+msgstr "Aucun élément pour le moment."
+
+msgid "Paint counts include drafts and archived paints."
+msgstr "Le nombre de peintures inclut les brouillons et les peintures archivées."
+
+msgid "Paints moved"
+msgstr "Peintures déplacées"
+
+msgid "Parent category"
+msgstr "Catégorie parente"
+
+msgid "Published paints reappear once the brand and range are active. Drafts and archived paints stay hidden."
+msgstr "Les peintures publiées redeviennent visibles lorsque la marque et la gamme sont actives. Les brouillons et les peintures archivées restent masqués."
+
+msgid "Reload the current entry"
+msgstr "Recharger la fiche actuelle"
+
+msgid "Replacement category"
+msgstr "Catégorie de remplacement"
+
+msgid "Restore"
+msgstr "Rétablir"
+
+msgid "Restore brand"
+msgstr "Rétablir la marque"
+
+msgid "Restore range"
+msgstr "Rétablir la gamme"
+
+msgid "Restored"
+msgstr "Rétablissement"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Search brands"
+msgstr "Rechercher une marque"
+
+msgid "Search categories"
+msgstr "Rechercher une catégorie"
+
+msgid "Search ranges"
+msgstr "Rechercher une gamme"
+
+msgid "Status"
+msgstr "Statut"
+
+msgid "Subcategories moved"
+msgstr "Sous-catégories déplacées"
+
+msgid "The category contents changed. Reload the page before continuing."
+msgstr "Le contenu de la catégorie a changé. Rechargez la page avant de continuer."
+
+msgid "The selected category no longer exists."
+msgstr "La catégorie choisie n’existe plus."
+
+msgid "The status has already changed. Reload the page."
+msgstr "Le statut a déjà changé. Rechargez la page."
+
+msgid "This brand is archived. Restoring the range leaves its paints hidden until the brand is restored."
+msgstr "Cette marque est archivée. Même après le rétablissement de la gamme, ses peintures resteront masquées jusqu’au rétablissement de la marque."
+
+msgid "This category is empty. No replacement is needed."
+msgstr "Cette catégorie est vide. Aucun remplacement n’est nécessaire."
+
+msgid "This entry has changed. Reload the page before continuing."
+msgstr "Cette fiche a changé. Rechargez la page avant de continuer."
+
+msgid "This name is already in use, including archived records."
+msgstr "Ce nom existe déjà. Vérifiez aussi les éléments archivés."
+
+msgid "Top level"
+msgstr "Premier niveau"
+
+msgid "Two categories at the same level cannot have the same name."
+msgstr "Deux catégories ayant la même catégorie parente ne peuvent pas porter le même nom."
+
+msgid "Updated"
+msgstr "Modification"

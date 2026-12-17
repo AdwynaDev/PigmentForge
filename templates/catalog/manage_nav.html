@@ -1,0 +1,12 @@
+{% load i18n %}
+<nav aria-label="{% trans 'Catalogue management' %}">
+    <a href="{% url 'catalog:index' %}#main-content">{% trans "Paint catalogue" %}</a>
+    · <a href="{% url 'catalog:manage' %}?kind=brand#main-content"{% if kind == "brand" %} aria-current="location"{% endif %}>{% trans "Brands" %}</a>
+    · <a href="{% url 'catalog:manage' %}?kind=range#main-content"{% if kind == "range" %} aria-current="location"{% endif %}>{% trans "Ranges" %}</a>
+    · <a href="{% url 'catalog:manage' %}?kind=category#main-content"{% if kind == "category" %} aria-current="location"{% endif %}>{% trans "Categories" %}</a>
+    · <a href="{% url 'catalog:manage_history' %}#main-content"{% if history_page %} aria-current="page"{% endif %}>{% trans "Change history" %}</a>
+</nav>
+{% for message in messages %}
+    <p role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}">{{ message }}</p>
+{% endfor %}
+{% if problem %}<p role="alert" class="errorlist">{{ problem }}</p>{% endif %}

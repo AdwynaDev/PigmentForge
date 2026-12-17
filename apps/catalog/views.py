@@ -4,6 +4,7 @@ from django.shortcuts import get_object_or_404, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
+from .access import can_manage
 from .browse import CatalogueFilters, CategoryTree, browse_params
 from .contributions import can_review, own_paints
 from .models import Paint
@@ -27,6 +28,7 @@ def index(request):
     params["page"] = str(page.number)
     return catalogue_page(request, "catalog/index.html", {
         "can_review": can_review(request),
+        "can_manage": can_manage(request),
         "unread_count": own_paints(request.user).filter(
             last_notice__user=request.user, last_notice__read_at__isnull=True,
         ).count(),

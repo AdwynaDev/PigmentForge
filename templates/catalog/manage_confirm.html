@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% include "catalog/manage_heading.html" %} — PigmentForge{% endblock %}
+
+{% block content %}
+{% include "catalog/manage_nav.html" %}
+<h1>{% include "catalog/manage_heading.html" %}</h1>
+<section class="dashboard-panel">
+    <h2>{% if kind == "category" %}{{ item.path_label|default:item.name }}{% else %}{{ item.name }}{% endif %}</h2>
+    {% include "catalog/manage_counts.html" %}
+    {% if action == "delete" %}
+        <p><strong>{% trans "Deleting this category is permanent." %}</strong></p>
+        {% if item.paint_count or item.child_count %}
+            <p>{% trans "Choose a replacement outside this branch of the category tree." %}</p>
+            <p>{% trans "All directly linked paints and immediate subcategories move together. This includes drafts and archived paints. Deeper subcategories keep their parents." %}</p>
+        {% else %}
+            <p>{% trans "This category is empty. No replacement is needed." %}</p>
+        {% endif %}
+    {% elif action == "archive" %}
+        <p>{% trans "Archiving hides the linked paints from the shared catalogue. All records and links are preserved. You can restore this entry later." %}</p>
+    {% elif kind == "range" and item.brand.is_archived %}
+        <p>{% trans "This brand is archived. Restoring the range leaves its paints hidden until the brand is restored." %}</p>
+    {% else %}
+        <p>{% trans "Published paints reappear once the brand and range are active. Drafts and archived paints stay hidden." %}</p>
+    {% endif %}
+</section>
+<form method="post" class="dashboard-panel">
+    {% csrf_token %}
+    {% if form.errors %}<p role="alert">{% trans "Check the highlighted fields." %}</p>{% endif %}
+    {{ form.as_div }}
+    {% if reload_required %}
+        <a href="{% url 'catalog:manage_state' kind item.pk action %}#main-content">{% trans "Reload the current entry" %}</a>
+    {% else %}
+        <button type="submit">{% include "catalog/manage_heading.html" %}</button>
+    {% endif %}
+    <a href="{% url 'catalog:manage' %}?kind={{ kind }}#main-content">{% trans "Cancel" %}</a>
+</form>
+{% endblock %}

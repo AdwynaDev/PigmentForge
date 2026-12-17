@@ -10,8 +10,8 @@ from django.utils.translation import gettext as _
 from apps.accounts.notification_models import Notification
 from apps.accounts.notifications import mark_notification_as_read
 from apps.accounts.reauthentication import has_valid_registered_session
-from apps.accounts.two_factor_session import has_verified_two_factor_session
 
+from .access import staff_has_permission
 from .models import Brand, Category, ContributionEvent, Paint, PaintRange, PrivatePaint
 
 Status = PrivatePaint.Status
@@ -36,17 +36,7 @@ class Conflict(Exception):
 
 
 def can_review(request, user=None):
-    user = request.user if user is None else user
-    return (
-        user.is_authenticated
-        and user.pk == request.user.pk
-        and user.is_active
-        and user.is_staff
-        and user.email_verified_at is not None
-        and user.has_perm(PERMISSION)
-        and has_valid_registered_session(request)
-        and has_verified_two_factor_session(request)
-    )
+    return staff_has_permission(request, PERMISSION, user)
 
 
 def own_paints(user):

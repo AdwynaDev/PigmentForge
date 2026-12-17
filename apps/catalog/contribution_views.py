@@ -16,7 +16,7 @@ from django.views.decorators.http import (
 )
 
 from . import contributions as flow
-from .browse import CategoryTree, browse_params
+from .browse import CategoryTree, browse_params, page_params
 from .contribution_forms import (
     FeedbackForm,
     LinkForm,
@@ -46,7 +46,7 @@ def _list_page(request, items, *, reviewing=False):
         "moderation_queue" if reviewing else "private_list",
         {
             "page_obj": page,
-            "params": {"size": size},
+            "params": page_params(size=size),
             "can_review": flow.can_review(request),
         },
     )

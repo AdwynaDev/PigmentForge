@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Manage catalogue" %} — {% if kind == "brand" %}{% trans "Brands" %}{% elif kind == "range" %}{% trans "Ranges" %}{% else %}{% trans "Categories" %}{% endif %} — PigmentForge{% endblock %}
+
+{% block content %}
+{% include "catalog/manage_nav.html" %}
+<h1>{% trans "Manage catalogue" %} · {% if kind == "brand" %}{% trans "Brands" %}{% elif kind == "range" %}{% trans "Ranges" %}{% else %}{% trans "Categories" %}{% endif %}</h1>
+<p>
+    <a href="{% url 'catalog:manage_new' kind %}#main-content">
+        {% if kind == "brand" %}{% trans "Add a brand" %}{% elif kind == "range" %}{% trans "Add a range" %}{% else %}{% trans "Add a category" %}{% endif %}
+    </a>
+</p>
+<form role="search" class="dashboard-panel" method="get" action="{% url 'catalog:manage' %}#results">
+    <input type="hidden" name="kind" value="{{ kind }}">
+    <label for="id_search">
+        {% if kind == "brand" %}{% trans "Search brands" %}{% elif kind == "range" %}{% trans "Search ranges" %}{% else %}{% trans "Search categories" %}{% endif %}
+    </label>
+    <input type="search" id="id_search" name="q" value="{{ q }}">
+    {% include "catalog/manage_size.html" %}
+    <button type="submit">{% trans "Search" %}</button>
+    <a href="{% url 'catalog:manage' %}?kind={{ kind }}#main-content">{% trans "Reset" %}</a>
+</form>
+{% if page_obj.paginator.count %}
+    <p id="results" role="status" tabindex="-1">
+        {% blocktrans with first=page_obj.start_index last=page_obj.end_index total=page_obj.paginator.count %}Showing {{ first }}–{{ last }} of {{ total }}{% endblocktrans %}
+        · {% trans "Paint counts include drafts and archived paints." %}
+    </p>
+    <div class="dashboard-grid">
+        {% for item in page_obj %}
+            <article class="dashboard-card">
+                <h2 id="entry-{{ item.pk }}">{% if kind == "category" %}{{ item.path_label }}{% elif kind == "range" %}{{ item.brand.name }} · {{ item.name }}{% else %}{{ item.name }}{% endif %}</h2>
+                {% include "catalog/manage_counts.html" %}
+                <p>
+                    <a href="{% url 'catalog:manage_edit' kind item.pk %}#main-content" aria-describedby="entry-{{ item.pk }}">{% trans "Edit" %}</a>
+                    {% if kind == "category" %}
+                        · <a href="{% url 'catalog:manage_state' kind item.pk 'delete' %}#main-content" aria-describedby="entry-{{ item.pk }}">{% trans "Delete" %}</a>
+                    {% elif item.is_archived %}
+                        · <a href="{% url 'catalog:manage_state' kind item.pk 'restore' %}#main-content" aria-describedby="entry-{{ item.pk }}">{% trans "Restore" %}</a>
+                    {% else %}
+                        · <a href="{% url 'catalog:manage_state' kind item.pk 'archive' %}#main-content" aria-describedby="entry-{{ item.pk }}">{% trans "Archive" %}</a>
+                    {% endif %}
+                </p>
+            </article>
+        {% endfor %}
+    </div>
+    {% include "catalog/manage_pager.html" %}
+{% else %}
+    <p id="results" role="status" tabindex="-1">
+        {% if q %}{% trans "No entries match your search." %}{% else %}{% trans "No entries yet." %}{% endif %}
+    </p>
+{% endif %}
+{% endblock %}

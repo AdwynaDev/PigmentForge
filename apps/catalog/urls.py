@@ -1,11 +1,17 @@
 from django.urls import path
 
 from . import contribution_views as contributions
+from . import management_views as management
 from . import views
 
 app_name = "catalog"
 urlpatterns = [
     path("", views.index, name="index"),
+    path("manage/", management.manage, name="manage"),
+    path("manage/history/", management.history, name="manage_history"),
+    path("manage/<str:kind>/new/", management.edit, name="manage_new"),
+    path("manage/<str:kind>/<int:pk>/edit/", management.edit, name="manage_edit"),
+    path("manage/<str:kind>/<int:pk>/<str:action>/", management.change_state, name="manage_state"),
     path("private/", contributions.private_list, name="private_list"),
     path("private/new/", contributions.private_form, name="private_new"),
     path("private/<uuid:pk>/", contributions.private_detail, name="private_detail"),

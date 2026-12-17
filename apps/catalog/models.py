@@ -8,6 +8,7 @@ from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator, URLValidator
 from django.db import models, transaction
 from django.db.models import F, Q
+from django.db.models.fields.json import KT
 from django.db.models.functions import Lower, Trim
 from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
@@ -129,8 +130,28 @@ class PaintQuerySet(models.QuerySet):
     def published(self):
         return self.filter(
             Q(paint_range__isnull=True) | Q(paint_range__is_archived=False, paint_range__brand=F("brand")),
-            status=Paint.Status.PUBLISHED, brand__is_archived=False,
+            status=Paint.Status.PUBLISHED, brand__is_archived=False, retirement__isnull=True,
         )
+
+    def matching_or_merged(self, condition):
+        """Find the current entry by its own fields or those of a retired duplicate."""
+        labels = {"lookup_brand": F("brand__name"), "lookup_range": F("paint_range__name")}
+        retired = Paint.objects.alias(**labels).filter(condition).values("pk")
+        # Match either the current labels or the original ones after a brand/range
+        # rename. Only explicit merges supply aliases. The outer query stays lockable.
+        targets = (
+            PaintMerge.objects.alias(
+                name=KT("other_before__name"),
+                barcode=KT("other_before__barcode"),
+                reference=KT("other_before__reference"),
+                lookup_brand=KT("other_before__brand"),
+                lookup_range=KT("other_before__range"),
+            )
+            .filter(condition | Q(other_id__in=retired), other__status=Paint.Status.ARCHIVED)
+            .order_by()
+            .values("target_id")
+        )
+        return self.alias(**labels).filter(condition | Q(pk__in=targets))
 
     def with_details(self):
         return self.select_related("brand", "paint_range", "category").prefetch_related("families")
@@ -385,5 +406,34 @@ class CatalogChange(models.Model):
                     | Q(kind__in=["brand", "range"], action__in=["create", "update", "archive", "restore"])
                 ),
                 name="catalog_change_action",
+            ),
+        )
+
+
+class PaintMerge(models.Model):
+    """Keep the original decision even if the surviving paint is later merged again."""
+
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    keep = models.ForeignKey(Paint, on_delete=models.PROTECT, related_name="+")
+    other = models.OneToOneField(Paint, on_delete=models.PROTECT, related_name="retirement")
+    # Only this pointer follows later merges. The two snapshots are historical.
+    target = models.ForeignKey(Paint, on_delete=models.PROTECT, related_name="+")
+    keep_before = models.JSONField()
+    other_before = models.JSONField()
+    exact = models.BooleanField()
+    moved_links = models.PositiveIntegerField()
+    added_families = models.PositiveIntegerField()
+
+    class Meta:
+        default_permissions = ()
+        permissions = (("merge_paints", "Can merge duplicate catalogue paints"),)
+        ordering = ("-pk",)
+        constraints = (
+            models.CheckConstraint(
+                condition=~Q(keep=F("other")) & ~Q(target=F("other")),
+                name="catalog_merge_distinct",
             ),
         )

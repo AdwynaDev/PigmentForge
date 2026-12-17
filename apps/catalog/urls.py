@@ -1,12 +1,20 @@
 from django.urls import path
 
 from . import contribution_views as contributions
+from . import duplicate_views as duplicates
 from . import management_views as management
 from . import views
 
 app_name = "catalog"
 urlpatterns = [
     path("", views.index, name="index"),
+    path("duplicates/", duplicates.duplicates, name="duplicates"),
+    path("duplicates/history/", duplicates.history, name="duplicate_history"),
+    path(
+        "duplicates/<uuid:keep_id>/<uuid:other_id>/",
+        duplicates.preview,
+        name="duplicate_preview",
+    ),
     path("manage/", management.manage, name="manage"),
     path("manage/history/", management.history, name="manage_history"),
     path("manage/<str:kind>/new/", management.edit, name="manage_new"),

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Duplicate paints" %} — PigmentForge{% endblock %}
+
+{% block content %}
+{% include "catalog/duplicate_nav.html" with current="list" %}
+<h1>{% trans "Duplicate paints" %}</h1>
+<p>{% trans "Only published paints in active brands and ranges are compared." %}</p>
+{% if page_obj.paginator.count %}
+    <p>{% trans "Compare each pair before merging. Even an exact match can refer to different products." %}</p>
+    {% include "catalog/duplicate_size.html" %}
+    {% for pair in page_obj %}
+        <article class="dashboard-panel">
+            <h2>{% include "catalog/duplicate_match.html" with exact=pair.exact only %}</h2>
+            {% if pair.reasons %}<p>{{ pair.reasons|join:" · " }}</p>{% endif %}
+            <div class="dashboard-grid" id="pair-{{ forloop.counter }}">
+                {% include "catalog/duplicate_entry.html" with paint=pair.keep only %}
+                {% include "catalog/duplicate_entry.html" with paint=pair.other only %}
+            </div>
+            <p>
+                <a href="{% url 'catalog:duplicate_preview' pair.keep.pk pair.other.pk %}#main-content" aria-describedby="pair-{{ forloop.counter }}">{% trans "Compare paints" %}</a>
+            </p>
+        </article>
+    {% endfor %}
+    {% include "catalog/manage_pager.html" %}
+{% else %}
+    <p role="status">{% trans "No duplicate paints were found." %}</p>
+{% endif %}
+{% endblock %}

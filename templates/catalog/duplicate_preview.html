@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Compare paints" %} — PigmentForge{% endblock %}
+
+{% block content %}
+<h1>{% trans "Compare paints" %}</h1>
+{% if problem %}
+    <p role="alert" class="errorlist">{{ problem }}</p>
+    <p><a href="{% url 'catalog:duplicates' %}#main-content">{% trans "Back to duplicate paints" %}</a></p>
+{% else %}
+    {% include "catalog/duplicate_nav.html" %}
+    <section class="dashboard-panel">
+        <h2>{% include "catalog/duplicate_match.html" with exact=pair.exact only %}</h2>
+        {% if pair.reasons %}<p>{{ pair.reasons|join:" · " }}</p>{% endif %}
+        {% trans "Paint to keep" as keep_heading %}
+        {% trans "Paint to archive" as other_heading %}
+        <div class="dashboard-grid">
+            {% include "catalog/duplicate_entry.html" with paint=pair.keep heading=keep_heading comparing=True count=keep_count only %}
+            {% include "catalog/duplicate_entry.html" with paint=pair.other heading=other_heading comparing=True count=other_count only %}
+        </div>
+        <p>
+            <a href="{% url 'catalog:duplicate_preview' pair.other.pk pair.keep.pk %}#main-content">{% trans "Switch which paint to keep" %}</a>
+            · <a href="{% url 'catalog:duplicates' %}#main-content">{% trans "Cancel" %}</a>
+        </p>
+    </section>
+    <section class="dashboard-panel">
+        <h2>{% trans "Product details" %}</h2>
+        {% for row in rows %}
+            <h3 id="field-{{ forloop.counter }}">{{ row.label }}{% if row.different %} · <mark>{% trans "Different values" %}</mark>{% endif %}</h3>
+            <dl class="dashboard-grid" aria-labelledby="field-{{ forloop.counter }}">
+                <div>
+                    <dt>{{ keep_heading }}</dt>
+                    <dd>{% include "catalog/duplicate_value.html" with value=row.keep only %}</dd>
+                </div>
+                <div>
+                    <dt>{{ other_heading }}</dt>
+                    <dd>{% include "catalog/duplicate_value.html" with value=row.other only %}</dd>
+                </div>
+            </dl>
+        {% endfor %}
+    </section>
+    <section class="dashboard-panel">
+        <h2>{% trans "After the merge" %}</h2>
+        <p>{% trans "The chosen paint keeps all its values, including blank fields. Only the colour families are combined." %}</p>
+        <dl class="account-details">
+            <dt>{% trans "Colour families" %}</dt>
+            <dd>{% for family in family_union %}{% include "catalog/duplicate_value.html" with value=family only %}{% if not forloop.last %} · {% endif %}{% empty %}—{% endfor %}</dd>
+        </dl>
+        <p>{% trans "The other paint is archived. Its old URL and all linked private paints will point to the chosen paint. Existing histories are preserved." %}</p>
+        <form method="post" action="{% url 'catalog:duplicate_preview' pair.keep.pk pair.other.pk %}" class="dashboard-panel">
+            {% csrf_token %}
+            <dl class="account-details">
+                <dt>{{ keep_heading }}</dt>
+                <dd>
+                    <strong>{% include "catalog/duplicate_value.html" with value=pair.keep.name only %}</strong>
+                    · {% include "catalog/duplicate_value.html" with value=pair.keep.brand only %}
+                    {% if pair.keep.reference %} · {% include "catalog/duplicate_value.html" with value=pair.keep.reference only %}{% endif %}
+                    <br><code>{{ pair.keep.pk }}</code>
+                </dd>
+                <dt>{{ other_heading }}</dt>
+                <dd>
+                    {% include "catalog/duplicate_value.html" with value=pair.other.name only %}
+                    · {% include "catalog/duplicate_value.html" with value=pair.other.brand only %}
+                    {% if pair.other.reference %} · {% include "catalog/duplicate_value.html" with value=pair.other.reference only %}{% endif %}
+                    <br><code>{{ pair.other.pk }}</code>
+                </dd>
+                <dt>{% trans "Private links to move" %}</dt><dd>{{ other_count }}</dd>
+                <dt>{% trans "Earlier redirects to update" %}</dt><dd>{{ redirect_count }}</dd>
+            </dl>
+            <p><strong>{% trans "You cannot undo this merge." %}</strong></p>
+            {% if form.errors %}<p role="alert">{% trans "Check the highlighted fields." %}</p>{% endif %}
+            {{ form.as_div }}
+            <button type="submit">{% trans "Confirm merge" %}</button>
+            <a href="{% url 'catalog:duplicates' %}#main-content">{% trans "Cancel" %}</a>
+        </form>
+    </section>
+{% endif %}
+{% endblock %}

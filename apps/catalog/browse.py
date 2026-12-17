@@ -121,12 +121,15 @@ class CatalogueFilters(forms.Form):
 
         items = self.paints
         data = self.cleaned_data
+        search = Q()
         for term in data["q"].split():
-            items = items.filter(
-                Q(name__icontains=term) | Q(brand__name__icontains=term)
-                | Q(reference__icontains=term) | Q(paint_range__name__icontains=term)
+            search &= (
+                Q(name__icontains=term) | Q(lookup_brand__icontains=term)
+                | Q(reference__icontains=term) | Q(lookup_range__icontains=term)
                 | Q(barcode__icontains=term)
             )
+        if search:
+            items = items.matching_or_merged(search)
         if data["brand"]:
             items = items.filter(brand_id__in=data["brand"])
         if data["range"]:

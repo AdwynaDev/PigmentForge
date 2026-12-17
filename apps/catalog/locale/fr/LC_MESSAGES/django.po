@@ -672,3 +672,129 @@ msgstr "Deux catégories ayant la même catégorie parente ne peuvent pas porter
 
 msgid "Updated"
 msgstr "Modification"
+
+msgid "After the merge"
+msgstr "Après la fusion"
+
+msgid "Back to duplicate paints"
+msgstr "Retour aux doublons de peinture"
+
+msgid "Colour families added"
+msgstr "Familles de couleurs ajoutées"
+
+msgid "Compare each pair before merging. Even an exact match can refer to different products."
+msgstr "Comparez chaque paire avant de la fusionner. Même une correspondance exacte peut concerner deux produits distincts."
+
+msgid "Compare paints"
+msgstr "Comparer les peintures"
+
+msgid "Confirm merge"
+msgstr "Confirmer la fusion"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Different values"
+msgstr "Valeurs différentes"
+
+msgid "Duplicate paints"
+msgstr "Doublons de peinture"
+
+msgid "Duplicate review"
+msgstr "Examen des doublons"
+
+msgid "Each pair shows the catalogue entries as they were just before the merge."
+msgstr "Chaque paire présente les fiches du catalogue telles qu’elles étaient juste avant la fusion."
+
+msgid "Earlier redirects to update"
+msgstr "Redirections existantes à mettre à jour"
+
+msgid "Exact match"
+msgstr "Correspondance exacte"
+
+msgid "I checked both sources and confirm which paint to keep."
+msgstr "J’ai vérifié les deux sources et je confirme le choix de la peinture à conserver."
+
+msgid "Indicative price (EUR)"
+msgstr "Prix indicatif (EUR)"
+
+msgid "Linked private paints"
+msgstr "Peintures privées liées"
+
+msgid "Merge history"
+msgstr "Historique des fusions"
+
+msgid "Merged by account"
+msgstr "Identifiant du compte ayant effectué la fusion"
+
+msgid "No duplicate paints were found."
+msgstr "Aucun doublon de peinture détecté."
+
+msgid "No paints have been merged yet."
+msgstr "Aucune peinture n’a encore été fusionnée."
+
+msgid "Only published paints in active brands and ranges are compared."
+msgstr "La comparaison porte sur les peintures publiées dont la marque et, le cas échéant, la gamme sont actives."
+
+msgid "Paint ID"
+msgstr "Identifiant de la peinture"
+
+msgid "Paint archived"
+msgstr "Peinture archivée"
+
+msgid "Paint kept"
+msgstr "Peinture conservée"
+
+msgid "Paint to archive"
+msgstr "Peinture à archiver"
+
+msgid "Paint to keep"
+msgstr "Peinture à conserver"
+
+msgid "Paints merged."
+msgstr "Peintures fusionnées."
+
+msgid "Possible duplicate"
+msgstr "Doublon potentiel"
+
+msgid "Price date"
+msgstr "Date du prix"
+
+msgid "Price source"
+msgstr "Source du prix"
+
+msgid "Private links moved"
+msgstr "Liens vers les peintures privées transférés"
+
+msgid "Private links to move"
+msgstr "Liens privés à transférer"
+
+msgid "Same barcode after GTIN normalization"
+msgstr "Même code-barres après normalisation du GTIN"
+
+msgid "Same brand and manufacturer reference after normalization"
+msgstr "Même marque et même référence fabricant après normalisation"
+
+msgid "Same brand and paint name after normalization"
+msgstr "Même marque et même nom de peinture après normalisation"
+
+msgid "Source URL"
+msgstr "Adresse de la source"
+
+msgid "Switch which paint to keep"
+msgstr "Conserver l’autre peinture"
+
+msgid "The chosen paint keeps all its values, including blank fields. Only the colour families are combined."
+msgstr "La peinture choisie conserve toutes ses valeurs, y compris les champs vides. Seules les familles de couleurs sont regroupées."
+
+msgid "The other paint is archived. Its old URL and all linked private paints will point to the chosen paint. Existing histories are preserved."
+msgstr "L’autre peinture sera archivée. Son ancienne adresse et toutes les peintures privées qui lui sont liées renverront à la peinture choisie. Les historiques existants seront conservés."
+
+msgid "The two barcodes differ. Check the product and volume."
+msgstr "Les codes-barres diffèrent. Vérifiez le produit et le volume."
+
+msgid "This comparison is out of date. Review the current paints before merging."
+msgstr "Cette comparaison n’est plus à jour. Vérifiez à nouveau les deux fiches avant de les fusionner."
+
+msgid "You cannot undo this merge."
+msgstr "Cette fusion est irréversible."

@@ -1,0 +1,2 @@
+{% comment %}Offer break points for long references and URLs without changing the copied text.{% endcomment %}
+<bdi>{% if value == None or value == "" %}—{% elif value|stringformat:"s"|length > 24 %}{% for char in value|stringformat:"s"|make_list %}{{ char }}{% if forloop.counter|divisibleby:18 and not forloop.last %}<wbr>{% endif %}{% endfor %}{% else %}{{ value }}{% endif %}</bdi>

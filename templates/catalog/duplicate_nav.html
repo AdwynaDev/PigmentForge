@@ -1,0 +1,9 @@
+{% load i18n %}
+<nav aria-label="{% trans 'Duplicate review' %}">
+    <a href="{% url 'catalog:index' %}#main-content">{% trans "Paint catalogue" %}</a>
+    · <a href="{% url 'catalog:duplicates' %}#main-content"{% if current == "list" %} aria-current="page"{% endif %}>{% trans "Duplicate paints" %}</a>
+    · <a href="{% url 'catalog:duplicate_history' %}#main-content"{% if current == "history" %} aria-current="page"{% endif %}>{% trans "Merge history" %}</a>
+</nav>
+{% for message in messages %}
+    <p role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}">{{ message }}</p>
+{% endfor %}

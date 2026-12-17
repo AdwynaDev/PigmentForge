@@ -1,0 +1,28 @@
+{% load i18n %}
+<section class="dashboard-card">
+    <h3>
+        {% if heading %}{{ heading }}<br>{% endif %}
+        {% if snapshot %}
+            {% include "catalog/duplicate_value.html" with value=paint.name only %}
+        {% else %}
+            <a href="{% url 'catalog:detail' paint.pk %}#main-content">{% include "catalog/duplicate_value.html" with value=paint.name only %}</a>
+        {% endif %}
+    </h3>
+    <p>
+        {% include "catalog/duplicate_value.html" with value=paint.brand only %}
+        {% if not snapshot %}
+            {% if paint.paint_range %} · {% include "catalog/duplicate_value.html" with value=paint.paint_range only %}{% endif %}
+            {% if paint.volume_ml %} · {{ paint.volume_ml|floatformat:"-2" }} ml{% endif %}
+        {% endif %}
+    </p>
+    <dl class="account-details">
+        <dt>{% trans "Manufacturer reference" %}</dt><dd>{% include "catalog/duplicate_value.html" with value=paint.reference only %}</dd>
+        <dt>{% trans "Barcode" %}</dt><dd>{{ paint.barcode|default:"—" }}</dd>
+        {% if snapshot or comparing %}
+            <dt>{% trans "Paint ID" %}</dt><dd><code>{% if snapshot %}{{ paint.id }}{% else %}{{ paint.pk }}{% endif %}</code></dd>
+        {% endif %}
+        {% if comparing %}
+            <dt>{% trans "Linked private paints" %}</dt><dd>{{ count }}</dd>
+        {% endif %}
+    </dl>
+</section>

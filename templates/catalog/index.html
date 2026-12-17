@@ -13,6 +13,9 @@
     {% if can_manage %}
         · <a href="{% url 'catalog:manage' %}#main-content">{% trans "Manage catalogue" %}</a>
     {% endif %}
+    {% if can_merge %}
+        · <a href="{% url 'catalog:duplicates' %}#main-content">{% trans "Duplicate paints" %}</a>
+    {% endif %}
 </nav>
 {% if problem %}<p role="alert" class="errorlist">{{ problem }}</p>{% endif %}
 <form role="search" class="dashboard-panel" method="get" action="{% url 'catalog:index' %}#results">

@@ -64,7 +64,7 @@ def _matches(item, brand_field):
 def shared_matches(item):
     return (
         Paint.objects.published()
-        .filter(_matches(item, "brand__name__iexact"))
+        .matching_or_merged(_matches(item, "lookup_brand__iexact"))
         .select_related("brand", "paint_range")
         .order_by("brand__name", "name", "pk")
     )

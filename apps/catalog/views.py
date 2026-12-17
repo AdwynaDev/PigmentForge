@@ -1,13 +1,14 @@
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
-from .access import can_manage
+from .access import can_manage, can_merge
 from .browse import CatalogueFilters, CategoryTree, browse_params
 from .contributions import can_review, own_paints
-from .models import Paint
+from .models import Paint, PaintMerge
 
 
 def catalogue_page(request, template, context):
@@ -29,6 +30,7 @@ def index(request):
     return catalogue_page(request, "catalog/index.html", {
         "can_review": can_review(request),
         "can_manage": can_manage(request),
+        "can_merge": can_merge(request),
         "unread_count": own_paints(request.user).filter(
             last_notice__user=request.user, last_notice__read_at__isnull=True,
         ).count(),
@@ -43,7 +45,14 @@ def index(request):
 @require_safe
 @login_required(login_url="accounts:login", redirect_field_name=None)
 def detail(request, pk):
-    paint = get_object_or_404(Paint.objects.published().with_details(), pk=pk)
+    paint = Paint.objects.published().with_details().filter(pk=pk).first()
+    if paint is None:
+        retired = get_object_or_404(
+            PaintMerge.objects.filter(target__in=Paint.objects.published()).only("target_id"),
+            other_id=pk, other__status=Paint.Status.ARCHIVED,
+        )
+        params = browse_params(request) if request.GET else None
+        return redirect(reverse("catalog:detail", args=[retired.target_id], query=params))
     return catalogue_page(request, "catalog/detail.html", {
         "paint": paint,
         "categories": CategoryTree().path(paint.category_id),

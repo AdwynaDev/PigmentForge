@@ -1,0 +1,8 @@
+{% load i18n %}
+<form method="get" action="#results">
+    {% include "catalog/manage_size.html" %}
+    <button type="submit">{% trans "Apply" %}</button>
+</form>
+<p id="results" role="status" tabindex="-1">
+    {% blocktrans with first=page_obj.start_index last=page_obj.end_index total=page_obj.paginator.count %}Showing {{ first }}–{{ last }} of {{ total }}{% endblocktrans %}
+</p>

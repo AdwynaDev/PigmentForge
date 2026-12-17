@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Merge history" %} — PigmentForge{% endblock %}
+
+{% block content %}
+{% include "catalog/duplicate_nav.html" with current="history" %}
+<h1>{% trans "Merge history" %}</h1>
+{% if page_obj.paginator.count %}
+    <p>{% trans "Each pair shows the catalogue entries as they were just before the merge." %}</p>
+    {% include "catalog/duplicate_size.html" %}
+    {% trans "Paint kept" as keep_heading %}
+    {% trans "Paint archived" as other_heading %}
+    {% for event in page_obj %}
+        <article class="dashboard-panel">
+            <h2>
+                <time datetime="{{ event.created_at|date:'c' }}">{{ event.created_at|date:request.forge_datetime }}</time>
+                · {% include "catalog/duplicate_match.html" with exact=event.exact only %}
+            </h2>
+            <div class="dashboard-grid">
+                {% include "catalog/duplicate_entry.html" with paint=event.keep_before heading=keep_heading snapshot=True only %}
+                {% include "catalog/duplicate_entry.html" with paint=event.other_before heading=other_heading snapshot=True only %}
+            </div>
+            <dl class="account-details">
+                <dt>{% trans "Merged by account" %}</dt><dd>{% if event.actor_id %}<code>{{ event.actor_id|stringformat:"s" }}</code>{% else %}—{% endif %}</dd>
+                <dt>{% trans "Private links moved" %}</dt><dd>{{ event.moved_links }}</dd>
+                <dt>{% trans "Colour families added" %}</dt><dd>{{ event.added_families }}</dd>
+            </dl>
+        </article>
+    {% endfor %}
+    {% include "catalog/manage_pager.html" %}
+{% else %}
+    <p role="status">{% trans "No paints have been merged yet." %}</p>
+{% endif %}
+{% endblock %}

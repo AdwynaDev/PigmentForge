@@ -1,4 +1,4 @@
-"""Common staff checks for two independent catalogue permissions."""
+"""Common staff checks for independent catalogue permissions."""
 
 from apps.accounts.reauthentication import has_valid_registered_session
 from apps.accounts.two_factor_session import has_verified_two_factor_session
@@ -20,3 +20,7 @@ def staff_has_permission(request, permission, user=None):
 
 def can_manage(request, user=None):
     return staff_has_permission(request, "catalog.manage_catalog", user)
+
+
+def can_merge(request, user=None):
+    return staff_has_permission(request, "catalog.merge_paints", user)

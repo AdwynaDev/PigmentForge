@@ -15,6 +15,8 @@ from django.views.decorators.http import (
     require_safe,
 )
 
+from apps.inventory.selectors import attach_stock
+
 from . import contributions as flow
 from .browse import CategoryTree, browse_params, page_params
 from .contribution_forms import (
@@ -45,6 +47,7 @@ def _list_page(request, items, *, reviewing=False):
         request,
         "moderation_queue" if reviewing else "private_list",
         {
+            "current_inventory": None if reviewing else attach_stock(request.user, page, private=True),
             "page_obj": page,
             "params": page_params(size=size),
             "can_review": flow.can_review(request),
@@ -99,6 +102,7 @@ def _details(request, item, problem="", status=200):
         "private_detail",
         {
             "item": item,
+            "current_inventory": attach_stock(request.user, [item], private=True),
             "can_edit": item.status in flow.EDITABLE,
             "can_submit": item.status == flow.Status.PRIVATE,
             "shared": shared,

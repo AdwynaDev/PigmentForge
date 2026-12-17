@@ -1,0 +1,7 @@
+{% load i18n %}
+<section class="dashboard-panel">
+    <h2>{% trans "No active inventory" %}</h2>
+    <p>{% trans "Create an inventory for your paints or choose an existing one to track your pots." %}</p>
+    <a href="{% url 'inventory:create' %}#main-content">{% trans "Create an inventory" %}</a>
+    · <a href="{% url 'inventory:list' %}#main-content">{% trans "My inventories" %}</a>
+</section>

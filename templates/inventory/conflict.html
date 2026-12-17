@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Inventory changed" %} — PigmentForge{% endblock %}
+
+{% block content %}
+<h1>{% trans "Inventory changed" %}</h1>
+{% include "inventory/nav.html" %}
+<p><a href="{% url 'inventory:index' %}#main-content">{% trans "Check current stock" %}</a></p>
+{% endblock %}

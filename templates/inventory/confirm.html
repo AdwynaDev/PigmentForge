@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if action == "remove" %}{% trans "Remove from inventory" %}{% elif action == "archive" %}{% trans "Archive inventory" %}{% else %}{% trans "Restore inventory" %}{% endif %} — PigmentForge{% endblock %}
+
+{% block content %}
+{% include "inventory/nav.html" %}
+{% if action == "remove" %}
+    {% trans "Remove from inventory" as heading %}
+{% elif action == "archive" %}
+    {% trans "Archive inventory" as heading %}
+{% else %}
+    {% trans "Restore inventory" as heading %}
+{% endif %}
+<h1>{{ heading }} · {{ inventory.name }}</h1>
+<section class="dashboard-panel">
+    {% if action == "remove" %}
+        <h2>{{ line.product.name }}</h2>
+        {% include "inventory/product.html" with product=line.product private=line.private_paint_id only %}
+        <dl class="account-details">
+            <dt>{% trans "Quantity (pots)" %}</dt><dd>{{ line.quantity }}</dd>
+        </dl>
+        <p>{% trans "Removing this paint keeps its stock history. Adding it again starts a new entry." %}</p>
+        <p>
+            {% trans "To keep tracking a paint that has run out, set its quantity to zero." %}
+            <a href="{% url 'inventory:line_edit' line.pk %}#main-content">{% trans "Edit stock" %}</a>
+        </p>
+    {% else %}
+        <h2>{% trans "Inventory totals" %}</h2>
+        {% include "inventory/totals.html" %}
+        {% if action == "archive" %}
+            <p>{% trans "Archiving preserves all paints, quantities and stock history. You can restore this inventory from the archives." %}</p>
+        {% else %}
+            <p>{% trans "This inventory will return to your list with its paints, quantities and stock history." %}</p>
+        {% endif %}
+    {% endif %}
+</section>
+<form method="post" class="dashboard-panel">
+    {% csrf_token %}
+    {% if form.errors %}<p role="alert">{% trans "Check the highlighted fields." %}</p>{% endif %}
+    {{ form.as_div }}
+    <button type="submit">{{ heading }}</button>
+    {% if action == "remove" %}
+        <a href="{% url 'inventory:index' %}#main-content">{% trans "Cancel" %}</a>
+    {% else %}
+        <a href="{% url 'inventory:list' %}{% if action == 'restore' %}?archived=1{% endif %}#main-content">{% trans "Cancel" %}</a>
+    {% endif %}
+</form>
+{% endblock %}

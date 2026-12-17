@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if line %}{% trans "Edit stock" %}{% else %}{% trans "Add to inventory" %}{% endif %} — PigmentForge{% endblock %}
+
+{% block content %}
+{% include "inventory/nav.html" %}
+<h1>{% if line %}{% trans "Edit stock" %}{% else %}{% trans "Add to inventory" %}{% endif %} · {{ current.name }}</h1>
+<section class="dashboard-panel">
+    <h2>{{ product.name }}</h2>
+    {% include "inventory/product.html" %}
+    {% if line %}
+        <p>{% trans "Enter the new total number of pots. A quantity of zero keeps this paint in your inventory." %}</p>
+    {% else %}
+        <p>{% trans "Enter the number of whole pots to add to this inventory." %}</p>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        {% if form.errors %}<p role="alert">{% trans "Check the highlighted fields before saving." %}</p>{% endif %}
+        {{ form.as_div }}
+        <button type="submit">{% if line %}{% trans "Save" %}{% else %}{% trans "Add to inventory" %}{% endif %}</button>
+        <a href="{% url 'inventory:index' %}#main-content">{% trans "Cancel" %}</a>
+    </form>
+</section>
+{% endblock %}

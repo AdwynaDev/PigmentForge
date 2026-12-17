@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if archived %}{% trans "Archived inventories" %}{% else %}{% trans "My inventories" %}{% endif %} — PigmentForge{% endblock %}
+
+{% block content %}
+{% include "inventory/nav.html" with page="list" %}
+<h1>{% if archived %}{% trans "Archived inventories" %}{% else %}{% trans "My inventories" %}{% endif %}</h1>
+{% if not archived %}
+    <p>{% trans "When you add a paint, it goes into your active inventory." %}</p>
+    <p><a href="{% url 'inventory:create' %}#main-content">{% trans "Create an inventory" %}</a></p>
+{% endif %}
+{% if page_obj.paginator.count %}
+    {% include "inventory/results.html" with show_size=True %}
+    <div class="dashboard-grid">
+        {% for item in page_obj %}
+            <article class="dashboard-card">
+                <h2 id="inventory-{{ item.pk }}">{{ item.name }}</h2>
+                {% if item.is_active %}<p><strong>{% trans "Active inventory" %}</strong></p>{% endif %}
+                {% if item.description %}<p>{{ item.description|linebreaksbr }}</p>{% endif %}
+                {% include "inventory/totals.html" with line_count=item.line_count total_quantity=item.total_quantity only %}
+                {% if item.is_archived %}
+                    <a href="{% url 'inventory:restore' item.pk %}#main-content" aria-describedby="inventory-{{ item.pk }}">{% trans "Restore inventory" %}</a>
+                {% else %}
+                    {% if item.is_active %}
+                        <a href="{% url 'inventory:index' %}#main-content" aria-describedby="inventory-{{ item.pk }}">{% trans "View stock" %}</a>
+                    {% else %}
+                        <form method="post" action="{% url 'inventory:activate' item.pk %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="revision" value="{{ item.revision|stringformat:'s' }}">
+                            <button type="submit" aria-describedby="inventory-{{ item.pk }}">{% trans "Use this inventory" %}</button>
+                        </form>
+                    {% endif %}
+                    <p>
+                        <a href="{% url 'inventory:edit' item.pk %}#main-content" aria-describedby="inventory-{{ item.pk }}">{% trans "Edit" %}</a>
+                        · <a href="{% url 'inventory:archive' item.pk %}#main-content" aria-describedby="inventory-{{ item.pk }}">{% trans "Archive inventory" %}</a>
+                    </p>
+                {% endif %}
+            </article>
+        {% endfor %}
+    </div>
+    {% include "inventory/pager.html" %}
+{% elif archived %}
+    <p role="status">{% trans "You have no archived inventories." %}</p>
+{% else %}
+    <p role="status">{% trans "Create your first inventory or restore one from the archives." %}</p>
+{% endif %}
+{% endblock %}

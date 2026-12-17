@@ -1,0 +1,294 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PigmentForge\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "A paint is low on stock when its quantity is at or below this number."
+msgstr "Le stock est faible quand le nombre de pots est inférieur ou égal à ce seuil."
+
+msgid "Active inventory"
+msgstr "Inventaire actif"
+
+msgid "Add from my private paints"
+msgstr "Ajouter depuis mes peintures privées"
+
+msgid "Add from the catalogue"
+msgstr "Ajouter depuis le catalogue"
+
+msgid "Add one pot"
+msgstr "Ajouter un pot"
+
+msgid "Add to inventory"
+msgstr "Ajouter à l’inventaire"
+
+msgid "Add your first pot"
+msgstr "Ajoutez votre premier pot"
+
+msgid "All paints"
+msgstr "Toutes les peintures"
+
+msgid "Apply"
+msgstr "Appliquer"
+
+msgid "Apply filters"
+msgstr "Appliquer les filtres"
+
+msgid "Archive inventory"
+msgstr "Archiver l’inventaire"
+
+msgid "Archived inventories"
+msgstr "Inventaires archivés"
+
+msgid "Archiving preserves all paints, quantities and stock history. You can restore this inventory from the archives."
+msgstr "L’archivage conserve les peintures, les quantités et l’historique du stock. Vous pourrez restaurer cet inventaire depuis les archives."
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Catalogue paint"
+msgstr "Peinture du catalogue"
+
+msgid "Check current stock"
+msgstr "Vérifier le stock actuel"
+
+msgid "Check the highlighted fields before saving."
+msgstr "Vérifiez les champs signalés avant d’enregistrer."
+
+msgid "Check the highlighted fields."
+msgstr "Vérifiez les champs signalés."
+
+msgid "Check your selection and try again."
+msgstr "Vérifiez votre sélection et réessayez."
+
+msgid "Choose a name that will help you find your paints, such as “Studio” or “Travel kit”."
+msgstr "Choisissez un nom qui vous aidera à retrouver vos peintures, par exemple « Atelier » ou « Trousse de voyage »."
+
+msgid "Choose one of your private paints."
+msgstr "Choisissez une de vos peintures privées."
+
+msgid "Create an inventory"
+msgstr "Créer un inventaire"
+
+msgid "Create an inventory for your paints or choose an existing one to track your pots."
+msgstr "Créez un inventaire pour vos peintures ou choisissez un inventaire existant pour suivre vos pots."
+
+msgid "Create your first inventory or restore one from the archives."
+msgstr "Créez votre premier inventaire ou restaurez-en un depuis les archives."
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Edit inventory"
+msgstr "Modifier l’inventaire"
+
+msgid "Edit stock"
+msgstr "Modifier le stock"
+
+msgid "Enter a whole number of pots, zero or more."
+msgstr "Indiquez un nombre entier de pots supérieur ou égal à zéro."
+
+msgid "Enter the new total number of pots. A quantity of zero keeps this paint in your inventory."
+msgstr "Indiquez le nouveau nombre total de pots. Une quantité de zéro conserve cette peinture dans votre inventaire."
+
+msgid "Enter the number of whole pots to add to this inventory."
+msgstr "Indiquez le nombre de pots à ajouter à cet inventaire. Saisissez un nombre entier."
+
+msgid "I confirm this action."
+msgstr "Je confirme cette action."
+
+msgid "Inventory"
+msgstr "Inventaire"
+
+msgid "Inventory archived"
+msgstr "Inventaire archivé"
+
+msgid "Inventory changed"
+msgstr "L’inventaire a changé"
+
+msgid "Inventory created"
+msgstr "Inventaire créé"
+
+msgid "Inventory name"
+msgstr "Nom de l’inventaire"
+
+msgid "Inventory navigation"
+msgstr "Navigation de l’inventaire"
+
+msgid "Inventory pages"
+msgstr "Pages de l’inventaire"
+
+msgid "Inventory restored"
+msgstr "Inventaire restauré"
+
+msgid "Inventory selected"
+msgstr "Inventaire sélectionné"
+
+msgid "Inventory totals"
+msgstr "Totaux de l’inventaire"
+
+msgid "Inventory updated"
+msgstr "Inventaire mis à jour"
+
+msgid "Leave blank to use the inventory threshold. Enter 0 to flag only empty stock."
+msgstr "Laissez ce champ vide pour utiliser le seuil de l’inventaire. Saisissez 0 pour signaler uniquement les ruptures."
+
+msgid "Location"
+msgstr "Emplacement"
+
+msgid "Low stock"
+msgstr "Stock faible"
+
+msgid "Low stock (including out of stock)"
+msgstr "Stock faible (ruptures incluses)"
+
+msgid "Low stock threshold"
+msgstr "Seuil de stock faible"
+
+msgid "My inventories"
+msgstr "Mes inventaires"
+
+msgid "Next"
+msgstr "Suivant"
+
+msgid "No active inventory"
+msgstr "Aucun inventaire actif"
+
+msgid "No paints match these filters."
+msgstr "Aucune peinture ne correspond à ces filtres."
+
+msgid "No stock changes have been recorded yet."
+msgstr "Aucun mouvement de stock enregistré pour le moment."
+
+msgid "Not in this inventory"
+msgstr "Absente de cet inventaire"
+
+msgid "Open a paint in the catalogue or in your private list and select “Add to inventory”."
+msgstr "Ouvrez une fiche du catalogue ou de vos peintures privées, puis sélectionnez « Ajouter à l’inventaire »."
+
+msgid "Out of stock"
+msgstr "En rupture"
+
+msgid "Page %(page)s of %(pages)s"
+msgstr "Page %(page)s sur %(pages)s"
+
+msgid "Paint added"
+msgstr "Peinture ajoutée"
+
+msgid "Paint removed"
+msgstr "Peinture retirée"
+
+msgid "Paints"
+msgstr "Peintures"
+
+msgid "Pots after"
+msgstr "Nombre de pots après"
+
+msgid "Pots before"
+msgstr "Nombre de pots avant"
+
+msgid "Pots in stock"
+msgstr "Pots en stock"
+
+msgid "Pots on this entry"
+msgstr "Pots sur cette ligne"
+
+msgid "Previous"
+msgstr "Précédent"
+
+msgid "Private notes"
+msgstr "Notes privées"
+
+msgid "Private paint"
+msgstr "Peinture privée"
+
+msgid "Quantity (pots)"
+msgstr "Quantité (pots)"
+
+msgid "Remove from inventory"
+msgstr "Retirer de l’inventaire"
+
+msgid "Removing this paint keeps its stock history. Adding it again starts a new entry."
+msgstr "L’historique du stock sera conservé après le retrait de cette peinture. Si vous l’ajoutez à nouveau, une nouvelle ligne sera créée."
+
+msgid "Reset"
+msgstr "Réinitialiser"
+
+msgid "Restore inventory"
+msgstr "Restaurer l’inventaire"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Search inventory"
+msgstr "Rechercher dans l’inventaire"
+
+msgid "Show all paints"
+msgstr "Voir toutes les peintures"
+
+msgid "Showing %(first)s–%(last)s of %(total)s"
+msgstr "Résultats %(first)s–%(last)s sur %(total)s"
+
+msgid "Stock history"
+msgstr "Historique du stock"
+
+msgid "Stock level"
+msgstr "Niveau de stock"
+
+msgid "Stock updated"
+msgstr "Stock mis à jour"
+
+msgid "The original paint page is unavailable."
+msgstr "La fiche d’origine de cette peinture est indisponible."
+
+msgid "This adjustment would take the quantity outside the allowed range."
+msgstr "Cette modification donnerait une quantité hors des limites autorisées."
+
+msgid "This inventory will return to your list with its paints, quantities and stock history."
+msgstr "Cet inventaire retrouvera sa place dans votre liste avec ses peintures, ses quantités et son historique de stock."
+
+msgid "This page is out of date. Check your inventory before trying again."
+msgstr "Cette page n’est plus à jour. Vérifiez votre inventaire avant de réessayer."
+
+msgid "This paint is already in your inventory. Edit its quantity instead."
+msgstr "Cette peinture figure déjà dans votre inventaire. Vous pouvez modifier sa quantité."
+
+msgid "This total includes linked or merged paints. Each entry keeps its own quantity."
+msgstr "Ce total inclut les peintures liées ou fusionnées. Chaque ligne conserve sa propre quantité."
+
+msgid "To keep tracking a paint that has run out, set its quantity to zero."
+msgstr "Pour continuer à suivre une peinture épuisée, indiquez une quantité de zéro."
+
+msgid "Total pots"
+msgstr "Nombre total de pots"
+
+msgid "Track your pots, locations and low stock."
+msgstr "Retrouvez vos pots, leurs emplacements et les stocks faibles."
+
+msgid "Use one pot"
+msgstr "Utiliser un pot"
+
+msgid "Use this inventory"
+msgstr "Activer cet inventaire"
+
+msgid "View stock"
+msgstr "Voir le stock"
+
+msgid "When you add a paint, it goes into your active inventory."
+msgstr "Les peintures que vous ajoutez rejoignent votre inventaire actif."
+
+msgid "You already have an inventory with this name. Check your archives or choose another name."
+msgstr "Vous avez déjà un inventaire de ce nom. Vérifiez vos archives ou choisissez un autre nom."
+
+msgid "You have no archived inventories."
+msgstr "Vous n’avez aucun inventaire archivé."
+
+msgid "Your active inventory has changed. Check where you want to add this paint."
+msgstr "Votre inventaire actif a changé. Vérifiez dans quel inventaire ajouter cette peinture."

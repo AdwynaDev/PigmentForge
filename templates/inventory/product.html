@@ -1,0 +1,7 @@
+{% load i18n %}
+<p>
+    {% if private %}{% trans "Private paint" %}{% else %}{% trans "Catalogue paint" %}{% endif %}
+    · {{ product.brand }}{% if product.paint_range %} · {{ product.paint_range }}{% endif %}
+    {% if product.reference %} · {{ product.reference }}{% endif %}
+    {% if product.volume_ml %} · {{ product.volume_ml|floatformat:"-2" }} ml{% endif %}
+</p>

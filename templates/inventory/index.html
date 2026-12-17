@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Inventory" %} — PigmentForge{% endblock %}
+
+{% block content %}
+{% include "inventory/nav.html" with page="index" %}
+<h1>{% trans "Inventory" %}{% if current %} · {{ current.name }}{% endif %}</h1>
+{% if not current %}
+    {% include "inventory/start.html" %}
+{% else %}
+    <section class="dashboard-panel">
+        {% if line_count %}
+            <h2>{% trans "Inventory totals" %}</h2>
+            {% include "inventory/totals.html" %}
+        {% else %}
+            <h2>{% trans "Add your first pot" %}</h2>
+            <p>{% trans "Open a paint in the catalogue or in your private list and select “Add to inventory”." %}</p>
+        {% endif %}
+        <a href="{% url 'catalog:index' %}#main-content">{% trans "Add from the catalogue" %}</a>
+        · <a href="{% url 'catalog:private_list' %}#main-content">{% trans "Add from my private paints" %}</a>
+    </section>
+    {% if line_count %}
+        <form method="get" action="{% url 'inventory:index' %}#results" role="search" class="dashboard-panel">
+            <label for="id_query">{% trans "Search inventory" %}</label>
+            <input id="id_query" type="search" name="q" maxlength="160" value="{{ q }}">
+            <label for="id_state">{% trans "Stock level" %}</label>
+            <select id="id_state" name="state">
+                <option value="all"{% if state == "all" %} selected{% endif %}>{% trans "All paints" %}</option>
+                <option value="low"{% if state == "low" %} selected{% endif %}>{% trans "Low stock (including out of stock)" %}</option>
+                <option value="zero"{% if state == "zero" %} selected{% endif %}>{% trans "Out of stock" %}</option>
+            </select>
+            {% include "catalog/manage_size.html" %}
+            <button type="submit">{% trans "Apply filters" %}</button>
+            <a href="{% url 'inventory:index' %}#main-content">{% trans "Reset" %}</a>
+        </form>
+        {% if page_obj.paginator.count %}
+            {% include "inventory/results.html" %}
+            <div class="dashboard-grid">
+                {% for line in page_obj %}
+                    {% include "inventory/line.html" with product=line.product %}
+                {% endfor %}
+            </div>
+            {% include "inventory/pager.html" %}
+        {% else %}
+            <p id="results" role="status" tabindex="-1">
+                {% trans "No paints match these filters." %}
+                <a href="{% url 'inventory:index' %}#main-content">{% trans "Show all paints" %}</a>
+            </p>
+        {% endif %}
+    {% endif %}
+{% endif %}
+{% endblock %}

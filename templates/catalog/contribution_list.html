@@ -23,6 +23,7 @@
                 <article>
                     {% include "catalog/swatch.html" with paint=item only %}
                     <h2>{{ item.name }}</h2>
+                    {% if not reviewing %}{% include "inventory/badge.html" with product=item %}{% endif %}
                     <p>{{ item.brand }}{% if item.reference %} · {{ item.reference }}{% endif %}
                         <br>{{ item.category }}{% if item.paint_range %} · {{ item.paint_range }}{% endif %}
                     </p>

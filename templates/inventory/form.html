@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if inventory %}{% trans "Edit inventory" %}{% else %}{% trans "Create an inventory" %}{% endif %} — PigmentForge{% endblock %}
+
+{% block content %}
+{% include "inventory/nav.html" %}
+<h1>{% if inventory %}{% trans "Edit inventory" %} · {{ inventory.name }}{% else %}{% trans "Create an inventory" %}{% endif %}</h1>
+{% if not inventory %}
+    <p>{% trans "Choose a name that will help you find your paints, such as “Studio” or “Travel kit”." %}</p>
+{% endif %}
+<form method="post" class="dashboard-panel">
+    {% csrf_token %}
+    {% if form.errors %}<p role="alert">{% trans "Check the highlighted fields before saving." %}</p>{% endif %}
+    {{ form.as_div }}
+    <button type="submit">{% if inventory %}{% trans "Save" %}{% else %}{% trans "Create an inventory" %}{% endif %}</button>
+    <a href="{% url 'inventory:list' %}#main-content">{% trans "Cancel" %}</a>
+</form>
+{% endblock %}

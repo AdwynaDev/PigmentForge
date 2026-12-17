@@ -1,0 +1,9 @@
+{% load i18n %}
+<form method="post" action="{% url 'inventory:adjust' line.pk %}">
+    {% csrf_token %}
+    <input type="hidden" name="revision" value="{{ line.revision|stringformat:'s' }}">
+    <input type="hidden" name="delta" value="{{ delta }}">
+    <button type="submit" aria-describedby="paint-{{ line.pk }}">
+        {% if delta == "1" %}+1 · {% trans "Add one pot" %}{% else %}−1 · {% trans "Use one pot" %}{% endif %}
+    </button>
+</form>

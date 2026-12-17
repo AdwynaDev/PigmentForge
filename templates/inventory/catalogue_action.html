@@ -1,0 +1,12 @@
+{% load i18n %}
+<section class="dashboard-panel">
+    <h2><a href="{% url 'inventory:index' %}#main-content">{% trans "Inventory" %}{% if current_inventory %} · {{ current_inventory.name }}{% endif %}</a></h2>
+    {% include "inventory/badge.html" %}
+    {% if current_inventory and kind == "shared" and product.inventory_quantity != None and product.inventory_quantity != product.direct_quantity %}
+        <p>{% trans "This total includes linked or merged paints. Each entry keeps its own quantity." %}</p>
+        <p>{% trans "Pots on this entry" %} · {{ product.direct_quantity|default_if_none:"0" }}</p>
+    {% endif %}
+    <a href="{% url 'inventory:add' kind product.pk %}#main-content">
+        {% if current_inventory and product.direct_quantity != None %}{% trans "Edit stock" %}{% else %}{% trans "Add to inventory" %}{% endif %}
+    </a>
+</section>

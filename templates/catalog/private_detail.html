@@ -8,6 +8,7 @@
     · <a href="{% url 'catalog:index' %}#main-content">{% trans "Paint catalogue" %}</a>
 </nav>
 <h1>{{ item.name }}</h1>
+{% include "inventory/catalogue_action.html" with product=item kind="private" %}
 {% if problem %}<p role="alert" class="errorlist">{{ problem }}</p>{% endif %}
 <p role="status">
     <strong>{{ item.get_status_display }}</strong>

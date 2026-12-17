@@ -10,6 +10,7 @@
     {% endfor %}
 </nav>
 <h1>{{ paint.name }}</h1>
+{% include "inventory/catalogue_action.html" with product=paint kind="shared" %}
 <section class="dashboard-panel">
     {% include "catalog/swatch.html" %}
     {% if paint.hex_colour %}

@@ -1,0 +1,11 @@
+{% load i18n %}
+{% if show_size %}
+    <form method="get" action="#results">
+        {% if archived %}<input type="hidden" name="archived" value="1">{% endif %}
+        {% include "catalog/manage_size.html" %}
+        <button type="submit">{% trans "Apply" %}</button>
+    </form>
+{% endif %}
+<p id="results" role="status" tabindex="-1">
+    {% blocktrans with first=page_obj.start_index last=page_obj.end_index total=page_obj.paginator.count %}Showing {{ first }}–{{ last }} of {{ total }}{% endblocktrans %}
+</p>

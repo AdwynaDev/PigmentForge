@@ -1,0 +1,8 @@
+{% load i18n %}
+<dl class="account-details">
+    <dt>{% trans "Paints" %}</dt><dd>{{ line_count }}</dd>
+    <dt>{% trans "Total pots" %}</dt><dd>{{ total_quantity }}</dd>
+    {% if low_count != None %}
+        <dt>{% trans "Low stock (including out of stock)" %}</dt><dd>{{ low_count }}</dd>
+    {% endif %}
+</dl>

@@ -1,0 +1,8 @@
+{% load i18n %}
+{% if current_inventory %}
+    <p>
+        {% if product.inventory_quantity == None %}{% trans "Not in this inventory" %}
+        {% elif product.inventory_quantity == 0 %}<strong>{% trans "Out of stock" %}</strong>
+        {% else %}{% trans "Pots in stock" %} · <strong>{{ product.inventory_quantity }}</strong>{% endif %}
+    </p>
+{% endif %}

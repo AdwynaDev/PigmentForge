@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Stock history" %} — PigmentForge{% endblock %}
+
+{% block content %}
+{% include "inventory/nav.html" with page="history" %}
+<h1>{% trans "Stock history" %}{% if current %} · {{ current.name }}{% endif %}</h1>
+{% if not current %}
+    {% include "inventory/start.html" %}
+{% elif page_obj.paginator.count %}
+    {% include "inventory/results.html" with show_size=True %}
+    {% for event in page_obj %}
+        <article class="dashboard-panel">
+            <h2>{{ event.get_action_display }} · {{ event.name }}</h2>
+            <p><time datetime="{{ event.created_at|date:'c' }}">{{ event.created_at|date:request.forge_datetime }}</time></p>
+            {% if event.before_quantity != None or event.after_quantity != None %}
+                <dl class="account-details">
+                    <dt>{% trans "Pots before" %}</dt><dd>{{ event.before_quantity|default_if_none:"—" }}</dd>
+                    <dt>{% trans "Pots after" %}</dt><dd>{{ event.after_quantity|default_if_none:"—" }}</dd>
+                </dl>
+            {% endif %}
+        </article>
+    {% endfor %}
+    {% include "inventory/pager.html" %}
+{% else %}
+    <p role="status">{% trans "No stock changes have been recorded yet." %}</p>
+    <a href="{% url 'inventory:index' %}#main-content">{% trans "View stock" %}</a>
+{% endif %}
+{% endblock %}

@@ -5,6 +5,9 @@
 
 {% block content %}
 <h1>{% trans "Paint catalogue" %}</h1>
+{% if current_inventory %}
+    <p><a href="{% url 'inventory:index' %}#main-content">{% trans "Active inventory" %} · {{ current_inventory.name }}</a></p>
+{% endif %}
 <nav aria-label="{% trans 'Catalogue contributions' %}">
     <a href="{% url 'catalog:private_list' %}#main-content">{% trans "My private paints" %}{% if unread_count %} · {% trans "Unread decisions" %} ({{ unread_count }}){% endif %}</a>
     {% if can_review %}
@@ -64,6 +67,7 @@
                 <article>
                     {% include "catalog/swatch.html" %}
                     <h2>{{ paint.name }}</h2>
+                    {% include "inventory/badge.html" with product=paint %}
                     <div>{{ paint.brand }}{% if paint.reference %} · {{ paint.reference }}{% endif %}</div>
                     {% if paint.paint_range %}<div>{{ paint.paint_range }}</div>{% endif %}
                     <p>

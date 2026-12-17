@@ -101,10 +101,9 @@
                         {% trans "Paint catalogue" %}
                     </a>
 
-                    <span class="nav-disabled">
+                    <a href="{% url 'inventory:index' %}#main-content"{% if request.resolver_match.namespace == 'inventory' %} aria-current="location"{% endif %}>
                         {% trans "Inventory" %}
-                        <small>{% trans "Coming soon" %}</small>
-                    </span>
+                    </a>
 
                     <span class="nav-disabled">
                         {% trans "Palettes" %}

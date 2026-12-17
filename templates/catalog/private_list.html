@@ -11,6 +11,9 @@
     {% endif %}
 </nav>
 <h1>{% trans "My private paints" %}</h1>
+{% if current_inventory %}
+    <p><a href="{% url 'inventory:index' %}#main-content">{% trans "Active inventory" %} · {{ current_inventory.name }}</a></p>
+{% endif %}
 {% if problem %}<p role="alert" class="errorlist">{{ problem }}</p>{% endif %}
 <p>{% trans "Save a paint for your own use. You can decide later whether to submit it to the catalogue." %}</p>
 <p><a href="{% url 'catalog:private_new' %}#main-content">{% trans "Add a private paint" %}</a></p>

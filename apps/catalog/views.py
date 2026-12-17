@@ -5,6 +5,8 @@ from django.urls import reverse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
+from apps.inventory.selectors import attach_stock
+
 from .access import can_manage, can_merge
 from .browse import CatalogueFilters, CategoryTree, browse_params
 from .contributions import can_review, own_paints
@@ -34,6 +36,7 @@ def index(request):
         "unread_count": own_paints(request.user).filter(
             last_notice__user=request.user, last_notice__read_at__isnull=True,
         ).count(),
+        "current_inventory": attach_stock(request.user, page),
         "filters": filters,
         "params": params,
         "page_obj": page,
@@ -54,6 +57,7 @@ def detail(request, pk):
         params = browse_params(request) if request.GET else None
         return redirect(reverse("catalog:detail", args=[retired.target_id], query=params))
     return catalogue_page(request, "catalog/detail.html", {
+        "current_inventory": attach_stock(request.user, [paint]),
         "paint": paint,
         "categories": CategoryTree().path(paint.category_id),
         "params": browse_params(request),

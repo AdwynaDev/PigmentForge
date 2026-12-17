@@ -151,10 +151,10 @@
         <p>{% trans "Find a paint by name, brand or reference." %}</p>
     </a>
 
-    <section class="dashboard-card card-unavailable">
+    <a class="dashboard-card card-link" href="{% url 'inventory:index' %}#main-content">
         <h3>{% trans "Inventory" %}</h3>
-        <p>{% trans "Coming soon" %}</p>
-    </section>
+        <p>{% trans "Track your pots, locations and low stock." %}</p>
+    </a>
 
     <section class="dashboard-card card-unavailable">
         <h3>{% trans "Palettes" %}</h3>

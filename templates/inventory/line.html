@@ -1,0 +1,41 @@
+{% load i18n %}
+<article id="line-{{ line.pk }}" class="dashboard-card">
+    {% if product.hex_colour %}{% include "catalog/swatch.html" with paint=product only %}{% endif %}
+    <h2 id="paint-{{ line.pk }}">
+        {% if line.is_available %}
+            {% if line.private_paint_id %}
+                <a href="{% url 'catalog:private_detail' product.pk %}#main-content">{{ product.name }}</a>
+            {% else %}
+                <a href="{% url 'catalog:detail' product.pk %}#main-content">{{ product.name }}</a>
+            {% endif %}
+        {% else %}
+            {{ product.name }}
+        {% endif %}
+    </h2>
+    {% include "inventory/product.html" with private=line.private_paint_id product=product only %}
+    {% if not line.is_available %}<p class="muted">{% trans "The original paint page is unavailable." %}</p>{% endif %}
+    <dl class="account-details">
+        <dt>{% trans "Quantity (pots)" %}</dt>
+        <dd>
+            <strong>{{ line.quantity }}</strong>
+            {% if line.quantity == 0 %} · <strong>{% trans "Out of stock" %}</strong>
+            {% elif line.is_low %} · <strong>{% trans "Low stock" %}</strong>{% endif %}
+        </dd>
+        <dt>{% trans "Low stock threshold" %}</dt><dd>{{ line.effective_threshold }}</dd>
+        {% if line.location %}<dt>{% trans "Location" %}</dt><dd>{{ line.location }}</dd>{% endif %}
+    </dl>
+    {% if line.notes %}
+        <details>
+            <summary>{% trans "Private notes" %}</summary>
+            <p>{{ line.notes|linebreaksbr }}</p>
+        </details>
+    {% endif %}
+    <div role="group" aria-labelledby="paint-{{ line.pk }}">
+        {% if line.quantity < 2147483647 %}{% include "inventory/adjust.html" with delta="1" %}{% endif %}
+        {% if line.quantity > 0 %}{% include "inventory/adjust.html" with delta="-1" %}{% endif %}
+    </div>
+    <p>
+        <a href="{% url 'inventory:line_edit' line.pk %}#main-content" aria-describedby="paint-{{ line.pk }}">{% trans "Edit stock" %}</a>
+        · <a href="{% url 'inventory:remove' line.pk %}#main-content" aria-describedby="paint-{{ line.pk }}">{% trans "Remove from inventory" %}</a>
+    </p>
+</article>

@@ -1,0 +1,12 @@
+{% load i18n %}
+{% if page_obj.has_other_pages %}
+    <nav aria-label="{% trans 'Inventory pages' %}">
+        {% if page_obj.has_previous %}
+            <a rel="prev" href="{% querystring params page=page_obj.previous_page_number %}#results">{% trans "Previous" %}</a>
+        {% endif %}
+        {% blocktrans with page=page_obj.number pages=page_obj.paginator.num_pages %}Page {{ page }} of {{ pages }}{% endblocktrans %}
+        {% if page_obj.has_next %}
+            <a rel="next" href="{% querystring params page=page_obj.next_page_number %}#results">{% trans "Next" %}</a>
+        {% endif %}
+    </nav>
+{% endif %}
